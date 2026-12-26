@@ -68,6 +68,7 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `$ [P] = {20 N\|2 m²}` | Büyük formül satırı |
 | `> metin`, `>mor metin` | Çerçeveli kutu |
 | `**kalın**`, `[yazı](9-fizik/basinc)` | Kalın yazı, başka nota bağlantı |
+| `[turuncu:Gelen ışın]` | Çizimdeki renkle eşleşen kelime. Renkler `metin.js` içindeki `YAZI` |
 | `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler (çizimsiz satır altta durur), "en çok karışanlar", `? soru` ve `= cevap` |
 | `{kartlar}` | `### ad` ile başlayan yan yana kartlar (not ve `_ders.md`). `---` sonrası altta durur |
 | `{adimlar}` | Sarı adım listesi (`_ders.md` ve poster) |
@@ -87,8 +88,8 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | **Yapılacak**, PDF hazır | hücre ve organeller ders notu |
-| `/7-sinif/fen-bilimleri/` | **Yapılacak**, toplama sayfası | 7. sınıf fen bilimleri konu anlatımı pdf |
-| `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | **Yapılacak**, PDF hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
+| `/7-sinif/fen-bilimleri/` | Hazır, toplama sayfası. 7 ünitenin adı ve sırası Maarif sitesindeki sayfa başlıklarından | 7. sınıf fen bilimleri konu anlatımı pdf |
+| `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
 | `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | **Yapılacak**, PDF hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
 | `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | **Yapılacak**, PDF hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
 
@@ -96,9 +97,9 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 
 Bu sayfaları yaparken:
 
-- Metni PDF'ten uydurmadan al: `notlar/kaynak/` içinde `hucre.js`, `isik.js`, `madde.js`, `gece7.js`. Sayfa görselleri `site-kaynak/a/` içinde hazır (`isik-1.webp`, `madde-1.webp`, `gece7-1.webp` gibi). Tek tek çizim gerekiyorsa `gorsel.js` içine kesim koordinatı ekle, Basınç satırı örnektir.
+- Metni PDF'ten uydurmadan al: `notlar/kaynak/` içinde `hucre.js`, `madde.js`, `gece7.js`. Sayfa görselleri `site-kaynak/a/` içinde hazır (`madde-1.webp`, `gece7-1.webp` gibi). Tek tek çizim gerekiyorsa `gorsel.js` içine kesim koordinatı ekle, Basınç satırı örnektir.
 - Basınç sayfasının düzenini izle.
-- Eski durum yazılarını düzelt. Ana sayfa "Yazılı notları yolda" diyor (`dersler.json` içindeki `durum`). PDF'ler artık hazır, ama yazıyı sayfa yapılınca değiştir. Not sayıları kendiliğinden güncellenir.
+- Not sayıları ve "Hazırlanıyor" yazıları kendiliğinden güncellenir. `_ders.md` içindeki `giris` cümlesini ve biyolojinin `durum` yazısını sayfa yapılınca elle gözden geçir.
 - 7. sınıf notları yeni programa göredir. Sayfaya programda olmayan sınır açısı, tam yansıma, görüntü çizimi, katyon ve anyon terimlerini ekleme.
 
 ## Tasarım kuralları

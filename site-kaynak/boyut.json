@@ -254,5 +254,57 @@
  "kal-araclar": [
   398,
   271
+ ],
+ "isik-bardak": [
+  308,
+  400
+ ],
+ "isik-resim": [
+  673,
+  616
+ ],
+ "isik-hiz": [
+  675,
+  230
+ ],
+ "isik-yoguna": [
+  409,
+  408
+ ],
+ "isik-yogundan": [
+  410,
+  408
+ ],
+ "isik-dik": [
+  409,
+  408
+ ],
+ "isik-havuz": [
+  652,
+  566
+ ],
+ "isik-prizma": [
+  640,
+  197
+ ],
+ "isik-ince": [
+  636,
+  360
+ ],
+ "isik-kalin": [
+  660,
+  414
+ ],
+ "isik-buyutec": [
+  206,
+  225
+ ],
+ "isik-gozluk": [
+  288,
+  107
+ ],
+ "isik-sise": [
+  645,
+  325
  ]
 }
