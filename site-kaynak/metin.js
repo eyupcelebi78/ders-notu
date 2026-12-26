@@ -3,9 +3,9 @@ const fs = require('fs');
 
 // Fosforlu kalem renkleri (bölüm başlıkları)
 const FOS = { sari: '#fbe08a', turuncu: '#fbcb9d', turkuaz: '#9ddfe3', yesil: '#c5e58a', kirmizi: '#f7b4b4', mavi: '#a8dcf7', pembe: '#f9bcd8', mor: '#cdbbe9', kahve: '#dcc3ae' };
-const KUTU = { turuncu: '#f5862a', mor: '#7446b8' };
+const KUTU = { turuncu: '#f5862a', mor: '#7446b8', kirmizi: '#d42f2f', yesil: '#23803a' };
 // Bir büyüklük her yerde aynı renktedir
-const BUYUKLUK = { P: '#7446b8', F: '#d42f2f', A: '#1d74b8', h: '#0b7d85', d: '#b85607', g: '#23803a' };
+const BUYUKLUK = { P: '#7446b8', F: '#d42f2f', A: '#1d74b8', h: '#0b7d85', d: '#b85607', g: '#23803a', V: '#1d74b8', G: '#7446b8' };
 const TUR = ['ornekler', 'karisan', 'sorular', 'kartlar', 'adimlar', 'konular'];
 
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
@@ -39,10 +39,11 @@ function oku(dosya) {
 // Sayı ile birimi ("20 N") ve sayının basamakları ("101 325") satır sonunda ayrılmaz
 const BIRIM = /(\d) (?=(?:Pa|N|J|W|K|°C|atm|kg|g|mg|km|m|cm|mm|nm|µm|L|mL|s)(?![A-Za-zçğıöşüÇĞİÖŞÜ]))/g;
 const satirIci = (s, adres) => s
+  .replace(/ ([<>]) /g, (_, k) => k === '<' ? ' &lt; ' : ' &gt; ')
   .replace(BIRIM, '$1\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, y, a) => `<a href="${adres(a)}">${y}</a>`)
   .replace(/\[([A-Za-z])\]/g, (_, k) => { if (!BUYUKLUK[k]) throw new Error(`[${k}] büyüklüğünün rengi yok, metin.js içindeki BUYUKLUK listesine ekle`); return `<b style="color:${BUYUKLUK[k]}">${k}</b>`; })
-  .replace(/<\/b>_(\w+)/g, '</b><sub>$1</sub>')
+  .replace(/<\/b>_([\wçğıöşü]+)/g, '</b><sub>$1</sub>')
   .replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (_, a, b) => fr(a, b))
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 

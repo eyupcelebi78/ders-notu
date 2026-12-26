@@ -1,6 +1,6 @@
 // icerik/ + sablon/ → site/. "--yayin" ile çalışınca boş alan ya da geçici adres kalırsa durur.
 const fs = require('fs'), path = require('path');
-const { oku } = require('./metin'), { AD, KOK, css, adres } = require('./sablon/ortak');
+const { oku } = require('./metin'), { AD, KOK, DOSYA, css, adres, tam } = require('./sablon/ortak');
 const YAYIN = process.argv.includes('--yayin');
 const ICERIK = path.join(__dirname, '../icerik'), PDF = path.join(__dirname, '../notlar/pdf'), CIKTI = path.join(__dirname, '../site');
 const json = d => JSON.parse(fs.readFileSync(path.join(ICERIK, d), 'utf8')), var_ = d => fs.existsSync(path.join(ICERIK, d));
@@ -36,7 +36,7 @@ bitir();
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
 for (const s of sayfalar) {
   const url = KOK + s.yol, baslik = `${s.baslik} | ${AD}`; s.tamBaslik = baslik;
-  s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${KOK + adres(s.og)}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
+  s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${tam(adres(s.og))}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
 }
 
 // ---------- kontrol et ----------
@@ -48,6 +48,7 @@ for (const s of sayfalar) {
   if ((s.html.match(/<h1/g) || []).length !== 1) h('tek h1 olmalı');
   const kimlik = [...s.html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(kimlik).size !== kimlik.length) h('aynı #kimlik iki kez kullanılmış');
   for (const [, u] of s.html.matchAll(/href="(\/[^"#]*)/g)) if (!yollar.has(u)) h(`kırık bağlantı: ${u}`);
+  for (const [, u] of s.html.matchAll(/[ "](\/a\/[\w-]+\.webp)/g)) if (!DOSYA && !fs.existsSync(__dirname + u)) h(`görsel dosyası yok: ${u} (node site-kaynak/kucult.js)`);
   if (YAYIN) for (const m of new Set(s.belge.match(/\[[A-ZÇĞİÖŞÜ][^\]"{}]{3,}\]|example\.com/g) || [])) h(`yayından önce doldurulmalı: ${m}`);
 }
 bitir();
@@ -55,8 +56,8 @@ bitir();
 // ---------- yaz ----------
 fs.rmSync(CIKTI, { recursive: true, force: true });
 for (const s of sayfalar) { fs.mkdirSync(CIKTI + s.yol, { recursive: true }); fs.writeFileSync(CIKTI + s.yol + 'index.html', s.belge); }
-for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
-fs.cpSync(path.join(__dirname, 'a'), CIKTI + '/a', { recursive: true });
+if (!DOSYA) for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
+if (!DOSYA) fs.cpSync(path.join(__dirname, 'a'), CIKTI + '/a', { recursive: true });
 fs.writeFileSync(CIKTI + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${KOK}/sitemap.xml\n`);
 fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sayfalar.map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>${s.tarih}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${sayfalar.length} sayfa yazıldı`);

@@ -65,7 +65,7 @@ kontrol:
 ### Basınç ve kaldırma kuvveti {tyt-yuzen mavi}
 
 - [Basınç](9-fizik/basinc)
-- Kaldırma kuvveti
+- [Kaldırma kuvveti](9-fizik/kaldirma-kuvveti)
 
 ### Dalgalar {tyt-dalga turkuaz}
 

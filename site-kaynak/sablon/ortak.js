@@ -3,12 +3,24 @@ const fs = require('fs'), path = require('path');
 const M = require('../metin');
 const boyut = JSON.parse(fs.readFileSync(path.join(__dirname, '../boyut.json')));
 const AD = 'Keçeli Not', KOK = 'https://example.com'; // geçici ad ve adres
+// Görsel ve PDF'lerin adresi. Boşken sitenin içinden gelir. Dosya deposuna geçince deponun adresi yazılır:
+// görseller DOSYA/a/, PDF'ler DOSYA/pdf/ altında aranır ve site/ içine kopyalanmaz.
+const DOSYA = '';
 const EPOSTA = '[E-POSTA ADRESİ]';
 const C = { ink: '#20295c', sari: '#ffd23f' };
 const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8').trimEnd();
 const LAZY = ' loading="lazy"';
-const adres = n => `/a/${n}.webp`;
-const img = (n, alt, st = '', ek = '') => { if (!boyut[n]) throw new Error(`görsel yok: ${n} (gorsel.js içine kesim ekleyip "npm run gorsel" çalıştır)`); return `<img src="${adres(n)}" width="${boyut[n][0]}" height="${boyut[n][1]}" alt="${alt}" style="${st}"${ek}>`; };
+const adres = n => `${DOSYA}/a/${n}.webp`;
+const pdfAdres = n => DOSYA ? `${DOSYA}/pdf/${n.bilgi.pdf}` : n.yol + n.bilgi.pdf;
+const tam = u => /^https?:/.test(u) ? u : KOK + u;
+// Büyük görsellerin küçük kopyaları vardır, tarayıcı ekrana yeteni seçer. "yer": görselin sayfada kapladığı genişlik (sizes)
+const kucukler = b => b[0] < 700 ? [] : [320, 720].filter(w => w < b[0] * .9);
+const img = (n, alt, st = '', ek = '', yer = '') => {
+  const b = boyut[n]; if (!b) throw new Error(`görsel yok: ${n} (gorsel.js içine kesim ekleyip "npm run gorsel" çalıştır)`);
+  const set = yer && kucukler(b).length ? ` srcset="${kucukler(b).map(w => `${adres(`${n}-${w}`)} ${w}w`).join(', ')}, ${adres(n)} ${b[0]}w" sizes="${yer}"` : '';
+  return `<img src="${adres(n)}"${set} width="${b[0]}" height="${b[1]}" alt="${alt}" style="${st}"${ek}>`;
+};
+const enFazla = px => `(max-width:${px + 40}px) 92vw, ${px}px`;
 
 const ust = (site, renk, zemin) => `<header class="b ust" style="background:${zemin};padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px"><a href="/" class="el" style="color:${renk};font-size:25px;font-weight:800">${AD}</a><nav aria-label="Ana menü" style="display:flex;gap:22px"><a href="/#dersler" style="color:${renk}">Dersler</a>${site.dersler.filter(d => d.sayfa).map(d => `<a href="${d.yol}" style="color:${renk}">${d.ad}</a>`).join('')}</nav></header>`;
 const alt = site => { const b = (y, m) => `<a href="${y}" style="color:#fff">${m}</a>`; return `<footer class="b" style="background:${C.ink};color:#fff;padding-block:44px"><div class="iki" style="align-items:start"><div><p class="el" style="font-size:25px;font-weight:800">${AD}</p><p style="margin-top:8px">Notları yapay zekâ desteğiyle hazırlıyoruz. Bir hata görürsen ${EPOSTA} adresine yaz, düzeltelim.</p></div><nav aria-label="Alt menü" class="ust" style="display:flex;flex-direction:column">${b('/', 'Bütün dersler')}${site.dersler.filter(d => d.sayfa).map(d => b(d.yol, d.ad + ' ders notları')).join('')}${site.vitrin.filter(n => n).map(n => b(n.yol, notAdi(n))).join('')}</nav></div></footer>`; };
@@ -21,11 +33,21 @@ const notAdi = n => n.bilgi.kisa + (n.bilgi.tur === 'poster' ? '' : ' ders notu'
 // Not ve poster sayfalarının ortak parçaları
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const tarih = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY[a - 1]} ${y}`; };
-const pdfDugme = n => `<a class="dug" style="background:#ffd23f;color:#20295c" href="${n.bilgi.pdf}" download>PDF’i indir (${n.mb} MB)</a>`;
+const pdfDugme = n => `<a class="dug" style="background:#ffd23f;color:#20295c" href="${DOSYA ? pdfAdres(n) : n.bilgi.pdf}" download>PDF’i indir (${n.mb} MB)</a>`;
 const kunye = (n, ara = '30px') => `<p style="margin-top:${ara};font-size:15px">Hazırlayan: ${AD}, yapay zekâ desteğiyle. Kontrol eden: ${n.bilgi.kontrol || `[ÖĞRETMENİN ADI, ${n.ders.brans} ÖĞRETMENİ]`}. Son güncelleme: ${tarih(n.bilgi.guncelleme)}.</p>`;
 const adimlar = (x, site) => `<section class="b" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2>${x.ad}</h2><ol style="margin:18px 0 0;padding-left:1.3em;max-width:62ch;display:grid;gap:10px">${M.maddeler(x.parcalar[0], site.adres)}</ol>${x.parcalar.slice(1).map(s => `<div style="margin-top:24px;max-width:680px">${M.parca(s, site.adres)}</div>`).join('')}</section>`;
+// Yan yana kartlar: "### başlık", altında çizim, formül ve yazı. İlk başlıktan öncesi üstte, "---" sonrası altta durur
+const kartlar = (x, site, bas = x.ad) => {
+  const c = x.parcalar.indexOf('---'), son = c < 0 ? [] : x.parcalar.slice(c + 1), hepsi = c < 0 ? x.parcalar : x.parcalar.slice(0, c), i = hepsi.findIndex(p => p.startsWith('### '));
+  const P = (s, ps) => M.parca(s, site.adres, ps);
+  const ic = s => {
+    const g = M.gorselOku(s); if (g) return `<div style="margin:12px 0">${img(g.ad, g.alt, `width:min(100%,${g.en}px)`, LAZY, enFazla(+g.en))}</div>`;
+    return s.startsWith('$ ') ? (s.includes('|') ? P(s) : `<div style="padding-block:20px">${P(s)}</div>`) : P(s, ' style="margin-top:8px"');
+  };
+  return `<h2 id="${x.id}">${bas}</h2>${hepsi.slice(0, i).map(s => P(s, ' style="margin-top:16px"')).join('')}<ul class="iki" style="list-style:none;margin:26px 0 0;padding:0;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">${M.kartlar(hepsi.slice(i)).map(k => `<li><h3>${k.ad}</h3>${k.ic.map(ic).join('')}</li>`).join('')}</ul>${son.map(s => s[0] === '>' ? `<div style="margin-top:26px">${P(s)}</div>` : P(s, ' style="margin-top:26px"')).join('')}`;
+};
 const notSayfasi = (n, { tur, html }) => {
   const { bilgi: b, ders } = n, url = KOK + n.yol, kapak = `${b.gorsel}-1`;
-  return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: KOK + adres(kapak), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: url + b.pdf } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
+  return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: tam(adres(kapak)), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: tam(pdfAdres(n)) } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
 };
-module.exports = { AD, KOK, C, css, LAZY, adres, img, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };
+module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, adres, tam, img, enFazla, notAdi, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };

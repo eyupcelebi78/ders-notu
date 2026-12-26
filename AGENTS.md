@@ -14,6 +14,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 - **"Yazılı Gecesi" notunun 5. ünite kısmı tahmin.** `7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf` 4. üniteyi (ışığın kırılması) ve 5. ünitenin atom, element, bileşik ve periyodik tablo kısmını kapsıyor. Karışımlar yok. MEB bu yazılının konu ve soru tablosunu 26 Aralık 2026'da henüz yayımlamamıştı. Tablo çıkınca kapsam kontrol edilmeli. O zamana kadar sayfada "yazılının kesin konuları" ya da "MEB tablosuna göre" yazma, konu sınırının okula göre değişebileceğini belirt.
 - **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/sablon/ortak.js` içindeki `AD` değişir.
 - **Adres geçici.** `https://example.com` yerine gerçek alan adını `KOK` sabitine yaz. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
+- **Dosya deposu:** PDF ve görseller şimdilik sitenin içinden gelir. Not sayısı 50-100 olunca bir depoya (Supabase Storage düşünülüyor) taşınacak: dosyaları `a/` ve `pdf/` klasörleriyle yükle, `ortak.js` içindeki `DOSYA` sabitine adresini yaz. Not metni her zaman HTML'in içinde kalır, tarayıcıda veritabanından yüklenmez.
 - **Boş alanlar:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`) ve not sayfalarındaki `[ÖĞRETMENİN ADI, ...]`. İkincisi, not dosyasındaki `kontrol:` satırına öğretmenin adı ve branşı yazılınca dolar. Öğretmen gerçekten okumadan yazma.
 - Yayınlanacak sürümü `npm run yayin` ile üret. `[` ile başlayan yer tutucu ya da `example.com` kalmışsa durur ve yerini söyler.
 
@@ -28,6 +29,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 | `site-kaynak/sablon/` | Sayfa şablonları (`ana`, `ders`, `not`, `poster`), ortak parçalar ve `stil.css`. |
 | `site-kaynak/metin.js` | İçerik dosyalarını okur, büyüklük renklerini tutar. |
 | `site-kaynak/uret.js` | İçeriği şablonla birleştirir, kontrol eder, `site/` klasörünü baştan yazar. |
+| `site-kaynak/kucult.js` | Büyük görsellerin telefon için 320 ve 720 piksellik kopyalarını üretir. `gorsel.js` sonunda kendisi çalışır. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
 | `notlar/pdf/` | Yedi bitmiş not. |
@@ -66,8 +68,9 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `$ [P] = {20 N\|2 m²}` | Büyük formül satırı |
 | `> metin`, `>mor metin` | Çerçeveli kutu |
 | `**kalın**`, `[yazı](9-fizik/basinc)` | Kalın yazı, başka nota bağlantı |
-| `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler, "en çok karışanlar", `? soru` ve `= cevap` |
-| `{kartlar}`, `{adimlar}` | `_ders.md` içinde yan yana kartlar ve sarı adım listesi (`{adimlar}` posterde de çalışır) |
+| `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler (çizimsiz satır altta durur), "en çok karışanlar", `? soru` ve `= cevap` |
+| `{kartlar}` | `### ad` ile başlayan yan yana kartlar (not ve `_ders.md`). `---` sonrası altta durur |
+| `{adimlar}` | Sarı adım listesi (`_ders.md` ve poster) |
 | `### Enerji {tyt-simsek sari}` | Yalnızca `{konular}` bölümünde: ünite adı, çizimi, rengi. Altına `- konu` satırları gelir |
 
 Tek sayfalık konu haritası için dosyanın başına `tur: poster` ve `kaynak:` yaz, `icerik/tyt/fizik-konulari.md` örnektir. Posterde soru bölümü gerekmez. Toplama sayfası olmayan derste notlar `dersler.json` içinde `uniteler` yerine doğrudan `notlar` listesine yazılır, ana sayfadaki kalem ilk hazır nota gider.
@@ -81,7 +84,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/` | Hazır | |
 | `/9-sinif/fizik/` | Hazır, toplama sayfası | 9 sınıf fizik notları (ayda 1.300) |
 | `/9-sinif/fizik/basinc/` | Hazır | 9. sınıf fizik basınç ders notu |
-| `/9-sinif/fizik/kaldirma-kuvveti/` | **Yapılacak**, PDF hazır (5 sayfa, Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
+| `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | **Yapılacak**, PDF hazır | hücre ve organeller ders notu |
 | `/7-sinif/fen-bilimleri/` | **Yapılacak**, toplama sayfası | 7. sınıf fen bilimleri konu anlatımı pdf |
@@ -93,9 +96,9 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 
 Bu sayfaları yaparken:
 
-- Metni PDF'ten uydurmadan al: `notlar/kaynak/` içinde `kaldirma.js`, `tyt-fizik.js`, `hucre.js`, `isik.js`, `madde.js`, `gece7.js`. Sayfa görselleri `site-kaynak/a/` içinde hazır (`kaldirma-1.webp`, `isik-1.webp`, `madde-1.webp`, `gece7-1.webp` gibi). Tek tek çizim gerekiyorsa `gorsel.js` içine kesim koordinatı ekle, Basınç satırı örnektir.
+- Metni PDF'ten uydurmadan al: `notlar/kaynak/` içinde `hucre.js`, `isik.js`, `madde.js`, `gece7.js`. Sayfa görselleri `site-kaynak/a/` içinde hazır (`isik-1.webp`, `madde-1.webp`, `gece7-1.webp` gibi). Tek tek çizim gerekiyorsa `gorsel.js` içine kesim koordinatı ekle, Basınç satırı örnektir.
 - Basınç sayfasının düzenini izle.
-- Eski durum yazılarını düzelt. Ana sayfa "Yazılı notları yolda" diyor (`dersler.json` içindeki `durum`), 9. sınıf fizik sayfası da kaldırma kuvvetini "Hazırlanıyor" gösteriyor. PDF'ler artık hazır, ama yazıyı sayfa yapılınca değiştir. Not sayıları kendiliğinden güncellenir.
+- Eski durum yazılarını düzelt. Ana sayfa "Yazılı notları yolda" diyor (`dersler.json` içindeki `durum`). PDF'ler artık hazır, ama yazıyı sayfa yapılınca değiştir. Not sayıları kendiliğinden güncellenir.
 - 7. sınıf notları yeni programa göredir. Sayfaya programda olmayan sınır açısı, tam yansıma, görüntü çizimi, katyon ve anyon terimlerini ekleme.
 
 ## Tasarım kuralları

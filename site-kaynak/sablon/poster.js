@@ -20,7 +20,7 @@ module.exports = (n, site) => {
   return notSayfasi(n, { tur: 'Konu haritası', html: `
 ${ust(site, '#fff', ders.zemin)}
 <main>
-<section class="b" style="background:${ders.zemin};color:#fff;padding-block:6px clamp(36px,5vw,64px)">${yol(b.kisa)}<div class="poster"><div><h1>${b.h1}</h1><p style="font-size:20px;margin:18px 0 26px">${b.giris}</p>${pdf}</div><div class="kagit">${img(`${b.gorsel}-1`, b.sayfa[0])}</div></div></section>
+<section class="b" style="background:${ders.zemin};color:#fff;padding-block:6px clamp(36px,5vw,64px)">${yol(b.kisa)}<div class="poster"><div><h1>${b.h1}</h1><p style="font-size:20px;margin:18px 0 26px">${b.giris}</p>${pdf}</div><div class="kagit">${img(`${b.gorsel}-1`, b.sayfa[0], '', '', '(max-width:860px) 94vw, 640px')}</div></div></section>
 <article class="b kareli" style="padding-block:clamp(20px,3vw,40px)">
 ${sec('konular')}
 </article>
