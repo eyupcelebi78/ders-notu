@@ -1,7 +1,7 @@
 // Notlardaki çizimleri zeminsiz görsel olarak keser, siteye özel kalemleri çizer
 // Önce "npm run notlar" çalışmalı: görseller notların HTML'inden kesilir
 // Tek notu kesmek için: npm run gorsel -- tyt-fizik
-const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), sharp = require('sharp'); const K = require('../notlar/kaynak/kalem'); const { PEN, shape, ink, line, seed, swipe, fill, white, r } = K;
+const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), sharp = require('sharp'); const K = require('../notlar/kaynak/kalem'), M = require('../notlar/kaynak/metinden'); const { PEN, shape, ink, line, seed, swipe, fill, white, r } = K;
 const OUT = path.join(__dirname, 'a/'), NOT = path.join(__dirname, '../notlar'), istenen = process.argv.slice(2), boyut = istenen.length ? JSON.parse(fs.readFileSync(path.join(__dirname, 'boyut.json'))) : {};
 const yaz = async (n, buf, kes) => { let r = sharp(buf); if (kes) r = r.trim({ background: '#00000000', threshold: 0 }); else if (/-\d$/.test(n)) r = r.resize(1000, 1414, { fit: 'fill' }).flatten({ background: '#fff' }); const i = await r.webp({ quality: 84 }).toFile(OUT + n + '.webp'); boyut[n] = [i.width, i.height]; };
 const kalem = c => { // uç solda, gövde sağa uzanır
@@ -21,9 +21,19 @@ const kalem = c => { // uç solda, gövde sağa uzanır
     for (const [n, [s, x, y, w, h, yazisiz]] of Object.entries(k)) { // true: çizimdeki yazıları gizler. 'tek': ayrıca ortası kesimin dışında kalan çizgileri ve çizgi ucu noktalarını gizler, [x, y, w, h]: aynısı ama ortayı bu alana göre arar
       await p.evaluate(([g, alan]) => {
         document.querySelectorAll('.t').forEach(e => e.style.opacity = g ? 0 : '');
-        document.querySelectorAll('section > svg > *').forEach(e => { e.style.visibility = ''; if (!alan) return; const b = e.getBoundingClientRect(), X = b.x + scrollX + b.width / 2, Y = b.y + scrollY + b.height / 2; const [x, y, w, h] = alan; if (b.width > 250) return; if (Math.max(b.width, b.height) < 9 || X < x || X > x + w || Y < y || Y > y + h) e.style.visibility = 'hidden'; });
+        document.querySelectorAll('section > svg > *').forEach(e => { e.style.visibility = ''; if (!alan || e.querySelector('clipPath') || e.tagName === 'clipPath') return; const b = e.getBoundingClientRect(), X = b.x + scrollX + b.width / 2, Y = b.y + scrollY + b.height / 2; const [x, y, w, h] = alan; if (b.width > 250) return; if (Math.max(b.width, b.height) < 9 || X < x || X > x + w || Y < y || Y > y + h) e.style.visibility = 'hidden'; });
       }, [yazisiz, yazisiz === 'tek' ? [x, y + s * 1122.5, w, h] : Array.isArray(yazisiz) ? [yazisiz[0], yazisiz[1] + s * 1122.5, yazisiz[2], yazisiz[3]] : null]);
       await yaz(n, await p.screenshot({ clip: { x, y: y + s * 1122.5, width: w, height: h }, omitBackground: true, fullPage: true }), true); }
+    await p.close();
+  }
+  // Metni icerik/ klasöründen gelen notlar: sayfaları HTML'den, çizimleri tek tek
+  for (const k of M.adlar()) if (!istenen.length || istenen.includes(k)) {
+    const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+    await p.goto('file://' + path.join(NOT, k + '.html')); await p.evaluate(() => document.fonts.ready);
+    for (const [i, s] of (await p.$$('section')).entries()) await yaz(`${k}-${i + 1}`, await s.screenshot());
+    const C = M.cizimler(k); // PDF'teki çizimle aynı
+    await p.evaluate(h => { document.body.innerHTML = h; document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:none!important}.k{display:inline-block;padding:14px}.k svg.ciz{position:static;display:block;overflow:visible}</style>'); }, Object.entries(C).map(([n, c]) => `<div><div class="k" id="${n}">${M.svg(c)}</div></div>`).join(''));
+    for (const n of Object.keys(C)) await yaz(n, await (await p.$('#' + n)).screenshot({ omitBackground: true }), C[n][0] > 130); // küçükler kırpılmaz, PDF'teki oran kalsın
     await p.close();
   }
   const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });

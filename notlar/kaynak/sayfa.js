@@ -20,7 +20,7 @@ u{text-decoration:underline;text-decoration-color:${PEN.red};text-decoration-thi
 const ek = `.big{font-size:17.4px;line-height:27px}.f{font-size:46px;line-height:60px;font-weight:760;white-space:nowrap}.m{font-size:17px;line-height:30px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.18;margin:0 .15em}.fr>:first-child{border-bottom:.07em solid ${PEN.ink};padding:0 .2em}.c{text-align:center}`;
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-module.exports = { T, fr, yaz(dosya, baslik, alt, sayfalar) {
+module.exports = { T, fr, css, ek, yaz(dosya, baslik, alt, sayfalar) {
   const P = sayfalar.map(([a, t], i) => `<section><svg viewBox="0 0 794 1123" width="794" height="1123" aria-hidden="true">${a}</svg>${t}<div class="t foot" style="left:44px;top:1080px;width:706px"><span>${alt}</span><span>${i + 1} / ${sayfalar.length}</span></div></section>`);
   fs.writeFileSync(dosya, `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${baslik}</title><style>${css}${ek}</style></head><body>${P.join('')}</body></html>`);
 } };

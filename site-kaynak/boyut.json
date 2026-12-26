@@ -458,5 +458,601 @@
  "madde-sema": [
   1318,
   350
+ ],
+ "elektriklenme-1": [
+  1000,
+  1414
+ ],
+ "elektriklenme-2": [
+  1000,
+  1414
+ ],
+ "elektriklenme-3": [
+  1000,
+  1414
+ ],
+ "yuk-atom": [
+  555,
+  358
+ ],
+ "yuk-notr": [
+  236,
+  218
+ ],
+ "yuk-arti": [
+  236,
+  218
+ ],
+ "yuk-eksi": [
+  236,
+  218
+ ],
+ "et-it1": [
+  336,
+  216
+ ],
+ "et-it2": [
+  336,
+  216
+ ],
+ "et-cek": [
+  256,
+  216
+ ],
+ "el-surt": [
+  366,
+  244
+ ],
+ "el-dokun": [
+  289,
+  253
+ ],
+ "el-etki": [
+  388,
+  187
+ ],
+ "balon": [
+  624,
+  342
+ ],
+ "yildirim": [
+  424,
+  265
+ ],
+ "simsek": [
+  423,
+  200
+ ],
+ "fizik-bilimi-ve-kariyer-1": [
+  1000,
+  1414
+ ],
+ "fizik-bilimi-ve-kariyer-2": [
+  1000,
+  1414
+ ],
+ "fizik-bilimi-ve-kariyer-3": [
+  1000,
+  1414
+ ],
+ "fizik-bilimi-ve-kariyer-4": [
+  1000,
+  1414
+ ],
+ "fizik-nedir": [
+  676,
+  469
+ ],
+ "dal-mekanik": [
+  256,
+  238
+ ],
+ "dal-elektro": [
+  256,
+  238
+ ],
+ "dal-termo": [
+  256,
+  238
+ ],
+ "dal-optik": [
+  256,
+  238
+ ],
+ "dal-kati": [
+  256,
+  238
+ ],
+ "dal-atom": [
+  256,
+  238
+ ],
+ "dal-nukleer": [
+  256,
+  238
+ ],
+ "dal-yuksek": [
+  256,
+  238
+ ],
+ "bi-heysem": [
+  379,
+  178
+ ],
+ "bi-hazini": [
+  369,
+  170
+ ],
+ "bi-newton": [
+  384,
+  183
+ ],
+ "bi-einstein": [
+  373,
+  206
+ ],
+ "kariyer": [
+  656,
+  414
+ ],
+ "isi-aktarim-yollari-1": [
+  1000,
+  1414
+ ],
+ "isi-aktarim-yollari-2": [
+  1000,
+  1414
+ ],
+ "isi-aktarim-yollari-3": [
+  1000,
+  1414
+ ],
+ "isi-aktarim-yollari-4": [
+  1000,
+  1414
+ ],
+ "uc-yol": [
+  580,
+  370
+ ],
+ "iletim": [
+  623,
+  250
+ ],
+ "tasinim": [
+  638,
+  390
+ ],
+ "isima": [
+  632,
+  260
+ ],
+ "et-cins": [
+  276,
+  238
+ ],
+ "et-kalin": [
+  276,
+  238
+ ],
+ "et-alan": [
+  276,
+  238
+ ],
+ "et-fark": [
+  276,
+  238
+ ],
+ "yalitim": [
+  644,
+  304
+ ],
+ "termos": [
+  513,
+  438
+ ],
+ "sera": [
+  655,
+  413
+ ],
+ "isi-sicaklik-hal-degisimi-1": [
+  1000,
+  1414
+ ],
+ "isi-sicaklik-hal-degisimi-2": [
+  1000,
+  1414
+ ],
+ "isi-sicaklik-hal-degisimi-3": [
+  1000,
+  1414
+ ],
+ "isi-sicaklik-hal-degisimi-4": [
+  1000,
+  1414
+ ],
+ "ic-enerji": [
+  619,
+  331
+ ],
+ "olcek": [
+  515,
+  374
+ ],
+ "oz-isi": [
+  571,
+  340
+ ],
+ "hal": [
+  782,
+  247
+ ],
+ "grafik": [
+  753,
+  458
+ ],
+ "denge": [
+  748,
+  344
+ ],
+ "kuvvet-ve-enerji-1": [
+  1000,
+  1414
+ ],
+ "kuvvet-ve-enerji-2": [
+  1000,
+  1414
+ ],
+ "kuvvet-ve-enerji-3": [
+  1000,
+  1414
+ ],
+ "is-nedir": [
+  624,
+  262
+ ],
+ "is-kaldir": [
+  256,
+  258
+ ],
+ "is-it": [
+  296,
+  258
+ ],
+ "is-duvar": [
+  256,
+  258
+ ],
+ "is-tasi": [
+  276,
+  258
+ ],
+ "en-kinetik": [
+  432,
+  137
+ ],
+ "en-cekim": [
+  433,
+  221
+ ],
+ "en-esnek": [
+  432,
+  153
+ ],
+ "don-sarkac": [
+  737,
+  438
+ ],
+ "don-dusme": [
+  352,
+  301
+ ],
+ "don-egik": [
+  362,
+  257
+ ],
+ "don-yay": [
+  352,
+  272
+ ],
+ "surtunme": [
+  624,
+  177
+ ],
+ "kuvvet-ve-hareket-1": [
+  1000,
+  1414
+ ],
+ "kuvvet-ve-hareket-2": [
+  1000,
+  1414
+ ],
+ "kuvvet-ve-hareket-3": [
+  1000,
+  1414
+ ],
+ "kuvvet-ve-hareket-4": [
+  1000,
+  1414
+ ],
+ "vek-ok": [
+  614,
+  204
+ ],
+ "vek-esit": [
+  400,
+  224
+ ],
+ "vek-zit": [
+  400,
+  224
+ ],
+ "vek-kat": [
+  400,
+  224
+ ],
+ "top-uc": [
+  444,
+  356
+ ],
+ "top-par": [
+  444,
+  356
+ ],
+ "bilesen": [
+  532,
+  400
+ ],
+ "kuv-guclu": [
+  256,
+  238
+ ],
+ "kuv-em": [
+  256,
+  238
+ ],
+ "kuv-zayif": [
+  256,
+  238
+ ],
+ "kuv-cekim": [
+  256,
+  238
+ ],
+ "har-yol": [
+  824,
+  299
+ ],
+ "har-radar": [
+  432,
+  210
+ ],
+ "tur-otele": [
+  272,
+  77
+ ],
+ "tur-donme": [
+  166,
+  171
+ ],
+ "tur-titre": [
+  181,
+  174
+ ],
+ "surdurulebilir-yasam-1": [
+  1000,
+  1414
+ ],
+ "surdurulebilir-yasam-2": [
+  1000,
+  1414
+ ],
+ "surdurulebilir-yasam-3": [
+  1000,
+  1414
+ ],
+ "surdurulebilir-yasam-4": [
+  1000,
+  1414
+ ],
+ "c-uretici": [
+  236,
+  236
+ ],
+ "c-tuketici": [
+  236,
+  218
+ ],
+ "c-ayristirici": [
+  236,
+  218
+ ],
+ "zincir": [
+  806,
+  164
+ ],
+ "ag": [
+  505,
+  495
+ ],
+ "piramit": [
+  652,
+  450
+ ],
+ "birikim": [
+  806,
+  230
+ ],
+ "su-dunya": [
+  428,
+  308
+ ],
+ "su-iz": [
+  296,
+  258
+ ],
+ "su-atik": [
+  296,
+  258
+ ],
+ "su-aritma": [
+  296,
+  258
+ ],
+ "sarnic": [
+  643,
+  335
+ ],
+ "uzay-cagi-1": [
+  1000,
+  1414
+ ],
+ "uzay-cagi-2": [
+  1000,
+  1414
+ ],
+ "uzay-cagi-3": [
+  1000,
+  1414
+ ],
+ "uzay-cagi-4": [
+  1000,
+  1414
+ ],
+ "uzay-dunya": [
+  542,
+  383
+ ],
+ "uzay-roket": [
+  216,
+  318
+ ],
+ "uzay-uydu": [
+  276,
+  198
+ ],
+ "uzay-sonda": [
+  276,
+  238
+ ],
+ "uzay-mekik": [
+  296,
+  218
+ ],
+ "uzay-istasyon": [
+  316,
+  226
+ ],
+ "uzay-teleskop": [
+  276,
+  278
+ ],
+ "uzay-gozlemevi": [
+  410,
+  263
+ ],
+ "uzay-hubble": [
+  389,
+  291
+ ],
+ "uzay-kirlilik": [
+  516,
+  419
+ ],
+ "uzay-yasam": [
+  860,
+  622
+ ],
+ "uzay-renk": [
+  491,
+  146
+ ],
+ "uzay-isikyili": [
+  431,
+  100
+ ],
+ "uzay-ayi": [
+  400,
+  170
+ ],
+ "uzay-evren": [
+  580,
+  398
+ ],
+ "vucudumuzdaki-sistemler-1": [
+  1000,
+  1414
+ ],
+ "vucudumuzdaki-sistemler-2": [
+  1000,
+  1414
+ ],
+ "vucudumuzdaki-sistemler-3": [
+  1000,
+  1414
+ ],
+ "vucudumuzdaki-sistemler-4": [
+  1000,
+  1414
+ ],
+ "vucudumuzdaki-sistemler-5": [
+  1000,
+  1414
+ ],
+ "sindirim": [
+  739,
+  778
+ ],
+ "dolasim": [
+  638,
+  631
+ ],
+ "kan-al": [
+  216,
+  198
+ ],
+ "kan-ak": [
+  216,
+  198
+ ],
+ "kan-pul": [
+  216,
+  198
+ ],
+ "kan-plazma": [
+  216,
+  198
+ ],
+ "solunum": [
+  521,
+  564
+ ],
+ "degisim": [
+  606,
+  330
+ ],
+ "bosaltim": [
+  563,
+  565
+ ],
+ "at-deri": [
+  236,
+  218
+ ],
+ "at-akciger": [
+  236,
+  218
+ ],
+ "at-bagirsak": [
+  236,
+  218
+ ],
+ "at-karaciger": [
+  236,
+  218
+ ],
+ "bagis": [
+  533,
+  312
  ]
 }

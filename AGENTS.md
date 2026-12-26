@@ -10,7 +10,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 ## Yayından önce mutlaka
 
-- **Notları öğretmen kontrol etmedi, edecek bir öğretmen de yok.** Yedi not da yapay zekâyla hazırlandı. Eyup sitede öğretmen bilgisi istemiyor: öğretmen adı, "öğretmen kontrol etti" ya da "kontrol edildi" yazma. Yayından önce notların bilgileri ve soru cevapları güvenilir kaynakla (MEB programı ve ders kitabı) karşılaştırılmalı, bu henüz yapılmadı. Yapay zekâ ibaresi yalnızca notun sonundaki satırda durur.
+- **Notları öğretmen kontrol etmedi, edecek bir öğretmen de yok.** On altı not da yapay zekâyla hazırlandı. Eyup sitede öğretmen bilgisi istemiyor: öğretmen adı, "öğretmen kontrol etti" ya da "kontrol edildi" yazma. Yayından önce notların bilgileri ve soru cevapları güvenilir kaynakla (MEB programı ve ders kitabı) karşılaştırılmalı, bu henüz yapılmadı. Son eklenen dokuz notun konu sınırı 26 Aralık 2026'da tymm.meb.gov.tr'deki ünite sayfalarından alındı, ders kitabıyla karşılaştırılmadı. Yapay zekâ ibaresi yalnızca notun sonundaki satırda durur.
 - **"Yazılı Gecesi" notunun 5. ünite kısmı tahmin.** `7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf` 4. üniteyi (ışığın kırılması) ve 5. ünitenin atom, element, bileşik ve periyodik tablo kısmını kapsıyor. Karışımlar yok. MEB bu yazılının konu ve soru tablosunu 26 Aralık 2026'da henüz yayımlamamıştı. Tablo çıkınca kapsam kontrol edilmeli. O zamana kadar sayfada "yazılının kesin konuları" ya da "MEB tablosuna göre" yazma, konu sınırının okula göre değişebileceğini belirt.
 - **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/sablon/ortak.js` içindeki `AD` değişir.
 - **Adres geçici.** `https://example.com` yerine gerçek alan adını `KOK` sabitine yaz. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
@@ -36,8 +36,10 @@ Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-no
 | `site-kaynak/kucult.js` | Büyük görsellerin telefon için 320 ve 720 piksellik kopyalarını üretir. `gorsel.js` sonunda kendisi çalışır. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
-| `notlar/pdf/` | Yedi bitmiş not. |
-| `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya. |
+| `notlar/pdf/` | On altı bitmiş not. |
+| `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya (ilk yedi not). |
+| `notlar/kaynak/metinden.js` | `icerik/` metninden PDF üretir: bölümleri A4 sayfalara dizer, fosforu ve çerçeveleri çizer. |
+| `notlar/kaynak/cizim/` | Bu notların çizimleri. `ortak.js` tekrar kullanılan parçalar. |
 
 `site/` içindeki HTML'i elle değiştirme, bir sonraki üretimde silinir. `icerik/` ya da `sablon/` içindekini değiştir. Siteyi Next.js, Astro gibi bir yapıya taşırsan `site/` klasörünü görünüş ve SEO için örnek al, sonra bu bölümü güncelle.
 
@@ -56,7 +58,15 @@ Chrome bulunamazsa yolunu `CHROME` ortam değişkeniyle ver. Sayfalar arası ba�
 
 ## Yeni not ekleme
 
-Her konunun kendi adresi olur ama HTML elle yazılmaz:
+Her konunun kendi adresi olur ama HTML elle yazılmaz. **Metin bir kez yazılır**, hem sayfa hem PDF ondan çıkar:
+
+1. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/isi-aktarim-yollari.md` örnektir. `sayfa:` satırlarını yazma, PDF üretilince eklenir.
+2. `notlar/kaynak/cizim/<ad>.js` dosyasını yaz: not adresi, PDF adı, başlık, renk ve metinde geçen her çizim (`[en, boy, () => çizim]`).
+3. `dersler.json` içine notu `dosya` alanıyla ekle.
+4. `node notlar/kaynak/pdf.js <ad>`, `npm run gorsel -- <ad>`, `npm run site` çalıştır. Metni sonradan değiştirince de bu üçünü çalıştır.
+5. PDF sayfalarına ve çizimlere gözle bak: yazı çakışması olmasın. Komut her sayfada boş kalan yeri yazar, 400 pikseli geçerse çizim boyunu ya da bölümleri değiştir.
+
+İlk yedi not elle çizildi, onların PDF'i `notlar/kaynak/` içindeki kendi dosyasından gelir. PDF'i hazır gelen bir not eklemek için:
 
 1. PDF'i `notlar/pdf/` içine koy, çizim gerekiyorsa `gorsel.js` içine kesim ekle.
 2. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/basinc.md` örnektir.
@@ -96,6 +106,15 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
 | `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | Hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
 | `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | Hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
+| `/7-sinif/fen-bilimleri/uzay-cagi/` | Hazır | 7. sınıf fen uzay çağı ders notu |
+| `/7-sinif/fen-bilimleri/kuvvet-ve-enerji/` | Hazır | 7. sınıf fen kuvvet ve enerji ders notu |
+| `/7-sinif/fen-bilimleri/vucudumuzdaki-sistemler/` | Hazır | 7. sınıf vücudumuzdaki sistemler ders notu |
+| `/7-sinif/fen-bilimleri/elektriklenme/` | Hazır | 7. sınıf fen elektriklenme ders notu |
+| `/7-sinif/fen-bilimleri/surdurulebilir-yasam/` | Hazır | 7. sınıf sürdürülebilir yaşam ders notu |
+| `/9-sinif/fizik/fizik-bilimi-ve-kariyer/` | Hazır | 9. sınıf fizik bilimi ve kariyer keşfi ders notu |
+| `/9-sinif/fizik/kuvvet-ve-hareket/` | Hazır | 9. sınıf fizik kuvvet ve hareket ders notu |
+| `/9-sinif/fizik/isi-sicaklik-hal-degisimi/` | Hazır | 9. sınıf ısı ve sıcaklık ders notu |
+| `/9-sinif/fizik/isi-aktarim-yollari/` | Hazır | 9. sınıf ısı aktarım yolları ders notu |
 
 "Yapılacak" yazan adresler öneridir. Hacimler Semrush'ın Türkiye tahminidir (Aralık 2026).
 

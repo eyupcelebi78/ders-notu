@@ -1,0 +1,25 @@
+const { PEN, ink, dot, line, at, r, blob, shape, MAVI, GRI, Y, ok, egri, kutu, cok, yuv, zemin, dunya, kesik, cember, insan } = require('./ortak');
+const A = '#d42f2f', B = '#1d74b8', RR = '#7446b8', B2 = 22;
+const izgara = (w, h, a = B2) => { let g = ''; for (let x = 0; x <= w; x += a) g += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#cfdaf0" stroke-width="1.2"/>`; for (let y = 0; y <= h; y += a) g += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#cfdaf0" stroke-width="1.2"/>`; return g; };
+const v = (x, y, dx, dy, c, w = 4) => ok(x * B2, y * B2, (x + dx) * B2, (y + dy) * B2, c, w, 11);
+const ad = (x, y, s, c) => Y(x * B2, y * B2, s, { c, k: 1, b: 15 });
+const cekirdek = (x, y, k) => [[-7, -5, 1], [7, -6, 0], [0, 6, 1], [-10, 6, 0], [10, 6, 1]].map(([a, b, p]) => yuv(x + a * k, y + b * k, 7.5 * k, 7.5 * k, p ? PEN.red : GRI, .7, 2)).join('');
+const araba = (x, y, c, k = 1) => at(x, y, k, 0, shape([[-32, -8], [-30, -20], [-14, -22], [-6, -34], [14, -34], [22, -22], [32, -18], [33, -8]], c, 2.6, { o: .55 }) + yuv(-17, -7, 7.5, 7.5, PEN.ink, .5, 2.4) + yuv(17, -7, 7.5, 7.5, PEN.ink, .5, 2.4));
+module.exports = { not: '9-fizik/kuvvet-ve-hareket', pdf: '9-sinif-fizik-kuvvet-ve-hareket-ders-notu', tohum: 83, ust: '9. sınıf fizik · 2. ünite', ad: 'Kuvvet ve hareket', renk: PEN.red, cizim: {
+  'vek-ok': [320, 130, () => ok(50, 84, 250, 44, A, 6, 18) + dot(50, 84, 6, PEN.ink) + Y(34, 112, 'başlangıç noktası', { o: 0 }) + Y(148, 46, 'büyüklük', { c: A, k: 1 }) + Y(276, 24, 'yön', { c: A, k: 1 }) + kesik(6, 93, 46, 85, GRI, 2, 3) + kesik(262, 42, 316, 31, GRI, 2, 4)],
+  'vek-esit': [198, 110, () => izgara(198, 110) + v(1, 1, 3, 0, A) + v(4, 3, 3, 0, B) + ad(2.5, .8, 'A', A) + ad(5.5, 2.8, 'B', B)],
+  'vek-zit': [198, 110, () => izgara(198, 110) + v(1, 1, 3, 0, A) + v(7, 3, -3, 0, B) + ad(2.5, .8, 'A', A) + ad(5.5, 2.8, '−A', B)],
+  'vek-kat': [198, 110, () => izgara(198, 110) + v(1, 1, 2, 0, A) + v(1, 3, 4, 0, B) + ad(2, .8, 'A', A) + ad(3, 2.8, '2A', B)],
+  'top-uc': [220, 176, () => izgara(220, 176) + v(1, 6, 4, 0, A) + v(5, 6, 3, -4, B) + v(1, 6, 7, -4, RR, 5) + ad(3, 7, 'A', A) + ad(7.4, 4.8, 'B', B) + ad(4, 3.4, 'R', RR)],
+  'top-par': [220, 176, () => izgara(220, 176) + kesik(5 * B2, 6 * B2, 8 * B2, 2 * B2) + kesik(4 * B2, 2 * B2, 8 * B2, 2 * B2) + v(1, 6, 4, 0, A) + v(1, 6, 3, -4, B) + v(1, 6, 7, -4, RR, 5) + ad(3, 7, 'A', A) + ad(1.8, 3.6, 'B', B) + ad(5.8, 4.2, 'R', RR)],
+  'bilesen': [264, 198, () => izgara(264, 198) + ok(22, 166, 256, 166, PEN.ink, 2.4, 9) + ok(33, 186, 33, 8, PEN.ink, 2.4, 9) + kesik(33 + 176, 166 - 132, 33 + 176, 166) + kesik(33, 166 - 132, 33 + 176, 166 - 132) + ok(33, 166, 209, 34, RR, 5, 13) + ok(33, 166, 209, 166, A, 5, 12) + ok(33, 166, 33, 34, B, 5, 12) + Y(152, 104, 'F', { c: RR, k: 1, b: 17 }) + Y(126, 188, 'Fx = 4 birim', { c: A, k: 1, b: 14 }) + Y(42, 84, 'Fy = 3 birim', { c: B, k: 1, b: 14, o: 0 }) + Y(252, 184, 'x') + Y(20, 18, 'y')],
+  'kuv-guclu': [100, 90, () => cekirdek(50, 45, 1.9)],
+  'kuv-em': [100, 90, () => yuv(26, 45, 18, 18, PEN.red, .5) + Y(26, 52, '+', { b: 22, k: 1 }) + yuv(74, 45, 18, 18, PEN.sky, .5) + Y(74, 52, '−', { b: 22, k: 1 }) + ok(18, 78, 42, 78, PEN.ink, 3, 8) + ok(82, 78, 58, 78, PEN.ink, 3, 8)],
+  'kuv-zayif': [100, 90, () => cekirdek(34, 50, 1.4) + ok(56, 38, 84, 18, PEN.orange, 3, 9) + dot(90, 13, 5, MAVI)],
+  'kuv-cekim': [100, 90, () => dunya(36, 50, 28) + yuv(84, 24, 9, 9, GRI, .6) + ok(77, 31, 62, 40, PEN.ink, 3, 8)],
+  'har-yol': [420, 160, () => zemin(6, 414, 100) + araba(60, 98, PEN.red) + `<g opacity=".45">${araba(300, 98, PEN.red)}</g>` + [60, 140, 220, 300].map((x, i) => line(x, 100, x, 108, 2.6) + Y(x, 124, i * 40 + ' m')).join('') + ok(60, 46, 380, 46, A, 3.4, 11) + ink([[380, 46], [392, 34], [380, 22]], 3.2, A) + ok(380, 22, 300, 22, A, 3.4, 11) + Y(210, 36, 'alınan yol', { c: A, k: 1 }) + Y(380, 124, '160 m') + line(380, 100, 380, 108, 2.6) + ok(60, 142, 300, 142, B, 4, 12) + Y(180, 160, 'yer değiştirme', { c: B, k: 1 })],
+  'har-radar': [220, 120, () => zemin(4, 216, 108) + araba(56, 106, PEN.sky, .95) + line(186, 108, 186, 46, 5) + yuv(186, 32, 24, 24, '#fff', 0, 3) + cember(186, 32, 21, 21, PEN.red, 5) + Y(186, 39, '50', { b: 18, k: 1 }) + ok(94, 88, 142, 88, A, 3.4, 10)],
+  'tur-otele': [140, 90, () => zemin(4, 136, 80) + kutu(12, 46, 32, 32, PEN.orange) + `<g opacity=".4">${kutu(92, 46, 32, 32, PEN.orange)}</g>` + ok(50, 60, 86, 60, PEN.ink, 3, 9)],
+  'tur-donme': [140, 90, () => line(70, 50, 58, 88, 4) + line(70, 50, 82, 88, 4) + [0, 90, 180, 270].map(q => at(70, 40, 1, q + 20, shape([[0, 0], [8, -14], [4, -34], [-6, -32], [-5, -12]], PEN.teal, 2.4, { o: .6 }))).join('') + dot(70, 40, 5, PEN.ink) + egri([[106, 60], [116, 38], [104, 16]], PEN.red, 2.8, 9)],
+  'tur-titre': [140, 90, () => kutu(40, 2, 60, 8, PEN.brown, .6) + [-.6, .6].map(q => line(70, 10, 70 + Math.sin(q) * 62, 10 + Math.cos(q) * 62, 1.8, GRI) + cember(70 + Math.sin(q) * 62, 10 + Math.cos(q) * 62, 9, 9)).join('') + line(70, 10, 70, 70, 2.4) + yuv(70, 74, 11, 11, PEN.purple, .6) + ok(56, 78, 42, 72, PEN.ink, 2.4, 7) + ok(84, 78, 98, 72, PEN.ink, 2.4, 7)],
+} };
