@@ -9,7 +9,6 @@ pdf: tyt-fizik-konulari-2027.pdf
 gorsel: tyt-fizik
 sayfa: TYT fizik konu haritası: 9 ve 10. sınıfın 10 ünitesi, her konunun yanında konu, soru ve tekrar kutuları
 guncelleme: 2026-12-26
-kontrol:
 
 ## 9. sınıf konuları {#sinif-9 yesil konular}
 

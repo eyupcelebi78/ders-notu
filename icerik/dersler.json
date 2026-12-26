@@ -4,7 +4,6 @@
     "yol": "/9-sinif/fizik/",
     "ad": "9. sınıf fizik",
     "seviye": "9. sınıf",
-    "brans": "FİZİK",
     "zemin": "#7446b8",
     "fosfor": "#cdbbe9",
     "kalem": "kalem-mor",
@@ -15,14 +14,13 @@
       { "ad": "Enerji", "renk": "turuncu", "konu": "İç enerji, ısı ve sıcaklık, öz ısı, hâl değişimi, ısıl denge ve ısı aktarımı.", "notlar": [{ "ad": "Isı, sıcaklık ve hâl değişimi" }, { "ad": "Isı aktarım yolları" }] }
     ]
   },
-  { "id": "9-biyoloji", "ad": "9. sınıf biyoloji", "brans": "BİYOLOJİ", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır" },
-  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "seviye": "TYT", "brans": "FİZİK", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır, AYT yolda", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
+  { "id": "9-biyoloji", "ad": "9. sınıf biyoloji", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır" },
+  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır, AYT yolda", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
   {
     "id": "7-fen",
     "yol": "/7-sinif/fen-bilimleri/",
     "ad": "7. sınıf fen",
     "seviye": "7. sınıf",
-    "brans": "FEN BİLİMLERİ",
     "zemin": "#b85607",
     "fosfor": "#fbcb9d",
     "kalem": "kalem-turuncu",

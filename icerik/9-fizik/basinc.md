@@ -10,7 +10,6 @@ sayfa: Sıvı basıncı: su kabı, P = h · d · g ve su cenderesi
 sayfa: Açık hava basıncı: Torricelli deneyi, dağ, pipet ve vantuz
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
 guncelleme: 2026-12-26
-kontrol:
 
 ## Basınç nedir? {#nedir sari}
 

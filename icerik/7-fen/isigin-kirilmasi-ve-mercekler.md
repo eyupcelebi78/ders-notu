@@ -10,7 +10,6 @@ sayfa: Işığın kırılmasında üç kural, havuzun sığ görünmesi ve prizm
 sayfa: İnce ve kalın kenarlı mercekler, kullanım yerleri ve göz kusurları
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
 guncelleme: 2026-12-26
-kontrol:
 
 ## Işığın kırılması nedir? {#nedir sari}
 

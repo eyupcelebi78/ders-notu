@@ -10,12 +10,12 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 ## Yayından önce mutlaka
 
-- **Hiçbir notu öğretmen kontrol etmedi.** Yedi not da yapay zekâyla hazırlandı. Fizik notlarını fizik, hücre notunu biyoloji, 7. sınıf notlarını fen bilimleri öğretmeni okumadan siteyi yayına alma. "Öğretmen kontrol etti" gibi bir cümleyi de gerçekten olmadan yazma.
+- **Notları öğretmen kontrol etmedi, edecek bir öğretmen de yok.** Yedi not da yapay zekâyla hazırlandı. Eyup sitede öğretmen bilgisi istemiyor: öğretmen adı, "öğretmen kontrol etti" ya da "kontrol edildi" yazma. Yayından önce notların bilgileri ve soru cevapları güvenilir kaynakla (MEB programı ve ders kitabı) karşılaştırılmalı, bu henüz yapılmadı. Yapay zekâ ibaresi yalnızca notun sonundaki satırda durur.
 - **"Yazılı Gecesi" notunun 5. ünite kısmı tahmin.** `7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf` 4. üniteyi (ışığın kırılması) ve 5. ünitenin atom, element, bileşik ve periyodik tablo kısmını kapsıyor. Karışımlar yok. MEB bu yazılının konu ve soru tablosunu 26 Aralık 2026'da henüz yayımlamamıştı. Tablo çıkınca kapsam kontrol edilmeli. O zamana kadar sayfada "yazılının kesin konuları" ya da "MEB tablosuna göre" yazma, konu sınırının okula göre değişebileceğini belirt.
 - **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/sablon/ortak.js` içindeki `AD` değişir.
 - **Adres geçici.** `https://example.com` yerine gerçek alan adını `KOK` sabitine yaz. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
 - **Dosya deposu:** PDF ve görseller şimdilik sitenin içinden gelir. Not sayısı 50-100 olunca bir depoya (Supabase Storage düşünülüyor) taşınacak: dosyaları `a/` ve `pdf/` klasörleriyle yükle, `ortak.js` içindeki `DOSYA` sabitine adresini yaz. Not metni her zaman HTML'in içinde kalır, tarayıcıda veritabanından yüklenmez.
-- **Boş alanlar:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`) ve not sayfalarındaki `[ÖĞRETMENİN ADI, ...]`. İkincisi, not dosyasındaki `kontrol:` satırına öğretmenin adı ve branşı yazılınca dolar. Öğretmen gerçekten okumadan yazma.
+- **Boş alan:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`).
 - Yayınlanacak sürümü `npm run yayin` ile üret. `[` ile başlayan yer tutucu ya da `example.com` kalmışsa durur ve yerini söyler.
 
 ## Deneme sürümü (Railway)
