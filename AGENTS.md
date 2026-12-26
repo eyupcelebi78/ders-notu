@@ -20,7 +20,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 ## Deneme sürümü (Railway)
 
-Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. Çalışma dalına her push bu sürümü yeniler, `site/` klasörünü üretip commit etmeyi unutma. Adres herkese açıktır ama `Caddyfile` içindeki `X-Robots-Tag: noindex` Google'a kapatır. Bu satırı yalnızca "Yayından önce mutlaka" listesi bitip gerçek yayına geçerken sil.
+Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. `site/` klasörünü üretip commit et ve çalışma dalına gönder. 26 Aralık 2026'da push tek başına yükleme başlatmadı: Railway'de `site` servisinin GitHub kaynağını aynı dalla yeniden bağlamak son sürümü yükler. Sonra canlı sayfayı `site/` ile karşılaştır. Adres herkese açıktır ama `Caddyfile` içindeki `X-Robots-Tag: noindex` Google'a kapatır. Bu satırı yalnızca "Yayından önce mutlaka" listesi bitip gerçek yayına geçerken sil.
 
 ## Klasörler
 
