@@ -1,5 +1,5 @@
 // Toplama sayfası: bir dersin üniteleri ve notları
-const { KOK, C, LAZY, img, ust, alt, yol, org, kirinti } = require('./ortak');
+const { KOK, C, LAZY, img, ust, alt, yol, org, kirinti, adimlar } = require('./ortak');
 const M = require('../metin');
 
 module.exports = (d, site) => {
@@ -14,7 +14,7 @@ module.exports = (d, site) => {
       const ic = s => s.startsWith('$ ') ? (s.includes('|') ? P(s) : `<div style="padding-block:20px">${P(s)}</div>`) : P(s, ' style="margin-top:8px"');
       return `<section class="b" aria-labelledby="${x.id}" style="padding-block:clamp(40px,6vw,72px)"><h2 id="${x.id}">${x.ad}</h2><ul class="iki" style="list-style:none;margin:26px 0 0;padding:0;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">${M.kartlar(ust).map(k => `<li><h3>${k.ad}</h3>${k.ic.map(ic).join('')}</li>`).join('')}</ul>${son.map(s => P(s, ' style="margin-top:26px"')).join('')}</section>`;
     },
-    adimlar: x => `<section class="b" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2>${x.ad}</h2><ol style="margin:18px 0 0;padding-left:1.3em;max-width:62ch;display:grid;gap:10px">${M.maddeler(x.parcalar[0], site.adres)}</ol></section>`,
+    adimlar: x => adimlar(x, site),
   };
   const html = `
 ${ust(site, '#fff', d.zemin)}

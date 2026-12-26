@@ -25,7 +25,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 | `icerik/dersler.json` | Dersler, renkleri, üniteleri ve not listesi. |
 | `icerik/ana-sayfa.json` | Ana sayfadaki tanıtımlar. |
 | `icerik/<ders>/*.md` | Her not için bir dosya. `_ders.md` dersin toplama sayfasıdır. |
-| `site-kaynak/sablon/` | Sayfa şablonları (`ana`, `ders`, `not`), ortak parçalar ve `stil.css`. |
+| `site-kaynak/sablon/` | Sayfa şablonları (`ana`, `ders`, `not`, `poster`), ortak parçalar ve `stil.css`. |
 | `site-kaynak/metin.js` | İçerik dosyalarını okur, büyüklük renklerini tutar. |
 | `site-kaynak/uret.js` | İçeriği şablonla birleştirir, kontrol eder, `site/` klasörünü baştan yazar. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
@@ -43,7 +43,7 @@ npm run site      # sayfaları üretir
 npm run yayin     # aynısı, boş alan kalmışsa durur
 npm run onizle    # site/ klasörünü tarayıcıda açar
 npm run notlar    # PDF'leri yeniden üretir (Chrome gerekir)
-npm run gorsel    # görselleri yeniden keser, önce "notlar" çalışmalı
+npm run gorsel    # görselleri yeniden keser, önce "notlar" çalışmalı (tek not: npm run gorsel -- tyt-fizik)
 ```
 
 Chrome bulunamazsa yolunu `CHROME` ortam değişkeniyle ver. Sayfalar arası bağlantılar `/` ile başladığı için HTML'i çift tıklayarak değil `npm run onizle` ile aç.
@@ -67,7 +67,10 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `> metin`, `>mor metin` | Çerçeveli kutu |
 | `**kalın**`, `[yazı](9-fizik/basinc)` | Kalın yazı, başka nota bağlantı |
 | `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler, "en çok karışanlar", `? soru` ve `= cevap` |
-| `{kartlar}`, `{adimlar}` | Yalnızca `_ders.md` içinde: yan yana kartlar, sarı adım listesi |
+| `{kartlar}`, `{adimlar}` | `_ders.md` içinde yan yana kartlar ve sarı adım listesi (`{adimlar}` posterde de çalışır) |
+| `### Enerji {tyt-simsek sari}` | Yalnızca `{konular}` bölümünde: ünite adı, çizimi, rengi. Altına `- konu` satırları gelir |
+
+Tek sayfalık konu haritası için dosyanın başına `tur: poster` ve `kaynak:` yaz, `icerik/tyt/fizik-konulari.md` örnektir. Posterde soru bölümü gerekmez. Toplama sayfası olmayan derste notlar `dersler.json` içinde `uniteler` yerine doğrudan `notlar` listesine yazılır, ana sayfadaki kalem ilk hazır nota gider.
 
 Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını üretici sağlar.
 
@@ -79,7 +82,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/` | Hazır, toplama sayfası | 9 sınıf fizik notları (ayda 1.300) |
 | `/9-sinif/fizik/basinc/` | Hazır | 9. sınıf fizik basınç ders notu |
 | `/9-sinif/fizik/kaldirma-kuvveti/` | **Yapılacak**, PDF hazır (5 sayfa, Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
-| `/tyt/fizik-konulari/` | **Yapılacak**, tek sayfalık poster PDF hazır | tyt fizik konuları (ayda 14.800) |
+| `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | **Yapılacak**, PDF hazır | hücre ve organeller ders notu |
 | `/7-sinif/fen-bilimleri/` | **Yapılacak**, toplama sayfası | 7. sınıf fen bilimleri konu anlatımı pdf |
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | **Yapılacak**, PDF hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
@@ -91,8 +94,8 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 Bu sayfaları yaparken:
 
 - Metni PDF'ten uydurmadan al: `notlar/kaynak/` içinde `kaldirma.js`, `tyt-fizik.js`, `hucre.js`, `isik.js`, `madde.js`, `gece7.js`. Sayfa görselleri `site-kaynak/a/` içinde hazır (`kaldirma-1.webp`, `isik-1.webp`, `madde-1.webp`, `gece7-1.webp` gibi). Tek tek çizim gerekiyorsa `gorsel.js` içine kesim koordinatı ekle, Basınç satırı örnektir.
-- Basınç sayfasının düzenini izle. TYT haritası tek sayfalık posterdir: sayfayı büyük göster, konu listesini altında metin olarak da ver.
-- Eski durum yazılarını düzelt. Ana sayfa "5 not yolda", "Tek sayfalık konu haritaları yolda" ve "Yazılı notları yolda" diyor, 9. sınıf fizik sayfası da kaldırma kuvvetini "Hazırlanıyor" gösteriyor. PDF'ler artık hazır, ama yazıyı sayfa yapılınca değiştir.
+- Basınç sayfasının düzenini izle.
+- Eski durum yazılarını düzelt. Ana sayfa "Yazılı notları yolda" diyor (`dersler.json` içindeki `durum`), 9. sınıf fizik sayfası da kaldırma kuvvetini "Hazırlanıyor" gösteriyor. PDF'ler artık hazır, ama yazıyı sayfa yapılınca değiştir. Not sayıları kendiliğinden güncellenir.
 - 7. sınıf notları yeni programa göredir. Sayfaya programda olmayan sınır açısı, tam yansıma, görüntü çizimi, katyon ve anyon terimlerini ekleme.
 
 ## Tasarım kuralları

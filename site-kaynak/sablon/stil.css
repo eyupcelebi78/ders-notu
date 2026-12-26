@@ -10,4 +10,5 @@ body{margin:0;background:#fff}a{color:#5b32a0}a:hover{color:#20295c}
 .kalemli{display:flex;align-items:center;min-height:108px;color:#20295c;text-decoration:none;gap:14px}.kalemli img{flex:0 0 clamp(170px,44vw,560px);margin-right:-60px;transition:transform .25s}a.kalemli:hover img{transform:translateX(-14px)}
 .sayfalar{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 30px;scrollbar-color:#20295c transparent}.sayfalar li{flex:0 0 min(84%,430px);scroll-snap-align:start}
 .iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:center}@media(min-width:760px){.sag{order:2}}.s details{border-bottom:2px solid #20295c;padding:6px 0}.s summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:600}
+.poster{display:grid;gap:32px clamp(28px,5vw,72px);margin-top:14px}@media(min-width:860px){.poster{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}.konular{list-style:none;margin:0;padding:0;display:grid;gap:5px}.konular a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.kalemli img{transition:none}}

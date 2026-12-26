@@ -2,11 +2,11 @@
 const fs = require('fs');
 
 // Fosforlu kalem renkleri (bölüm başlıkları)
-const FOS = { sari: '#fbe08a', turuncu: '#fbcb9d', turkuaz: '#9ddfe3', yesil: '#c5e58a', kirmizi: '#f7b4b4', mavi: '#a8dcf7', pembe: '#f9bcd8', mor: '#cdbbe9' };
+const FOS = { sari: '#fbe08a', turuncu: '#fbcb9d', turkuaz: '#9ddfe3', yesil: '#c5e58a', kirmizi: '#f7b4b4', mavi: '#a8dcf7', pembe: '#f9bcd8', mor: '#cdbbe9', kahve: '#dcc3ae' };
 const KUTU = { turuncu: '#f5862a', mor: '#7446b8' };
 // Bir büyüklük her yerde aynı renktedir
 const BUYUKLUK = { P: '#7446b8', F: '#d42f2f', A: '#1d74b8', h: '#0b7d85', d: '#b85607', g: '#23803a' };
-const TUR = ['ornekler', 'karisan', 'sorular', 'kartlar', 'adimlar'];
+const TUR = ['ornekler', 'karisan', 'sorular', 'kartlar', 'adimlar', 'konular'];
 
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 

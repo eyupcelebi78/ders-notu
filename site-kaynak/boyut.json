@@ -150,5 +150,45 @@
  "kalem-kirmizi": [
   1144,
   220
+ ],
+ "tyt-atom": [
+  163,
+  145
+ ],
+ "tyt-kap": [
+  158,
+  122
+ ],
+ "tyt-araba": [
+  176,
+  112
+ ],
+ "tyt-simsek": [
+  96,
+  164
+ ],
+ "tyt-termometre": [
+  77,
+  175
+ ],
+ "tyt-yuk": [
+  170,
+  82
+ ],
+ "tyt-miknatis": [
+  150,
+  179
+ ],
+ "tyt-yuzen": [
+  177,
+  116
+ ],
+ "tyt-dalga": [
+  180,
+  102
+ ],
+ "tyt-mercek": [
+  177,
+  164
  ]
 }

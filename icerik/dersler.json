@@ -16,6 +16,6 @@
     ]
   },
   { "id": "9-biyoloji", "ad": "9. sınıf biyoloji", "brans": "BİYOLOJİ", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır" },
-  { "id": "tyt", "ad": "TYT ve AYT fizik", "brans": "FİZİK", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "Tek sayfalık konu haritaları yolda" },
+  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "seviye": "TYT", "brans": "FİZİK", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır, AYT yolda", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
   { "id": "7-fen", "ad": "7. sınıf fen", "brans": "FEN BİLİMLERİ", "zemin": "#b85607", "fosfor": "#fbcb9d", "kalem": "kalem-turuncu", "durum": "Yazılı notları yolda" }
 ]

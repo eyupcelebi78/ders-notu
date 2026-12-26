@@ -1,7 +1,8 @@
 // Notlardaki çizimleri zeminsiz görsel olarak keser, siteye özel kalemleri çizer
 // Önce "npm run notlar" çalışmalı: görseller notların HTML'inden kesilir
+// Tek notu kesmek için: npm run gorsel -- tyt-fizik
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), sharp = require('sharp'); const K = require('../notlar/kaynak/kalem'); const { PEN, shape, ink, line, seed, swipe, fill, white, r } = K;
-const OUT = path.join(__dirname, 'a/'), NOT = path.join(__dirname, '../notlar'), boyut = {};
+const OUT = path.join(__dirname, 'a/'), NOT = path.join(__dirname, '../notlar'), istenen = process.argv.slice(2), boyut = istenen.length ? JSON.parse(fs.readFileSync(path.join(__dirname, 'boyut.json'))) : {};
 const yaz = async (n, buf, kes) => { let r = sharp(buf); if (kes) r = r.trim({ background: '#00000000', threshold: 0 }); else if (/-\d$/.test(n)) r = r.resize(1000, 1414, { fit: 'fill' }).flatten({ background: '#fff' }); const i = await r.webp({ quality: 84 }).toFile(OUT + n + '.webp'); boyut[n] = [i.width, i.height]; };
 const kalem = c => { // uç solda, gövde sağa uzanır
   seed(11); const g = [];
@@ -12,12 +13,14 @@ const kalem = c => { // uç solda, gövde sağa uzanır
   g.push(line(470, 14, 470, 97, 3.4, PEN.ink, 1));
   return `<svg xmlns="http://www.w3.org/2000/svg" width="572" height="110" viewBox="0 0 572 110">${g.join('')}</svg>`; };
 (async () => { const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
-  const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
-  for (const [f, k] of [['basinc', { raptiye: [0, 482, 84, 262, 240], tugla: [0, 40, 588, 370, 222], sivi: [1, 60, 138, 346, 292], kaplar: [1, 44, 528, 440, 146], cenderesi: [1, 60, 764, 348, 254], torricelli: [2, 52, 224, 314, 384], dag: [2, 42, 660, 362, 188], pipet: [2, 60, 906, 92, 158], vantuz: [2, 406, 920, 92, 144] }], ['hucre', {}], ['kaldirma', {}], ['tyt-fizik', {}], ['isik', {}], ['madde', {}], ['gece7', {}]]) {
+  for (const [f, k, buyut = 2] of [['basinc', { raptiye: [0, 482, 84, 262, 240], tugla: [0, 40, 588, 370, 222], sivi: [1, 60, 138, 346, 292], kaplar: [1, 44, 528, 440, 146], cenderesi: [1, 60, 764, 348, 254], torricelli: [2, 52, 224, 314, 384], dag: [2, 42, 660, 362, 188], pipet: [2, 60, 906, 92, 158], vantuz: [2, 406, 920, 92, 144] }], ['hucre', {}], ['kaldirma', {}], ['tyt-fizik', { 'tyt-atom': [0, 47, 195, 46, 48], 'tyt-kap': [0, 47, 342, 46, 48], 'tyt-araba': [0, 47, 465, 46, 48], 'tyt-simsek': [0, 47, 611, 46, 48], 'tyt-termometre': [0, 47, 781, 46, 48], 'tyt-yuk': [0, 47, 951, 46, 48], 'tyt-miknatis': [0, 417, 195, 46, 48], 'tyt-yuzen': [0, 417, 359, 46, 48], 'tyt-dalga': [0, 417, 475, 46, 48], 'tyt-mercek': [0, 417, 662, 46, 48] }, 4], ['isik', {}], ['madde', {}], ['gece7', {}]].filter(([f]) => !istenen.length || istenen.includes(f))) {
+    const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: buyut }); // küçük çizimler daha yakından çekilir
     await p.goto('file://' + path.join(NOT, f + '.html')); await p.evaluate(() => document.fonts.ready);
     for (const [i, s] of (await p.$$('section')).entries()) await yaz(`${f}-${i + 1}`, await s.screenshot());
     await p.addStyleTag({ content: 'section,html,body{background:none!important}section h1,section .foot{visibility:hidden}' });
     for (const [n, [s, x, y, w, h]] of Object.entries(k)) await yaz(n, await p.screenshot({ clip: { x, y: y + s * 1122.5, width: w, height: h }, omitBackground: true, fullPage: true }), true);
+    await p.close();
   }
-  for (const [n, c] of Object.entries({ mor: PEN.purple, yesil: PEN.green, turuncu: PEN.orange, kirmizi: PEN.red })) { await p.setContent(`<body style="margin:0">${kalem(c)}`); await yaz('kalem-' + n, await (await p.$('svg')).screenshot({ omitBackground: true })); }
+  const p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
+  if (!istenen.length) for (const [n, c] of Object.entries({ mor: PEN.purple, yesil: PEN.green, turuncu: PEN.orange, kirmizi: PEN.red })) { await p.setContent(`<body style="margin:0">${kalem(c)}`); await yaz('kalem-' + n, await (await p.$('svg')).screenshot({ omitBackground: true })); }
   fs.writeFileSync(path.join(__dirname, 'boyut.json'), JSON.stringify(boyut, null, 1)); await b.close(); })();

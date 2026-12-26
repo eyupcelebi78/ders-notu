@@ -9,11 +9,11 @@ module.exports = (ana, site) => {
     const h = d.notlar.filter(n => n.sayfa), y = d.notlar.length - h.length;
     return (h.length === 1 ? `${h[0].ad} notu hazır` : `${h.length} not hazır`) + (y ? `, ${y} not yolda` : '');
   };
-  const kalemli = d => { const i = `<span style="flex:1"><span class="el fos" style="background:${d.fosfor};font-size:clamp(23px,4vw,42px);font-weight:760">${d.ad}</span><span style="display:block;margin-top:6px">${durum(d)}</span></span>${img(d.kalem, '', '', LAZY)}`; return `<li>${d.sayfa ? `<a class="kalemli" href="${d.yol}">${i}</a>` : `<div class="kalemli">${i}</div>`}</li>`; };
+  const kalemli = d => { const ilk = d.notlar.find(n => n.sayfa), git = d.sayfa ? d.yol : ilk && ilk.sayfa.yol, i = `<span style="flex:1"><span class="el fos" style="background:${d.fosfor};font-size:clamp(23px,4vw,42px);font-weight:760">${d.ad}</span><span style="display:block;margin-top:6px">${durum(d)}</span></span>${img(d.kalem, '', '', LAZY)}`; return `<li>${git ? `<a class="kalemli" href="${git}">${i}</a>` : `<div class="kalemli">${i}</div>`}</li>`; };
   const vitrin = (v, i) => {
     const n = site.vitrin[i], sag = i % 2, renk = site.dersler.find(d => d.id === v.ders).zemin;
     const kagit = `<div class="kagit" style="max-width:440px;${sag ? 'justify-self:end;transform:rotate(2deg)' : 'transform:rotate(-2deg)'}">${img(...v.gorsel, '', LAZY)}</div>`;
-    const yazi = `<div><h2 id="${v.id}">${v.ad}</h2><p style="font-size:19px;margin:14px 0 ${n ? '24px' : '0'}">${v.metin}</p>${n ? `<a class="dug" style="background:#fff;color:${C.ink}" href="${n.yol}">${v.ad} notunu aç</a>` : ''}</div>`;
+    const yazi = `<div><h2 id="${v.id}">${v.ad}</h2><p style="font-size:19px;margin:14px 0 ${n ? '24px' : '0'}">${v.metin}</p>${n ? `<a class="dug" style="background:#fff;color:${C.ink}" href="${n.yol}">${v.dugme || v.ad + ' notunu aç'}</a>` : ''}</div>`;
     return `<section aria-labelledby="${v.id}" style="background:${renk};color:#fff"><div class="b iki" style="padding-block:clamp(44px,6vw,80px)">${sag ? yazi + kagit : kagit + yazi}</div></section>`;
   };
   const g = ana.giris, ilk = site.notlar[g.not];

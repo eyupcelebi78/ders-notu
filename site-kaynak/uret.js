@@ -11,11 +11,11 @@ const dene = (ad, f) => { try { return f(); } catch (e) { hatalar.push(`${ad}: $
 const ana = json('ana-sayfa.json'), dersler = json('dersler.json'), notlar = {};
 for (const d of dersler) {
   if (var_(`${d.id}/_ders.md`)) d.sayfa = oku(path.join(ICERIK, d.id, '_ders.md'));
-  d.notlar = (d.uniteler || []).flatMap(u => u.notlar);
+  d.notlar = d.notlar || (d.uniteler || []).flatMap(u => u.notlar);
   for (const n of d.notlar) if (n.dosya && var_(`${d.id}/${n.dosya}.md`)) dene(`${d.id}/${n.dosya}.md`, () => {
     const s = oku(path.join(ICERIK, d.id, n.dosya + '.md')), b = s.bilgi;
-    for (const k of ['baslik', 'aciklama', 'h1', 'kisa', 'giris', 'pdf', 'gorsel', 'guncelleme']) if (!b[k]) throw new Error(`"${k}" eksik`);
-    s.sorular = s.bolumler.find(x => x.tur === 'sorular'); if (!s.sorular) throw new Error('{sorular} bölümü yok');
+    for (const k of ['baslik', 'aciklama', 'h1', 'kisa', 'giris', 'pdf', 'gorsel', 'guncelleme', ...(b.tur === 'poster' ? ['kaynak'] : [])]) if (!b[k]) throw new Error(`"${k}" eksik`);
+    s.sorular = s.bolumler.find(x => x.tur === 'sorular'); if (!s.sorular && b.tur !== 'poster') throw new Error('{sorular} bölümü yok');
     s.mb = (fs.statSync(path.join(PDF, b.pdf)).size / 1e6).toFixed(1).replace('.', ',');
     n.sayfa = notlar[`${d.id}/${n.dosya}`] = Object.assign(s, { ders: d, yol: `${d.yol}${n.dosya}/` });
   });
@@ -30,7 +30,7 @@ bitir();
 const sayfalar = [
   dene('ana sayfa', () => require('./sablon/ana')(ana, site)),
   ...dersler.filter(d => d.sayfa).map(d => dene(`${d.id}/_ders.md`, () => require('./sablon/ders')(d, site))),
-  ...Object.entries(notlar).map(([k, n]) => dene(k + '.md', () => require('./sablon/not')(n, site))),
+  ...Object.entries(notlar).map(([k, n]) => dene(k + '.md', () => require(n.bilgi.tur === 'poster' ? './sablon/poster' : './sablon/not')(n, site))),
 ];
 bitir();
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
