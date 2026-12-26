@@ -91,11 +91,11 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/basinc/` | Hazır | 9. sınıf fizik basınç ders notu |
 | `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
-| `/9-sinif/biyoloji/hucre-ve-organeller/` | **Yapılacak**, PDF hazır | hücre ve organeller ders notu |
+| `/9-sinif/biyoloji/hucre-ve-organeller/` | Hazır. Biyolojinin toplama sayfası yok | hücre ve organeller ders notu |
 | `/7-sinif/fen-bilimleri/` | Hazır, toplama sayfası. 7 ünitenin adı ve sırası Maarif sitesindeki sayfa başlıklarından | 7. sınıf fen bilimleri konu anlatımı pdf |
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
-| `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | **Yapılacak**, PDF hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
-| `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | **Yapılacak**, PDF hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
+| `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | Hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
+| `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | Hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
 
 "Yapılacak" yazan adresler öneridir. Hacimler Semrush'ın Türkiye tahminidir (Aralık 2026).
 

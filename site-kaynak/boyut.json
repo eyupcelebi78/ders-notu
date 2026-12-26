@@ -306,5 +306,157 @@
  "isik-sise": [
   645,
   325
+ ],
+ "hucre-bakteri": [
+  677,
+  493
+ ],
+ "hucre-okaryot": [
+  626,
+  462
+ ],
+ "hucre-hayvan": [
+  1435,
+  1248
+ ],
+ "hucre-yol": [
+  1318,
+  299
+ ],
+ "hucre-bitki": [
+  743,
+  601
+ ],
+ "hucre-iskelet": [
+  207,
+  179
+ ],
+ "hucre-ribozom": [
+  139,
+  140
+ ],
+ "hucre-sentrozom": [
+  166,
+  159
+ ],
+ "hucre-er": [
+  202,
+  98
+ ],
+ "hucre-golgi": [
+  195,
+  119
+ ],
+ "hucre-lizozom": [
+  154,
+  151
+ ],
+ "hucre-peroksizom": [
+  153,
+  147
+ ],
+ "hucre-koful": [
+  172,
+  146
+ ],
+ "hucre-mitokondri": [
+  208,
+  120
+ ],
+ "hucre-kloroplast": [
+  211,
+  124
+ ],
+ "hucre-cekirdek": [
+  214,
+  208
+ ],
+ "madde-atom": [
+  618,
+  567
+ ],
+ "madde-m1": [
+  68,
+  66
+ ],
+ "madde-m2": [
+  144,
+  144
+ ],
+ "madde-m3": [
+  142,
+  143
+ ],
+ "madde-m4": [
+  148,
+  149
+ ],
+ "madde-m5": [
+  149,
+  149
+ ],
+ "madde-m6": [
+  155,
+  151
+ ],
+ "madde-ayni": [
+  489,
+  181
+ ],
+ "madde-farkli": [
+  584,
+  187
+ ],
+ "madde-formul": [
+  594,
+  160
+ ],
+ "madde-tablo": [
+  1387,
+  498
+ ],
+ "madde-sodyum": [
+  568,
+  228
+ ],
+ "madde-klor": [
+  636,
+  239
+ ],
+ "madde-homojen": [
+  227,
+  257
+ ],
+ "madde-heterojen": [
+  227,
+  257
+ ],
+ "madde-kucuk": [
+  199,
+  168
+ ],
+ "madde-karistir": [
+  197,
+  196
+ ],
+ "madde-sicak": [
+  200,
+  232
+ ],
+ "madde-buhar": [
+  211,
+  275
+ ],
+ "madde-huni": [
+  234,
+  292
+ ],
+ "madde-damitma": [
+  386,
+  274
+ ],
+ "madde-sema": [
+  1318,
+  350
  ]
 }

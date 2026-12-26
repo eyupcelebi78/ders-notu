@@ -14,8 +14,8 @@
       { "ad": "Enerji", "renk": "turuncu", "konu": "İç enerji, ısı ve sıcaklık, öz ısı, hâl değişimi, ısıl denge ve ısı aktarımı.", "notlar": [{ "ad": "Isı, sıcaklık ve hâl değişimi" }, { "ad": "Isı aktarım yolları" }] }
     ]
   },
-  { "id": "9-biyoloji", "ad": "9. sınıf biyoloji", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır" },
-  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır, AYT yolda", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
+  { "id": "9-biyoloji", "yol": "/9-sinif/biyoloji/", "ad": "9. sınıf biyoloji", "seviye": "9. sınıf", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır", "notlar": [{ "ad": "Hücre ve organeller", "dosya": "hucre-ve-organeller" }] },
+  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
   {
     "id": "7-fen",
     "yol": "/7-sinif/fen-bilimleri/",
@@ -29,7 +29,7 @@
       {"ad": "Kuvvet ve Enerjiyi Keşfedelim", "renk": "kirmizi", "konu": "Kuvvet, iş ve enerji ilişkisi; kinetik ve potansiyel enerji, enerji dönüşümleri.", "notlar": []},
       {"ad": "Vücudumuzdaki Sistemler", "renk": "pembe", "konu": "Sindirim, dolaşım, solunum ve boşaltım sistemleri.", "notlar": []},
       {"ad": "Işığın Kırılması ve Mercekler", "renk": "turuncu", "konu": "Işığın ortam değiştirirken kırılması, ince ve kalın kenarlı mercekler.", "notlar": [{"ad": "Işığın kırılması ve mercekler", "dosya": "isigin-kirilmasi-ve-mercekler"}]},
-      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk"}]},
+      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk"}, {"ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili"}]},
       {"ad": "Elektriklenme", "renk": "sari", "konu": "Elektrik yükleri ve elektriklenme.", "notlar": []},
       {"ad": "Sürdürülebilir Yaşam ve Enerji", "renk": "yesil", "konu": "Besin zinciri ve enerji akışı, sürdürülebilir yaşam.", "notlar": []}
     ]

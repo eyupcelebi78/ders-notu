@@ -28,7 +28,7 @@ module.exports = (n, site) => {
   return notSayfasi(n, { tur: 'Ders notu', html: `
 ${ust(site, '#fff', ders.zemin)}
 <main>
-<section style="background:${ders.zemin};color:#fff;padding-block:6px 14px;overflow:hidden"><div class="b">${yol(b.kisa, `<a href="${ders.yol}" style="color:#fff">${ders.ad}</a><span aria-hidden="true">/</span>`)}<h1 style="margin-top:12px">${b.h1}</h1><div style="display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin:18px 0 26px"><p style="font-size:20px;flex:1 1 380px">${b.giris}</p>${pdf}</div></div>
+<section style="background:${ders.zemin};color:#fff;padding-block:6px 14px;overflow:hidden"><div class="b">${yol(b.kisa, ders.sayfa && `<a href="${ders.yol}" style="color:#fff">${ders.ad}</a><span aria-hidden="true">/</span>`)}<h1 style="margin-top:12px">${b.h1}</h1><div style="display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin:18px 0 26px"><p style="font-size:20px;flex:1 1 380px">${b.giris}</p>${pdf}</div></div>
 <div class="b" style="padding-right:0"><ul class="sayfalar" id="sayfalar" tabindex="0" aria-label="Notun sayfaları, yana kaydır" style="list-style:none;margin:0;padding-left:0">${b.sayfa.map((t, i) => `<li><div class="kagit">${img(`${b.gorsel}-${i + 1}`, t, '', i ? LAZY : '', '(max-width:510px) 84vw, 430px')}</div></li>`).join('')}</ul></div></section>
 <article class="b kareli" style="padding-block:clamp(20px,3vw,40px)">
 ${govde.map(x => bolum[x.tur](x)).join('\n')}
@@ -36,6 +36,6 @@ ${govde.map(x => bolum[x.tur](x)).join('\n')}
 ${bul('karisan').map(bolum.karisan).join('')}
 <section class="b kareli" aria-labelledby="dene" style="padding-block:clamp(40px,6vw,72px)"><h2 id="dene">${n.sorular.ad}</h2><ol style="list-style:none;margin:14px 0 34px;padding:0;max-width:820px">
 ${M.sorular(n.sorular).map(([s, c], i) => `<li><details><summary>${i + 1}. ${ic(s)}</summary><p style="padding:0 0 14px">${ic(c)}</p></details></li>`).join('\n')}
-</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">${pdf}<a href="${ders.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${ders.ad} ders notlarının hepsi</a>${komsu.map(k => `<a href="${k.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${notAdi(k)}</a>`).join('')}</div>${kunye(n)}</section>
+</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">${pdf}${ders.sayfa ? `<a href="${ders.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${ders.ad} ders notlarının hepsi</a>` : ''}${komsu.map(k => `<a href="${k.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${notAdi(k)}</a>`).join('')}</div>${kunye(n)}</section>
 </main>${alt(site)}` });
 };
