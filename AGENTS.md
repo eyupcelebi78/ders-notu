@@ -18,6 +18,10 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 - **Boş alanlar:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`) ve not sayfalarındaki `[ÖĞRETMENİN ADI, ...]`. İkincisi, not dosyasındaki `kontrol:` satırına öğretmenin adı ve branşı yazılınca dolar. Öğretmen gerçekten okumadan yazma.
 - Yayınlanacak sürümü `npm run yayin` ile üret. `[` ile başlayan yer tutucu ya da `example.com` kalmışsa durur ve yerini söyler.
 
+## Deneme sürümü (Railway)
+
+Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. Çalışma dalına her push bu sürümü yeniler, `site/` klasörünü üretip commit etmeyi unutma. Adres herkese açıktır ama `Caddyfile` içindeki `X-Robots-Tag: noindex` Google'a kapatır. Bu satırı yalnızca "Yayından önce mutlaka" listesi bitip gerçek yayına geçerken sil.
+
 ## Klasörler
 
 | Yol | Ne |

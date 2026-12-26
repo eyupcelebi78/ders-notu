@@ -1,0 +1,14 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	# Deneme sürümü Google'da çıkmasın. Gerçek yayında bu satır silinir.
+	header X-Robots-Tag "noindex, nofollow"
+	@dosya path /a/* /pdf/*
+	header @dosya Cache-Control "public, max-age=3600"
+	file_server
+}
