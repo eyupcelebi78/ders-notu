@@ -1,0 +1,14 @@
+{
+  "baslik": "Ücretsiz Ders Notları PDF: Renkli ve Çizimli",
+  "aciklama": "Fizik, biyoloji ve fen konuları kareli deftere keçeli kalemle çizilmiş gibi. Her notu sayfada oku ya da üye olmadan A4 PDF olarak indir.",
+  "paylasimGorseli": "hucre-2",
+  "giris": {
+    "not": "9-fizik/basinc",
+    "on": ["basinc-1", "Basınç ders notunun ilk sayfası: raptiye çizimi ve P = F / A formülü"],
+    "arka": ["hucre-2", "Keçeli kalemle çizilmiş hayvan hücresi ve organelleri notu"]
+  },
+  "vitrin": [
+    { "id": "hazir", "ders": "9-fizik", "not": "9-fizik/basinc", "ad": "Basınç", "metin": "9. sınıf fizik, 4 sayfa. Katı, sıvı ve açık hava basıncı, su cenderesi, Torricelli deneyi. Son sayfada cevaplı 5 soru var.", "gorsel": ["basinc-3", "Açık hava basıncı sayfası: Torricelli deneyi, dağ ve pipet çizimleri"] },
+    { "id": "hucre", "ders": "9-biyoloji", "not": "9-biyoloji/hucre-ve-organeller", "ad": "Hücre ve organeller", "metin": "9. sınıf biyoloji, 4 sayfa. Hayvan ve bitki hücresi, bütün organeller, prokaryot ile ökaryot farkı ve cevaplı 5 soru.", "gorsel": ["hucre-3", "Organeller sayfası: ribozom, golgi, lizozom, mitokondri ve kloroplast çizimleri"] }
+  ]
+}

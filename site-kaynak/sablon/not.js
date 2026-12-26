@@ -1,0 +1,39 @@
+// Konu notu sayfası
+const { AD, KOK, C, LAZY, adres, img, ust, alt, yol, org, kirinti } = require('./ortak');
+const M = require('../metin');
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const tarih = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY[a - 1]} ${y}`; };
+
+module.exports = (n, site) => {
+  const { bilgi: b, ders } = n, P = s => M.parca(s, site.adres), ic = s => M.satirIci(s, site.adres);
+  const pdf = `<a class="dug" style="background:#ffd23f;color:#20295c" href="${b.pdf}" download>PDF’i indir (${n.mb} MB)</a>`;
+  const bas = x => `<span class="fos" style="background:${x.renk || M.FOS.sari}">${x.ad}</span>`;
+  let sira = 0;
+  const bolum = {
+    // Yazı ve çizim yan yana, sırayla sağa ve sola geçer
+    anlatim(x) {
+      const g = M.gorselOku(x.parcalar[0] || ''); if (!g || !x.id) throw new Error(`"${x.ad}" bölümünde #kimlik ya da ilk satırda çizim yok`);
+      const ilk = !sira, sol = sira++ % 2 === 0;
+      return `<section class="iki" style="padding-block:clamp(26px,4vw,48px)" aria-labelledby="${x.id}"><div class="${sol ? '' : 'sag'}"><h2 id="${x.id}" style="margin-bottom:16px">${bas(x)}</h2><div style="display:grid;gap:12px">${x.parcalar.slice(1).map(P).join('')}</div></div><div style="display:grid;place-items:center">${img(g.ad, g.alt, `width:min(100%,${g.en}px)`, ilk ? '' : LAZY)}</div></section>`;
+    },
+    // Küçük çizim ve yanında kısa yazı
+    ornekler: x => `<section aria-labelledby="${x.id}" style="padding-block:clamp(26px,4vw,48px)"><h2 id="${x.id}">${bas(x)}</h2><div class="iki" style="margin-top:22px">${x.parcalar.map(s => { const g = M.gorselOku(s); return `<div style="display:flex;gap:22px;align-items:center">${img(g.ad, g.alt, `flex:0 0 ${g.en}px;width:${g.en}px`, LAZY)}<p>${ic(g.metin)}</p></div>`; }).join('')}</div></section>`,
+    karisan: x => `<section class="b" aria-labelledby="karisan" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2 id="karisan">${x.ad}</h2><ul class="iki" style="margin:22px 0 0;padding:0;list-style:none;align-items:start;gap:24px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">${M.kartlar(x.parcalar).map(k => `<li><h3>${k.ad}</h3>${k.ic.map(ic).join('<br>')}</li>`).join('')}</ul></section>`,
+  };
+  const bul = t => n.bolumler.filter(x => x.tur === t), govde = n.bolumler.filter(x => ['anlatim', 'ornekler'].includes(x.tur));
+  const html = `
+${ust(site, '#fff', ders.zemin)}
+<main>
+<section style="background:${ders.zemin};color:#fff;padding-block:6px 14px;overflow:hidden"><div class="b">${yol(b.kisa, `<a href="${ders.yol}" style="color:#fff">${ders.ad}</a><span aria-hidden="true">/</span>`)}<h1 style="margin-top:12px">${b.h1}</h1><div style="display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin:18px 0 26px"><p style="font-size:20px;flex:1 1 380px">${b.giris}</p>${pdf}</div></div>
+<div class="b" style="padding-right:0"><ul class="sayfalar" id="sayfalar" tabindex="0" aria-label="Notun sayfaları, yana kaydır" style="list-style:none;margin:0;padding-left:0">${b.sayfa.map((t, i) => `<li><div class="kagit">${img(`${b.gorsel}-${i + 1}`, t, '', i ? LAZY : '')}</div></li>`).join('')}</ul></div></section>
+<article class="b kareli" style="padding-block:clamp(20px,3vw,40px)">
+${govde.map(x => bolum[x.tur](x)).join('\n')}
+</article>
+${bul('karisan').map(bolum.karisan).join('')}
+<section class="b kareli" aria-labelledby="dene" style="padding-block:clamp(40px,6vw,72px)"><h2 id="dene">${n.sorular.ad}</h2><ol style="list-style:none;margin:14px 0 34px;padding:0;max-width:820px">
+${M.sorular(n.sorular).map(([s, c], i) => `<li><details><summary>${i + 1}. ${ic(s)}</summary><p style="padding:0 0 14px">${ic(c)}</p></details></li>`).join('\n')}
+</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">${pdf}<a href="${ders.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${ders.ad} ders notlarının hepsi</a></div><p style="margin-top:30px;font-size:15px">Hazırlayan: ${AD}, yapay zekâ desteğiyle. Kontrol eden: ${b.kontrol || `[ÖĞRETMENİN ADI, ${ders.brans} ÖĞRETMENİ]`}. Son güncelleme: ${tarih(b.guncelleme)}.</p></section>
+</main>${alt(site)}`;
+  const url = KOK + n.yol, kapak = `${b.gorsel}-1`;
+  return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: 'Ders notu', educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: KOK + adres(kapak), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: url + b.pdf } }, kirinti([['Ana sayfa', '/'], [ders.ad, ders.yol], [b.kisa, n.yol]])] };
+};

@@ -1,105 +1,62 @@
-// Site sayfalarını üretir: çıktı ../site klasörüne yazılır
-const fs = require('fs'), path = require('path'), D = __dirname, CIKTI = path.join(D, '../site');
-const boyut = JSON.parse(fs.readFileSync(D + '/boyut.json'));
-const AD = 'Keçeli Not', KOK = 'https://example.com'; // geçici ad ve adres
-const C = { ink: '#20295c', sari: '#ffd23f', mor: '#7446b8', yesil: '#23803a', kirmizi: '#c92a2a' };
-const img = (n, alt, st = '', ek = '') => `<img src="@a:${n}@" width="${boyut[n][0]}" height="${boyut[n][1]}" alt="${alt}" style="${st}"${ek}>`;
-const LAZY = ' loading="lazy"';
-const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const P = '<b style="color:#7446b8">P</b>', F = '<b style="color:#d42f2f">F</b>', A = '<b style="color:#1d74b8">A</b>', h = '<b style="color:#0b7d85">h</b>', d = '<b style="color:#b85607">d</b>', g = '<b style="color:#23803a">g</b>';
-const css = `body{margin:0;background:#fff}a{color:#5b32a0}a:hover{color:#20295c}
-.s{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:#20295c;overflow-x:clip}.s *{box-sizing:border-box;min-width:0}.s img{max-width:100%;height:auto;display:block}
-.s h1,.s h2,.s h3,.el{font-family:'Shantell Sans','Comic Sans MS',cursive;font-variation-settings:'BNCE' 9,'INFM' 45;line-height:1.12;margin:0;text-wrap:balance}
-.s h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.02em}.s h2{font-size:clamp(28px,3.6vw,40px);font-weight:760}.s h3{margin-bottom:4px;font-size:22px;font-weight:700}.s p{margin:0;max-width:62ch}
-.b{padding-inline:max(18px,calc((100% - 1180px)/2))}.kareli{background:#fff linear-gradient(#e3eef6 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#e3eef6 1px,transparent 1px),linear-gradient(90deg,#e3eef6 1px,transparent 1px)}
-.dug{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border:3px solid #20295c;border-radius:26px 22px 28px 20px/22px 28px 20px 26px;background:#20295c;color:#fff;font:700 18px 'Shantell Sans',cursive;text-decoration:none;cursor:pointer}.dug:hover{background:#fff;color:#20295c}
-.ust a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.fos{padding:.02em .3em .06em;margin-left:-.3em;border-radius:4px 14px 6px 12px/10px 5px 12px 6px;line-height:1.36;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.kagit{background:#fff;box-shadow:0 1px 0 #20295c22,0 18px 34px -14px #20295c66}.s :focus-visible{outline:3px solid #1d74b8;outline-offset:3px}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}.fr>:first-child{border-bottom:.07em solid #20295c;padding:0 .2em}
-.kalemli{display:flex;align-items:center;min-height:108px;color:#20295c;text-decoration:none;gap:14px}.kalemli img{flex:0 0 clamp(170px,44vw,560px);margin-right:-60px;transition:transform .25s}a.kalemli:hover img{transform:translateX(-14px)}
-.sayfalar{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 30px;scrollbar-color:#20295c transparent}.sayfalar li{flex:0 0 min(84%,430px);scroll-snap-align:start}
-.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:center}@media(min-width:760px){.sag{order:2}}.s details{border-bottom:2px solid #20295c;padding:6px 0}.s summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:600}
-@media(prefers-reduced-motion:reduce){.kalemli img{transition:none}}`;
-const ust = (renk, zemin) => `<header class="b ust" style="background:${zemin};padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px"><a href="@Main@" class="el" style="color:${renk};font-size:25px;font-weight:800">${AD}</a><nav aria-label="Ana menü" style="display:flex;gap:22px"><a href="@Main@#dersler" style="color:${renk}">Dersler</a><a href="@Fizik9@" style="color:${renk}">9. sınıf fizik</a></nav></header>`;
-const alt = `<footer class="b" style="background:${C.ink};color:#fff;padding-block:44px"><div class="iki" style="align-items:start"><div><p class="el" style="font-size:25px;font-weight:800">${AD}</p><p style="margin-top:8px">Notları yapay zekâ desteğiyle hazırlıyoruz. Bir hata görürsen [E-POSTA ADRESİ] adresine yaz, düzeltelim.</p></div><nav aria-label="Alt menü" class="ust" style="display:flex;flex-direction:column"><a href="@Main@" style="color:#fff">Bütün dersler</a><a href="@Fizik9@" style="color:#fff">9. sınıf fizik ders notları</a><a href="@Basinc@" style="color:#fff">Basınç ders notu</a></nav></div></footer>`;
-const yol = (son, ara = '', r = '#fff') => `<nav aria-label="Sayfa yolu" class="ust" style="display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;font-size:15px"><a href="@Main@" style="color:${r}">Ana sayfa</a><span aria-hidden="true">/</span>${ara}<span>${son}</span></nav>`;
-const kalemli = (k, renk, ad, bilgi, href) => { const i = `<span style="flex:1"><span class="el fos" style="background:${renk};font-size:clamp(23px,4vw,42px);font-weight:760">${ad}</span><span style="display:block;margin-top:6px">${bilgi}</span></span>${img(k, '', '', LAZY)}`; return `<li>${href ? `<a class="kalemli" href="${href}">${i}</a>` : `<div class="kalemli">${i}</div>`}</li>`; };
+// icerik/ + sablon/ → site/. "--yayin" ile çalışınca boş alan ya da geçici adres kalırsa durur.
+const fs = require('fs'), path = require('path');
+const { oku } = require('./metin'), { AD, KOK, css, adres } = require('./sablon/ortak');
+const YAYIN = process.argv.includes('--yayin');
+const ICERIK = path.join(__dirname, '../icerik'), PDF = path.join(__dirname, '../notlar/pdf'), CIKTI = path.join(__dirname, '../site');
+const json = d => JSON.parse(fs.readFileSync(path.join(ICERIK, d), 'utf8')), var_ = d => fs.existsSync(path.join(ICERIK, d));
+const hatalar = [];
+const dene = (ad, f) => { try { return f(); } catch (e) { hatalar.push(`${ad}: ${e.message}`); } };
 
-const S = {};
-S.Main = { yol: '/', baslik: `Ücretsiz Ders Notları PDF: Renkli ve Çizimli | ${AD}`, aciklama: 'Fizik, biyoloji ve fen konuları kareli deftere keçeli kalemle çizilmiş gibi. Her notu sayfada oku ya da üye olmadan A4 PDF olarak indir.', govde: `
-${ust(C.ink, C.sari)}
-<main>
-<section class="b" style="background:${C.sari};padding-block:clamp(20px,4vw,52px) 0;overflow:hidden"><div class="iki">
-<div style="padding-bottom:clamp(4px,4vw,64px)"><h1>Keçeli kalemle çizilmiş ders notları</h1><p style="font-size:20px;margin:20px 0 26px">Bir konu, birkaç renkli sayfa. Sitede oku ya da PDF’i indirip çıktısını al. Ücretsiz, üyelik yok.</p><a class="dug" href="@Basinc@">Basınç notunu aç</a></div>
-<div style="position:relative;height:clamp(360px,44vw,540px)"><div class="kagit" style="position:absolute;width:62%;max-width:400px;right:0;top:44px;transform:rotate(6deg)">${img('hucre-2', 'Keçeli kalemle çizilmiş hayvan hücresi ve organelleri notu')}</div><div class="kagit" style="position:absolute;width:64%;max-width:410px;left:0;top:10px;transform:rotate(-4deg)">${img('basinc-1', 'Basınç ders notunun ilk sayfası: raptiye çizimi ve P = F / A formülü')}</div></div>
-</div></section>
-<section id="dersler" class="b kareli" style="padding-block:clamp(48px,7vw,88px);overflow:hidden"><h2>Hangi dersin kalemi?</h2><ul style="list-style:none;margin:22px 0 0;padding:0">
-${kalemli('kalem-mor', '#cdbbe9', '9. sınıf fizik', 'Basınç notu hazır, 5 not yolda', '@Fizik9@')}
-${kalemli('kalem-yesil', '#a9dbb1', '9. sınıf biyoloji', 'Hücre ve organeller notu hazır')}
-${kalemli('kalem-kirmizi', '#f7b4b4', 'TYT ve AYT fizik', 'Tek sayfalık konu haritaları yolda')}
-${kalemli('kalem-turuncu', '#fbcb9d', '7. sınıf fen', 'Yazılı notları yolda')}
-</ul></section>
-<section aria-labelledby="hazir" style="background:${C.mor};color:#fff"><div class="b iki" style="padding-block:clamp(44px,6vw,80px)"><div class="kagit" style="max-width:440px;transform:rotate(-2deg)">${img('basinc-3', 'Açık hava basıncı sayfası: Torricelli deneyi, dağ ve pipet çizimleri', '', LAZY)}</div><div><h2 id="hazir">Basınç</h2><p style="font-size:19px;margin:14px 0 24px">9. sınıf fizik, 4 sayfa. Katı, sıvı ve açık hava basıncı, su cenderesi, Torricelli deneyi. Son sayfada cevaplı 5 soru var.</p><a class="dug" style="background:#fff;color:${C.ink}" href="@Basinc@">Basınç notunu aç</a></div></div></section>
-<section aria-labelledby="hucre" style="background:${C.yesil};color:#fff"><div class="b iki" style="padding-block:clamp(44px,6vw,80px)"><div><h2 id="hucre">Hücre ve organeller</h2><p style="font-size:19px;margin:14px 0 0">9. sınıf biyoloji, 4 sayfa. Hayvan ve bitki hücresi, bütün organeller, prokaryot ile ökaryot farkı ve cevaplı 5 soru.</p></div><div class="kagit" style="max-width:440px;justify-self:end;transform:rotate(2deg)">${img('hucre-3', 'Organeller sayfası: ribozom, golgi, lizozom, mitokondri ve kloroplast çizimleri', '', LAZY)}</div></div></section>
-<section class="b kareli" style="padding-block:clamp(48px,7vw,88px)"><div class="iki"><div class="el" style="font-size:clamp(72px,13vw,150px);font-weight:800;text-align:center">${P} = ${fr(F, A)}</div><div><h2>Renkler süs değil</h2><p style="margin:14px 0 16px">Notta her şeyin tek bir rengi var. Basınç hep mor, kuvvet hep kırmızı, alan hep mavi. Formülde gördüğün rengi çizimde de ararsın, neyin ne olduğunu renkten tanırsın.</p><p>Sayfalar A4 boyutunda. Çıktı alıp defterine yapıştırabilir, boşluklara kendi notunu yazabilirsin.</p></div></div></section>
-</main>${alt}` };
-
-const buyuk = m => `<p class="el" style="font-size:36px;font-weight:760">${m}</p>`;
-const unite = (n, ad, renk, konu, notlar) => `<section style="padding-block:30px;border-top:3px solid ${C.ink}"><div class="iki" style="align-items:start"><div><h2 style="font-size:clamp(25px,3vw,34px)"><span class="fos" style="background:${renk}">${n}. ünite: ${ad}</span></h2><p style="margin-top:12px">${konu}</p></div><ul style="list-style:none;margin:0;padding:0;display:grid;gap:12px">${notlar.map(x => x.h ? `<li><a href="@Basinc@" style="display:flex;gap:18px;align-items:center;color:${C.ink};text-decoration:none"><span class="kagit" style="flex:0 0 108px">${img('basinc-1', '', '', LAZY)}</span><span><span class="el" style="display:block;font-size:26px;font-weight:760;color:#5b32a0;text-decoration:underline;text-underline-offset:5px">${x.h}</span>${x.b}</span></a></li>` : `<li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0"><span class="el" style="font-size:20px;font-weight:600">${x}</span><span>Hazırlanıyor</span></li>`).join('')}</ul></div></section>`;
-S.Fizik9 = { yol: '/9-sinif/fizik/', baslik: `9. Sınıf Fizik Ders Notları PDF (2026-2027) | ${AD}`, aciklama: 'Dört ünitenin konuları tek sayfada: fizik bilimi, kuvvet ve hareket, akışkanlar, enerji. Hazır notu aç, çizimlerle çalış, PDF’ini ücretsiz indir.', govde: `
-${ust('#fff', C.mor)}
-<main>
-<section class="b" style="background:${C.mor};color:#fff;padding-block:6px 0;overflow:hidden">${yol('9. sınıf fizik')}<div class="iki" style="margin-top:14px"><div style="padding-bottom:clamp(8px,4vw,56px)"><h1>9. sınıf fizik ders notları PDF</h1><p style="font-size:20px;margin-top:18px">9. sınıf fizik 4 üniteden oluşuyor. Her konunun renkli, çizimli notu bu sayfada toplanıyor. İlk not Basınç, gerisi sırayla geliyor.</p></div><div style="height:clamp(270px,30vw,380px)"><div class="kagit" style="width:min(88%,430px);margin:14px auto 0;transform:rotate(3deg)">${img('basinc-2', 'Sıvı basıncı ders notu: su kabı, P = h · d · g formülü ve su cenderesi')}</div></div></div></section>
-<div class="b kareli" style="padding-block:clamp(36px,5vw,64px)">
-${unite(1, 'Fizik Bilimi ve Kariyer Keşfi', '#fbe08a', 'Fiziğin alt dalları, alanın önemli bilim insanları ve fizikle ilgili meslekler.', ['Fizik bilimi ve kariyer keşfi'])}
-${unite(2, 'Kuvvet ve Hareket', '#f7b4b4', 'Birimler, vektörler, doğadaki temel kuvvetler; konum, hız ve ivme.', ['Kuvvet ve hareket'])}
-${unite(3, 'Akışkanlar', '#a8dcf7', 'Katı, sıvı ve açık hava basıncı, kaldırma kuvveti ve Bernoulli ilkesi.', [{ h: 'Basınç', b: '4 sayfa, cevaplı 5 soru' }, 'Kaldırma kuvveti ve Bernoulli ilkesi'])}
-${unite(4, 'Enerji', '#fbcb9d', 'İç enerji, ısı ve sıcaklık, öz ısı, hâl değişimi, ısıl denge ve ısı aktarımı.', ['Isı, sıcaklık ve hâl değişimi', 'Isı aktarım yolları'])}
-</div>
-<section class="b" aria-labelledby="formul" style="padding-block:clamp(40px,6vw,72px)"><h2 id="formul">Akışkanlar ünitesinin basınç formülleri</h2><ul class="iki" style="list-style:none;margin:26px 0 0;padding:0;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))"><li><h3>Basınç</h3>${buyuk(`${P} = ${fr(F, A)}`)}<p style="margin-top:8px">Kuvvet newton, alan metrekare olursa basınç pascal çıkar. Alan küçülürse basınç büyür.</p></li><li><h3>Sıvı basıncı</h3><div style="padding-block:20px">${buyuk(`${P} = ${h} · ${d} · ${g}`)}</div><p style="margin-top:8px">Derinlik yüzeyden ölçülür. Kabın şekli ve suyun miktarı dipteki basıncı değiştirmez.</p></li><li><h3>Su cenderesi</h3>${buyuk(`${fr(F + '<sub>1</sub>', A + '<sub>1</sub>')} = ${fr(F + '<sub>2</sub>', A + '<sub>2</sub>')}`)}<p style="margin-top:8px">İki pistonda basınç eşittir. Alan kaç kat büyükse kuvvet de o kadar kat büyür.</p></li></ul><p style="margin-top:26px"><a href="@Basinc@">Formüllerin çizimli anlatımı ve çözümlü örnekleri</a></p></section>
-<section class="b" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2>Yazılıya nasıl çalışmalı?</h2><ol style="margin:18px 0 0;padding-left:1.3em;max-width:62ch;display:grid;gap:10px"><li>Önce çizimlere bak ve her birini kendi cümlenle anlat.</li><li>Formülü kapat, birimleriyle birlikte boş kâğıda yaz.</li><li>“Yazılıda en çok karışanlar” bölümünü oku.</li><li>Son sayfadaki 5 soruyu cevaplara bakmadan çöz.</li></ol></section>
-</main>${alt}` };
-
-const sek = (id, renk, bas, gorsel, metin, ters) => `<section class="iki" style="padding-block:clamp(26px,4vw,48px)" aria-labelledby="${id}"><div class="${ters ? '' : 'sag'}"><h2 id="${id}" style="margin-bottom:16px"><span class="fos" style="background:${renk}">${bas}</span></h2><div style="display:grid;gap:12px">${metin}</div></div><div style="display:grid;place-items:center">${gorsel}</div></section>`;
-const kutu = (m, r) => `<div style="border:3px solid ${r};border-radius:22px 16px 24px 14px/16px 24px 14px 22px;background:#fff;padding:14px 18px">${m}</div>`;
-const soru = (n, s, c) => `<li><details><summary>${n}. ${s}</summary><p style="padding:0 0 14px">${c}</p></details></li>`;
-S.Basinc = { yol: '/9-sinif/fizik/basinc/', baslik: `9. Sınıf Fizik Basınç Ders Notu PDF | ${AD}`, aciklama: 'P = F / A’dan su cenderesine, Torricelli deneyinden günlük örneklere 4 renkli sayfa. Çizimlerle oku, cevaplı 5 soruyu çöz, PDF olarak indir.', govde: `
-${ust('#fff', C.mor)}
-<main>
-<section style="background:${C.mor};color:#fff;padding-block:6px 14px;overflow:hidden"><div class="b">${yol('Basınç', `<a href="@Fizik9@" style="color:#fff">9. sınıf fizik</a><span aria-hidden="true">/</span>`)}<h1 style="margin-top:12px">9. sınıf fizik basınç ders notu</h1><div style="display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin:18px 0 26px"><p style="font-size:20px;flex:1 1 380px">4 sayfa: katı basıncı, sıvı basıncı, açık hava basıncı ve cevaplı 5 soru.</p>@PDF@</div></div>
-<div class="b" style="padding-right:0"><ul class="sayfalar" id="sayfalar" tabindex="0" aria-label="Notun sayfaları, yana kaydır" style="list-style:none;margin:0;padding-left:0">${['Basınç: raptiye çizimi, P = F / A formülü ve tuğla örneği', 'Sıvı basıncı: su kabı, P = h · d · g ve su cenderesi', 'Açık hava basıncı: Torricelli deneyi, dağ, pipet ve vantuz', 'Özet, yazılıda en çok karışanlar ve 5 soru'].map((t, i) => `<li><div class="kagit">${img('basinc-' + (i + 1), t, '', i ? LAZY : '')}</div></li>`).join('')}</ul></div></section>
-<article class="b kareli" style="padding-block:clamp(20px,3vw,40px)">
-${sek('nedir', '#fbe08a', 'Basınç nedir?', img('raptiye', 'Raptiye: geniş baş küçük basınç, sivri uç büyük basınç yapar', 'width:min(100%,430px)'), `<p><strong>Basınç, birim yüzeye dik etki eden kuvvettir.</strong> Raptiyeye bastığında kuvvet iki uçta da aynıdır. Sivri uçta alan çok küçük olduğu için basınç çok büyür ve raptiye duvara girer.</p>${buyuk(`${P} = ${fr(F, A)}`)}<p>${P} basınç, pascal (Pa)<br>${F} yüzeye dik kuvvet, newton (N)<br>${A} kuvvetin etki ettiği alan, metrekare (m²)</p>`, true)}
-${sek('tugla', '#fbcb9d', 'Aynı tuğla, iki farklı basınç', img('tugla', 'Aynı tuğla yatık ve dik dururken yere yaptığı basınç okları', 'width:min(100%,480px)', LAZY), `<p>Tuğlanın ağırlığı 20 N. Yatırsan da diksen de ${F} değişmez, değişen ${A}.</p><p>Yatık: ${P} = ${fr('20 N', '0,02 m²')} = 1000 Pa</p><p>Dik: ${P} = ${fr('20 N', '0,005 m²')} = 4000 Pa</p><p><strong>Alan 4 kat küçüldü, basınç 4 kat büyüdü.</strong> Bıçağın keskin ağzı ve çivi ucu basıncı artırır; kayak ve iş makinesi paleti azaltır.</p>`)}
-${sek('sivi', '#9ddfe3', 'Sıvı basıncı', img('sivi', 'Su dolu kapta derine indikçe uzayan basınç okları ve h derinliği', 'width:min(100%,420px)', LAZY), `${buyuk(`${P} = ${h} · ${d} · ${g}`)}<p>${h} yüzeye olan derinlik (m)<br>${d} sıvının yoğunluğu (kg/m³)<br>${g} yer çekimi ivmesi, 10 N/kg alınır</p>${kutu(`<strong>Örnek:</strong> 2 m derinlikte suyun basıncı kaçtır? Su için ${d} = 1000 kg/m³.<br>${P} = 2 · 1000 · 10 = <strong>20 000 Pa</strong>`, '#f5862a')}`, true)}
-${sek('kap', '#c5e58a', 'Kabın şekli önemli mi?', img('kaplar', 'Aynı yüksekliğe kadar su dolu üç farklı kap, dipte eşit basınç', 'width:min(100%,540px)', LAZY), `<p><strong>Hayır.</strong> Sıvı aynı ve derinlik aynıysa dipteki basınç eşittir. Geniş kapta daha çok su var, ama basınç suyun miktarına değil ${h} değerine bakar.</p><p>Barajın duvarı bu yüzden altta kalın yapılır.</p>`)}
-${sek('cendere', '#f7b4b4', 'Su cenderesi', img('cenderesi', 'Su cenderesi: küçük pistonda F1, büyük pistonda F2 kuvveti', 'width:min(100%,440px)', LAZY), `<p>Sıvı, üzerine yapılan basıncı her yere aynen iletir. İki pistonda basınç eşittir:</p>${buyuk(`${fr(F + '<sub>1</sub>', A + '<sub>1</sub>')} = ${fr(F + '<sub>2</sub>', A + '<sub>2</sub>')}`)}${kutu(`<strong>Örnek:</strong> Küçük piston 10 cm², büyük piston 200 cm². Küçük pistona 50 N uygulanıyor. Alan 20 kat büyük, kuvvet de 20 kat büyür: 50 · 20 = <strong>1000 N</strong>`, '#f5862a')}`, true)}
-${sek('hava', '#a8dcf7', 'Açık hava basıncı ve Torricelli deneyi', img('torricelli', 'Torricelli deneyi: cam boruda 76 cm yükseklikte duran cıva', 'width:min(100%,340px)', LAZY), `<ol style="margin:0;padding-left:1.3em"><li>Bir ucu kapalı uzun cam boru cıvayla doldurulur.</li><li>Ters çevrilip cıva dolu kaba daldırılır.</li><li>Cıva biraz iner ve deniz kıyısında 76 cm’de durur.</li></ol><p>Kaptaki cıvaya bastıran hava, borudaki cıva sütununu dengeler. Açık hava basıncı, 76 cm yükseklikteki cıvanın basıncına eşittir.</p>${kutu('<strong>1 atm</strong> = 76 cm cıva basıncı = 101 325 Pa', C.mor)}`)}
-${sek('yuksek', '#c5e58a', 'Yükseğe çıkınca azalır', img('dag', 'Dağın eteğinde sık, tepesinde seyrek hava tanecikleri', 'width:min(100%,470px)', LAZY), `<p>Yükseldikçe üstümüzde daha az hava kalır, hava da seyrelir. Dağın tepesinde cıva 76 cm’den kısa kalır. Dağ yolunda kapalı cips paketi de bu yüzden şişer.</p>`, true)}
-<section aria-labelledby="gunluk" style="padding-block:clamp(26px,4vw,48px)"><h2 id="gunluk"><span class="fos" style="background:#f9bcd8">Günlük hayatta basınç</span></h2><div class="iki" style="margin-top:22px"><div style="display:flex;gap:22px;align-items:center">${img('pipet', 'Bardakta pipet', 'flex:0 0 92px;width:92px', LAZY)}<p><strong>Pipet:</strong> İçindeki havayı çekersin, basınç düşer. Dışarıdaki hava bardaktaki sıvıyı yukarı iter.</p></div><div style="display:flex;gap:22px;align-items:center">${img('vantuz', 'Duvara yapışan vantuz', 'flex:0 0 86px;width:86px', LAZY)}<p><strong>Vantuz:</strong> Bastırınca altındaki hava çıkar. Dışarıdaki hava onu duvara iter.</p></div></div></section>
-</article>
-<section class="b" aria-labelledby="karisan" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2 id="karisan">Yazılıda en çok karışanlar</h2><ul class="iki" style="margin:22px 0 0;padding:0;list-style:none;align-items:start;gap:24px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))"><li><h3>Kuvvet ile basınç aynı şey değildir</h3>Kuvvetin birimi newton, basıncın birimi pascaldır.</li><li><h3>Alanı metrekareye çevir</h3>1 m² = 10 000 cm², yani 50 cm² = 0,005 m².</li><li><h3>Derinlik yüzeyden ölçülür</h3>Yüzeye yakın noktada sıvı basıncı küçüktür.</li><li><h3>Su cenderesinde eşit olan basınçtır</h3>Büyük pistonda kuvvet daha büyüktür.</li></ul></section>
-<section class="b kareli" aria-labelledby="dene" style="padding-block:clamp(40px,6vw,72px)"><h2 id="dene">Kendini dene</h2><ol style="list-style:none;margin:14px 0 34px;padding:0;max-width:820px">
-${soru(1, 'Bir çocuk karda botla batıyor, kayakla batmıyor. Neden?', 'Çocuğun ağırlığı aynı kalır. Kayağın alanı büyük olduğu için kara yaptığı basınç küçülür ve batmaz.')}
-${soru(2, '600 N ağırlığındaki Elif’in ayakkabı tabanları toplam 0,04 m². Yere yaptığı basınç kaç Pa? Tek ayağını kaldırırsa?', 'İki ayakla 600 / 0,04 = 15 000 Pa. Tek ayakla alan yarıya iner, basınç iki katına çıkar: 30 000 Pa.')}
-${soru(3, 'Geniş ve dar iki kapta su aynı yükseklikte. Hangi kabın dibinde basınç daha büyük?', 'Eşittir, çünkü sıvı ve derinlik aynı.')}
-${soru(4, 'Su cenderesinde pistonlar 5 cm² ve 100 cm². Küçük pistona 20 N uygulanırsa büyük piston kaç N’luk yükü dengeler?', 'Alan 20 kat büyük, kuvvet de 20 kat büyür: 400 N.')}
-${soru(5, 'Torricelli deneyi dağın tepesinde yapılırsa cıva yine 76 cm’de mi durur?', 'Hayır, 76 cm’den kısa olur. Dağın tepesinde açık hava basıncı daha küçüktür.')}
-</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">@PDF@<a href="@Fizik9@" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">9. sınıf fizik ders notlarının hepsi</a></div><p style="margin-top:30px;font-size:15px">Hazırlayan: ${AD}, yapay zekâ desteğiyle. Kontrol eden: [ÖĞRETMENİN ADI, FİZİK ÖĞRETMENİ]. Son güncelleme: 26 Aralık 2026.</p></section>
-</main>${alt}` };
-
-const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
-const ld = { '@context': 'https://schema.org' }, org = { '@type': 'Organization', name: AD, url: KOK + '/' };
-const kirinti = l => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: KOK + u })) });
-const F9 = S.Fizik9.yol, BY = S.Basinc.yol;
-const sema = { Main: [{ '@type': 'WebSite', name: AD, url: KOK + '/', inLanguage: 'tr', publisher: org }], Fizik9: [{ '@type': 'CollectionPage', name: '9. sınıf fizik ders notları', url: KOK + F9, inLanguage: 'tr', hasPart: [{ '@type': 'LearningResource', name: 'Basınç ders notu', url: KOK + BY }] }, kirinti([['Ana sayfa', '/'], ['9. sınıf fizik', F9]])], Basinc: [{ '@type': ['Article', 'LearningResource'], headline: '9. sınıf fizik basınç ders notu', url: KOK + BY, inLanguage: 'tr', learningResourceType: 'Ders notu', educationalLevel: '9. sınıf', isAccessibleForFree: true, dateModified: '2026-12-26', image: KOK + '/a/basinc-1.webp', author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: KOK + BY + '9-sinif-fizik-basinc-ders-notu.pdf' } }, kirinti([['Ana sayfa', '/'], ['9. sınıf fizik', F9], ['Basınç', BY]])] };
-for (const [k, s] of Object.entries(S)) {
-  const url = KOK + s.yol, og = k === 'Main' ? 'hucre-2' : 'basinc-1', a = n => `/a/${n}.webp`;
-  let w = s.govde.replace(/@a:([\w-]+)@/g, (_, n) => a(n)).replace(/@(Main|Fizik9|Basinc)@/g, (_, n) => S[n].yol).replace(/@PDF@/g, `<a class="dug" style="background:#ffd23f;color:#20295c" href="9-sinif-fizik-basinc-ders-notu.pdf" download>PDF’i indir (1,4 MB)</a>`);
-  const o = CIKTI + s.yol; fs.mkdirSync(o, { recursive: true });
-  fs.writeFileSync(o + 'index.html', `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${s.baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${k === 'Basinc' ? 'article' : 'website'}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${s.baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${KOK + a(og)}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ ...ld, '@graph': sema[k] })}</script>\n</head>\n<body><div class="s">${w}</div></body>\n</html>\n`);
+// ---------- içeriği oku ----------
+const ana = json('ana-sayfa.json'), dersler = json('dersler.json'), notlar = {};
+for (const d of dersler) {
+  if (var_(`${d.id}/_ders.md`)) d.sayfa = oku(path.join(ICERIK, d.id, '_ders.md'));
+  d.notlar = (d.uniteler || []).flatMap(u => u.notlar);
+  for (const n of d.notlar) if (n.dosya && var_(`${d.id}/${n.dosya}.md`)) dene(`${d.id}/${n.dosya}.md`, () => {
+    const s = oku(path.join(ICERIK, d.id, n.dosya + '.md')), b = s.bilgi;
+    for (const k of ['baslik', 'aciklama', 'h1', 'kisa', 'giris', 'pdf', 'gorsel', 'guncelleme']) if (!b[k]) throw new Error(`"${k}" eksik`);
+    s.sorular = s.bolumler.find(x => x.tur === 'sorular'); if (!s.sorular) throw new Error('{sorular} bölümü yok');
+    s.mb = (fs.statSync(path.join(PDF, b.pdf)).size / 1e6).toFixed(1).replace('.', ',');
+    n.sayfa = notlar[`${d.id}/${n.dosya}`] = Object.assign(s, { ders: d, yol: `${d.yol}${n.dosya}/` });
+  });
+  // Listeye yazılmamış not dosyası sitede kaybolmasın
+  if (fs.existsSync(path.join(ICERIK, d.id))) for (const f of fs.readdirSync(path.join(ICERIK, d.id))) if (f.endsWith('.md') && f !== '_ders.md' && !d.notlar.some(n => n.dosya + '.md' === f)) hatalar.push(`${d.id}/${f}: dersler.json içinde yok`);
 }
-fs.cpSync(D + '/a', CIKTI + '/a', { recursive: true });
-fs.copyFileSync(D + '/../notlar/pdf/9-sinif-fizik-basinc-ders-notu.pdf', CIKTI + BY + '9-sinif-fizik-basinc-ders-notu.pdf');
+const site = { dersler, notlar, vitrin: ana.vitrin.map(v => notlar[v.not]), adres: a => { const n = notlar[a]; if (!n) throw new Error(`böyle bir not yok: ${a}`); return n.yol; } };
+const bitir = () => { if (hatalar.length) { console.error(`\n${hatalar.length} hata, site yazılmadı:\n- ` + hatalar.join('\n- ')); process.exit(1); } };
+bitir();
+
+// ---------- sayfaları kur ----------
+const sayfalar = [
+  dene('ana sayfa', () => require('./sablon/ana')(ana, site)),
+  ...dersler.filter(d => d.sayfa).map(d => dene(`${d.id}/_ders.md`, () => require('./sablon/ders')(d, site))),
+  ...Object.entries(notlar).map(([k, n]) => dene(k + '.md', () => require('./sablon/not')(n, site))),
+];
+bitir();
+const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
+for (const s of sayfalar) {
+  const url = KOK + s.yol, baslik = `${s.baslik} | ${AD}`; s.tamBaslik = baslik;
+  s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${KOK + adres(s.og)}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
+}
+
+// ---------- kontrol et ----------
+const yollar = new Set(sayfalar.map(s => s.yol)), gorulen = new Map();
+for (const s of sayfalar) {
+  const h = m => hatalar.push(`${s.yol} ${m}`), arasi = (ad, m, a, b) => { if (m.length < a || m.length > b) h(`${ad} ${m.length} karakter, ${a}-${b} olmalı`); };
+  arasi('başlık', s.tamBaslik, 30, 60); arasi('açıklama', s.aciklama, 120, 160);
+  for (const m of [s.tamBaslik, s.aciklama]) { if (gorulen.has(m)) h(`başlık ya da açıklama ${gorulen.get(m)} ile aynı`); gorulen.set(m, s.yol); }
+  if ((s.html.match(/<h1/g) || []).length !== 1) h('tek h1 olmalı');
+  const kimlik = [...s.html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(kimlik).size !== kimlik.length) h('aynı #kimlik iki kez kullanılmış');
+  for (const [, u] of s.html.matchAll(/href="(\/[^"#]*)/g)) if (!yollar.has(u)) h(`kırık bağlantı: ${u}`);
+  if (YAYIN) for (const m of new Set(s.belge.match(/\[[A-ZÇĞİÖŞÜ][^\]"{}]{3,}\]|example\.com/g) || [])) h(`yayından önce doldurulmalı: ${m}`);
+}
+bitir();
+
+// ---------- yaz ----------
+fs.rmSync(CIKTI, { recursive: true, force: true });
+for (const s of sayfalar) { fs.mkdirSync(CIKTI + s.yol, { recursive: true }); fs.writeFileSync(CIKTI + s.yol + 'index.html', s.belge); }
+for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
+fs.cpSync(path.join(__dirname, 'a'), CIKTI + '/a', { recursive: true });
 fs.writeFileSync(CIKTI + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${KOK}/sitemap.xml\n`);
-fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(S).map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>2026-12-26</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sayfalar.map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>${s.tarih}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+console.log(`${sayfalar.length} sayfa yazıldı`);

@@ -12,35 +12,64 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 - **Hiçbir notu öğretmen kontrol etmedi.** Yedi not da yapay zekâyla hazırlandı. Fizik notlarını fizik, hücre notunu biyoloji, 7. sınıf notlarını fen bilimleri öğretmeni okumadan siteyi yayına alma. "Öğretmen kontrol etti" gibi bir cümleyi de gerçekten olmadan yazma.
 - **"Yazılı Gecesi" notunun 5. ünite kısmı tahmin.** `7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf` 4. üniteyi (ışığın kırılması) ve 5. ünitenin atom, element, bileşik ve periyodik tablo kısmını kapsıyor. Karışımlar yok. MEB bu yazılının konu ve soru tablosunu 26 Aralık 2026'da henüz yayımlamamıştı. Tablo çıkınca kapsam kontrol edilmeli. O zamana kadar sayfada "yazılının kesin konuları" ya da "MEB tablosuna göre" yazma, konu sınırının okula göre değişebileceğini belirt.
-- **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/uret.js` içindeki `AD` değişir.
+- **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/sablon/ortak.js` içindeki `AD` değişir.
 - **Adres geçici.** `https://example.com` yerine gerçek alan adını `KOK` sabitine yaz. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
-- **Boş alanlar:** alt menüdeki `[E-POSTA ADRESİ]` ve Basınç sayfasındaki `[ÖĞRETMENİN ADI, FİZİK ÖĞRETMENİ]`.
-- Yayından önce `[` ile başlayan yer tutucuları ve `example.com` geçen yerleri ara, hiçbiri kalmasın.
+- **Boş alanlar:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`) ve not sayfalarındaki `[ÖĞRETMENİN ADI, ...]`. İkincisi, not dosyasındaki `kontrol:` satırına öğretmenin adı ve branşı yazılınca dolar. Öğretmen gerçekten okumadan yazma.
+- Yayınlanacak sürümü `npm run yayin` ile üret. `[` ile başlayan yer tutucu ya da `example.com` kalmışsa durur ve yerini söyler.
 
 ## Klasörler
 
 | Yol | Ne |
 |---|---|
 | `site/` | Üretilen site: düz HTML, sunucu kodu yok. Doğrudan yayınlanabilir. |
-| `site-kaynak/uret.js` | Sayfaların kaynağı. `site/` buradan üretilir. |
+| `icerik/dersler.json` | Dersler, renkleri, üniteleri ve not listesi. |
+| `icerik/ana-sayfa.json` | Ana sayfadaki tanıtımlar. |
+| `icerik/<ders>/*.md` | Her not için bir dosya. `_ders.md` dersin toplama sayfasıdır. |
+| `site-kaynak/sablon/` | Sayfa şablonları (`ana`, `ders`, `not`), ortak parçalar ve `stil.css`. |
+| `site-kaynak/metin.js` | İçerik dosyalarını okur, büyüklük renklerini tutar. |
+| `site-kaynak/uret.js` | İçeriği şablonla birleştirir, kontrol eder, `site/` klasörünü baştan yazar. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
 | `notlar/pdf/` | Yedi bitmiş not. |
 | `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya. |
 
-`site/` içindeki HTML'i elle değiştirme, bir sonraki üretimde silinir. Kaynağı değiştir. Siteyi Next.js, Astro gibi bir yapıya taşırsan `site/` klasörünü görünüş ve SEO için örnek al, sonra bu bölümü güncelle.
+`site/` içindeki HTML'i elle değiştirme, bir sonraki üretimde silinir. `icerik/` ya da `sablon/` içindekini değiştir. Siteyi Next.js, Astro gibi bir yapıya taşırsan `site/` klasörünü görünüş ve SEO için örnek al, sonra bu bölümü güncelle.
 
 ## Komutlar
 
 ```
 npm install
 npm run site      # sayfaları üretir
+npm run yayin     # aynısı, boş alan kalmışsa durur
 npm run onizle    # site/ klasörünü tarayıcıda açar
 npm run notlar    # PDF'leri yeniden üretir (Chrome gerekir)
 npm run gorsel    # görselleri yeniden keser, önce "notlar" çalışmalı
 ```
 
 Chrome bulunamazsa yolunu `CHROME` ortam değişkeniyle ver. Sayfalar arası bağlantılar `/` ile başladığı için HTML'i çift tıklayarak değil `npm run onizle` ile aç.
+
+## Yeni not ekleme
+
+Her konunun kendi adresi olur ama HTML elle yazılmaz:
+
+1. PDF'i `notlar/pdf/` içine koy, çizim gerekiyorsa `gorsel.js` içine kesim ekle.
+2. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/basinc.md` örnektir.
+3. `dersler.json` içinde notun `dosya` alanı bu adla aynı olsun, sonra `npm run site` çalıştır.
+
+Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSON-LD ve site haritası kendiliğinden güncellenir. Yeni derste `yol`, `seviye` ve `uniteler` alanlarını doldurup `_ders.md` ekle. `durum` yazısı yalnızca `_ders.md` olmayan derste görünür.
+
+| Yazım | Sonuç |
+|---|---|
+| `## Başlık {#kimlik sari}` | Fosforlu başlıklı bölüm. Renkler `metin.js` içindeki `FOS`. |
+| `![açıklama](raptiye 430)` | Çizim ve en fazla genişliği. Bölümün ilk satırı olur. |
+| `[P]`, `[F]_1`, `{[F]\|[A]}` | Renkli büyüklük, alt indis, kesir (dosyada `\|` değil düz çizgi) |
+| `$ [P] = {20 N\|2 m²}` | Büyük formül satırı |
+| `> metin`, `>mor metin` | Çerçeveli kutu |
+| `**kalın**`, `[yazı](9-fizik/basinc)` | Kalın yazı, başka nota bağlantı |
+| `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler, "en çok karışanlar", `? soru` ve `= cevap` |
+| `{kartlar}`, `{adimlar}` | Yalnızca `_ders.md` içinde: yan yana kartlar, sarı adım listesi |
+
+Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını üretici sağlar.
 
 ## Sayfalar
 
