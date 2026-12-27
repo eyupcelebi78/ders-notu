@@ -39,7 +39,7 @@ p.y(74, 140, 330, `${Fk} = ${Vb} · ${ds} · ${g}`, 'f', 'font-size:35px').c(ink
 const cift = (y, h, renk, no, soz, ciz) => { p.H(46, y, h, renk); ciz(y + 48); p.y(430, y + 52, 322, soz); };
 cift(236, 'Batan hacim artarsa artar', PEN.sky, 1, `Cismin ne kadarı suyun içindeyse o kadar itilir. Yarısı batmışken kuvvet ${Fk} ise tamamı batınca <b>2 katı</b> olur.<br><br>${Vb} cismin bütün hacmi değil, <u>sadece batan kısmıdır</u>.`, y => {
   p.kap(60, y + 14, 150, 128, 44).kap(238, y + 14, 150, 128, 44); p.c(cisim(110, y + 33, 50, 50, PEN.orange), cisim(288, y + 78, 50, 50, PEN.orange), line(60, y + 58, 210, y + 58, 2.4, MAVI, 1));
-  p.ok(135, y + 132, 135, y + 90, 4, C.F, 9).ok(352, y + 134, 352, y + 74, 6.4, C.F, 14); });
+  p.ok(135, y + 122, 135, y + 90, 4, C.F, 9).ok(352, y + 134, 352, y + 70, 4, C.F, 14); });
 cift(442, 'Sıvı yoğunsa artar', PEN.orange, 2, `Tuzlu su, tatlı sudan daha yoğundur. Aynı yumurta tatlı suda dibe batar, bol tuzlu suda yüzer.<br><br>Denizde yüzmek havuzda yüzmekten bu yüzden daha kolaydır.`, y => {
   p.kap(60, y + 14, 150, 128, 34).kap(238, y + 14, 150, 128, 34, PEN.teal, .42); const yum = (a, b) => shape(blob(a, b, 27, 20, .015, 12), '#f3c79b', 2.8, { o: .6 });
   p.c(yum(135, y + 119), yum(313, y + 46)); for (let i = 0; i < 16; i++) p.c(dot(r(250, 376), y + r(74, 134), 2, '#fff'));
@@ -106,7 +106,7 @@ p.c(ink([[306, 836], [340, 818], [390, 812], [450, 820]], 5, '#8c96b8'), ink([[3
 p.y(290, 924, 200, '<b>Kâğıt deneyi:</b> Kâğıdın üstüne üfle. Üstte hava hızlanır, basınç düşer. Sarkan kâğıt yukarı kalkar.');
 // kamyon ve otomobil (üstten)
 p.c(shape(box(560, 786, 150, 40), PEN.orange, 2.8, { o: .5 }), shape(box(714, 790, 26, 32), PEN.orange, 2.6), shape([[606, 880], [612, 866], [640, 862], [676, 864], [690, 880], [676, 896], [640, 898], [612, 894]], PEN.lime, 2.8, { o: .6 }), line(628, 866, 628, 894, 2), line(660, 866, 660, 894, 2)); p.ok(546, 844, 730, 844, 4, MAVI, 12).ok(648, 916, 648, 902, 4.4, C.F, 8);
-p.y(534, 924, 216, '<b>Yan yana araçlar:</b> Hızlı geçen kamyon ile otomobil arasında hava hızlanır, basınç düşer. Otomobil kamyona doğru çekilir.');
+p.y(534, 924, 216, '<b>Yan yana araçlar:</b> Hızlı geçen kamyon ile otomobil arasında hava hızlanır, basınç düşer. Dıştaki hava otomobili kamyona doğru iter.');
 p.y(46, 1040, 700, '<b>Dikkat:</b> Uçağın havada kalması yalnızca Bernoulli ilkesiyle açıklanmaz.').c(swipe(43, 1040, 56, 20, PEN.yellow, .5));
 bitir();
 

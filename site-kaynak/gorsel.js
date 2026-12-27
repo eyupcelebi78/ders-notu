@@ -21,7 +21,7 @@ const kalem = c => { // uç solda, gövde sağa uzanır
     for (const [n, [s, x, y, w, h, yazisiz]] of Object.entries(k)) { // true: çizimdeki yazıları gizler. 'tek': ayrıca ortası kesimin dışında kalan çizgileri ve çizgi ucu noktalarını gizler, [x, y, w, h]: aynısı ama ortayı bu alana göre arar
       await p.evaluate(([g, alan]) => {
         document.querySelectorAll('.t').forEach(e => e.style.opacity = g ? 0 : '');
-        document.querySelectorAll('section > svg > *').forEach(e => { e.style.visibility = ''; if (!alan || e.querySelector('clipPath') || e.tagName === 'clipPath') return; const b = e.getBoundingClientRect(), X = b.x + scrollX + b.width / 2, Y = b.y + scrollY + b.height / 2; const [x, y, w, h] = alan; if (b.width > 250) return; if (Math.max(b.width, b.height) < 9 || X < x || X > x + w || Y < y || Y > y + h) e.style.visibility = 'hidden'; });
+        document.querySelectorAll('section > svg > *').forEach(e => { e.style.visibility = ''; if (!alan || e.querySelector('clipPath') || e.tagName === 'clipPath') return; const b = e.getBoundingClientRect(), X = b.x + scrollX + b.width / 2, Y = b.y + scrollY + b.height / 2; const [x, y, w, h] = alan; if (b.width > 250 && b.height > 30) return; if (Math.max(b.width, b.height) < 9 || X < x || X > x + w || Y < y || Y > y + h) e.style.visibility = 'hidden'; });
       }, [yazisiz, yazisiz === 'tek' ? [x, y + s * 1122.5, w, h] : Array.isArray(yazisiz) ? [yazisiz[0], yazisiz[1] + s * 1122.5, yazisiz[2], yazisiz[3]] : null]);
       await yaz(n, await p.screenshot({ clip: { x, y: y + s * 1122.5, width: w, height: h }, omitBackground: true, fullPage: true }), true); }
     await p.close();

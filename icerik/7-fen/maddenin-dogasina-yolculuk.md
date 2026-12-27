@@ -1,4 +1,4 @@
-baslik: 7. Sınıf Fen Maddenin Doğasına Yolculuk
+baslik: 7. Sınıf Fen Maddenin Doğasına Yolculuk Ders Notu PDF
 aciklama: Atomun içi, element ve bileşik, ilk 18 element, iyonlar ve karışımları ayırma yolları çizimlerle. 5 sayfalık notu oku, cevaplı 5 soruyu çöz.
 h1: 7. sınıf fen maddenin doğasına yolculuk ders notu
 kisa: Maddenin doğasına yolculuk
@@ -10,7 +10,7 @@ sayfa: Molekül, element ve bileşik, formül okuma ve 10 bileşik
 sayfa: İlk 18 element, periyot, grup ve iyon oluşumu
 sayfa: Homojen ve heterojen karışımlar, çözünme hızı, ayırma yöntemleri
 sayfa: Özet şema, yazılıda en çok karışanlar ve 5 soru
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Atomun içinde ne var? {#atom mavi}
 
@@ -84,7 +84,7 @@ Sembolün ilk harfi büyük, varsa ikinci harfi küçük yazılır: Co kobalttı
 **CO₂:** karbondioksit
 **CO:** karbonmonoksit
 **NH₃:** amonyak
-**C₆H₁₂O₆:** glikoz (şeker)
+**C₆H₁₂O₆:** glikoz (üzüm şekeri)
 
 ### Tuz, asit ve baz
 

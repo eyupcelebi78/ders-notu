@@ -9,7 +9,7 @@ sayfa: Işığın kırılması: bardaktaki kalem, gelen ışın, kırılan ış�
 sayfa: Işığın kırılmasında üç kural, havuzun sığ görünmesi ve prizma
 sayfa: İnce ve kalın kenarlı mercekler, kullanım yerleri ve göz kusurları
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Işığın kırılması nedir? {#nedir sari}
 
@@ -46,7 +46,7 @@ Işık her ortamda aynı süratle ilerlemez. Yoğun ortamda yavaşlar. Sürati d
 
 Çimden kuma giren oyuncak arabayı düşün: kuma önce giren tekerlek yavaşlar, araba o yöne döner.
 
->kirmizi **Akılda kalsın:** Işığın yön değiştirmesi için ortam değişmeli ve ışık yüzeye eğik gelmeli.
+>kirmizi **Akılda kalsın:** Işığın kırılması için ortam değişmeli ve ışık yüzeye eğik gelmeli.
 
 ## Kırılmada üç kural {#kurallar kirmizi kartlar}
 
@@ -143,9 +143,9 @@ Yansımada ışık geri döner, kırılmada öbür ortama geçer.
 
 İnce kenarlı merceğin ortası kalındır.
 
-### Dik gelen ışın da yavaşlar
+### Dik gelen ışının da sürati değişir
 
-Yönü değişmez ama sürati değişir.
+Yönü değişmez ama suya girince yavaşlar.
 
 ## Kendini dene {sorular}
 

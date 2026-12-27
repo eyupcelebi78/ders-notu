@@ -6,9 +6,18 @@
 :{$PORT:8080} {
 	root * /srv
 	encode zstd gzip
-	# Deneme sürümü Google'da çıkmasın. Gerçek yayında bu satır silinir.
+	@www host www.kecelinot.com
+	redir @www https://kecelinot.com{uri} permanent
+	# Notların son kontrolü bitene kadar site Google'a kapalı. Açılırken bu satır silinir.
 	header X-Robots-Tag "noindex, nofollow"
+	# Asıl adres kecelinot.com, Railway'in kendi adresi Google'da çıkmasın
+	@railway host *.up.railway.app
+	header @railway X-Robots-Tag "noindex, nofollow"
 	@dosya path /a/* /pdf/*
 	header @dosya Cache-Control "public, max-age=3600"
 	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
 }

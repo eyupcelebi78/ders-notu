@@ -2,11 +2,11 @@
 const fs = require('fs'), path = require('path');
 const M = require('../metin');
 const boyut = JSON.parse(fs.readFileSync(path.join(__dirname, '../boyut.json')));
-const AD = 'Keçeli Not', KOK = 'https://example.com'; // geçici ad ve adres
+const AD = 'Keçeli Not', KOK = 'https://kecelinot.com';
 // Görsel ve PDF'lerin adresi. Boşken sitenin içinden gelir. Dosya deposuna geçince deponun adresi yazılır:
 // görseller DOSYA/a/, PDF'ler DOSYA/pdf/ altında aranır ve site/ içine kopyalanmaz.
 const DOSYA = '';
-const EPOSTA = '[E-POSTA ADRESİ]';
+const EPOSTA = 'theeyce@hotmail.com';
 const C = { ink: '#20295c', sari: '#ffd23f' };
 const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8').trimEnd();
 const LAZY = ' loading="lazy"';
@@ -22,8 +22,8 @@ const img = (n, alt, st = '', ek = '', yer = '') => {
 };
 const enFazla = px => `(max-width:${px + 40}px) 92vw, ${px}px`;
 
-const ust = (site, renk, zemin) => `<header class="b ust" style="background:${zemin};padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px"><a href="/" class="el" style="color:${renk};font-size:25px;font-weight:800">${AD}</a><nav aria-label="Ana menü" style="display:flex;gap:22px"><a href="/#dersler" style="color:${renk}">Dersler</a>${site.dersler.filter(d => d.sayfa).map(d => `<a href="${d.yol}" style="color:${renk}">${d.ad}</a>`).join('')}</nav></header>`;
-const alt = site => { const b = (y, m) => `<a href="${y}" style="color:#fff">${m}</a>`; return `<footer class="b" style="background:${C.ink};color:#fff;padding-block:44px"><div class="iki" style="align-items:start"><div><p class="el" style="font-size:25px;font-weight:800">${AD}</p><p style="margin-top:8px">Bir hata görürsen ${EPOSTA} adresine yaz, düzeltelim.</p></div><nav aria-label="Alt menü" class="ust" style="display:flex;flex-direction:column">${b('/', 'Bütün dersler')}${site.dersler.filter(d => d.sayfa).map(d => b(d.yol, d.ad + ' ders notları')).join('')}${site.vitrin.filter(n => n).map(n => b(n.yol, notAdi(n))).join('')}</nav></div></footer>`; };
+const ust = (site, renk, zemin) => `<header class="b ust" style="background:${zemin};padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px"><a href="/" class="el" style="color:${renk};font-size:25px;font-weight:800">${AD}</a><nav aria-label="Ana menü" style="display:flex;flex-wrap:wrap;gap:0 22px"><a href="/#dersler" style="color:${renk}">Dersler</a>${site.dersler.filter(d => d.sayfa).map(d => `<a href="${d.yol}" style="color:${renk}">${d.ad}</a>`).join('')}${site.menu.map(n => `<a href="${n.yol}" style="color:${renk}">${n.ders.menu}</a>`).join('')}</nav></header>`;
+const alt = site => { const b = (y, m) => `<a href="${y}" style="color:#fff">${m}</a>`; return `<footer class="b" style="background:${C.ink};color:#fff;padding-block:44px"><div class="iki" style="align-items:start"><div><p class="el" style="font-size:25px;font-weight:800">${AD}</p><p style="margin-top:8px">Bir hata görürsen <a href="mailto:${EPOSTA}" style="color:#fff">${EPOSTA}</a> adresine yaz, düzeltelim.</p></div><nav aria-label="Alt menü" class="ust" style="display:flex;flex-direction:column">${b('/', 'Bütün dersler')}${site.dersler.filter(d => d.sayfa).map(d => b(d.yol, d.ad + ' ders notları')).join('')}${site.vitrin.filter(n => n).map(n => b(n.yol, notAdi(n))).join('')}</nav></div></footer>`; };
 const yol = (son, ara = '', r = '#fff') => `<nav aria-label="Sayfa yolu" class="ust" style="display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;font-size:15px"><a href="/" style="color:${r}">Ana sayfa</a><span aria-hidden="true">/</span>${ara || ''}<span>${son}</span></nav>`;
 
 const org = { '@type': 'Organization', name: AD, url: KOK + '/' };

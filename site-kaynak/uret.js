@@ -22,7 +22,7 @@ for (const d of dersler) {
   // Listeye yazılmamış not dosyası sitede kaybolmasın
   if (fs.existsSync(path.join(ICERIK, d.id))) for (const f of fs.readdirSync(path.join(ICERIK, d.id))) if (f.endsWith('.md') && f !== '_ders.md' && !d.notlar.some(n => n.dosya + '.md' === f)) hatalar.push(`${d.id}/${f}: dersler.json içinde yok`);
 }
-const site = { dersler, notlar, vitrin: ana.vitrin.map(v => notlar[v.not]), adres: a => { const n = notlar[a]; if (!n) throw new Error(`böyle bir not yok: ${a}`); return n.yol; } };
+const site = { dersler, notlar, menu: dersler.filter(d => d.menu).map(d => d.notlar.find(n => n.sayfa).sayfa), vitrin: ana.vitrin.map(v => notlar[v.not]), adres: a => { const n = notlar[a]; if (!n) throw new Error(`böyle bir not yok: ${a}`); return n.yol; } };
 const bitir = () => { if (hatalar.length) { console.error(`\n${hatalar.length} hata, site yazılmadı:\n- ` + hatalar.join('\n- ')); process.exit(1); } };
 bitir();
 
@@ -32,17 +32,18 @@ const sayfalar = [
   ...dersler.filter(d => d.sayfa).map(d => dene(`${d.id}/_ders.md`, () => require('./sablon/ders')(d, site))),
   ...Object.entries(notlar).map(([k, n]) => dene(k + '.md', () => require(n.bilgi.tur === 'poster' ? './sablon/poster' : './sablon/not')(n, site))),
 ];
+const yok = dene('404', () => require('./sablon/bulunamadi')(site));
 bitir();
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
-for (const s of sayfalar) {
+for (const s of [...sayfalar, yok]) {
   const url = KOK + s.yol, adli = `${s.baslik} | ${AD}`, baslik = adli.length > 60 ? s.baslik : adli; // uzun başlıkta site adı düşer
    s.tamBaslik = baslik;
-  s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${tam(adres(s.og))}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
+  s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${tam(adres(s.og))}">\n<meta name="twitter:card" content="summary_large_image">\n${s === yok ? '<meta name="robots" content="noindex">\n' : ''}<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
 }
 
 // ---------- kontrol et ----------
 const yollar = new Set(sayfalar.map(s => s.yol)), gorulen = new Map();
-for (const s of sayfalar) {
+for (const s of [...sayfalar, yok]) {
   const h = m => hatalar.push(`${s.yol} ${m}`), arasi = (ad, m, a, b) => { if (m.length < a || m.length > b) h(`${ad} ${m.length} karakter, ${a}-${b} olmalı`); };
   arasi('başlık', s.tamBaslik, 30, 60); arasi('açıklama', s.aciklama, 120, 160);
   for (const m of [s.tamBaslik, s.aciklama]) { if (gorulen.has(m)) h(`başlık ya da açıklama ${gorulen.get(m)} ile aynı`); gorulen.set(m, s.yol); }
@@ -59,6 +60,8 @@ fs.rmSync(CIKTI, { recursive: true, force: true });
 for (const s of sayfalar) { fs.mkdirSync(CIKTI + s.yol, { recursive: true }); fs.writeFileSync(CIKTI + s.yol + 'index.html', s.belge); }
 if (!DOSYA) for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
 if (!DOSYA) fs.cpSync(path.join(__dirname, 'a'), CIKTI + '/a', { recursive: true });
+fs.writeFileSync(CIKTI + '/404.html', yok.belge);
+fs.cpSync(path.join(__dirname, 'kok'), CIKTI, { recursive: true }); // favicon gibi kökte duran dosyalar
 fs.writeFileSync(CIKTI + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${KOK}/sitemap.xml\n`);
 fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sayfalar.map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>${s.tarih}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${sayfalar.length} sayfa yazıldı`);

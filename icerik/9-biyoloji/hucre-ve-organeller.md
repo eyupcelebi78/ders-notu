@@ -9,7 +9,7 @@ sayfa: Hücrenin ortak yapıları, prokaryot ve ökaryot hücre
 sayfa: Hayvan hücresi, organelleri ve proteinin yolculuğu
 sayfa: Zar sayısına göre organeller ve görevleri
 sayfa: Bitki ve hayvan hücresi karşılaştırması ve 5 soru
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Hücre nedir? {#hucre sari}
 
@@ -28,7 +28,7 @@ guncelleme: 2026-12-26
 
 ### Prokaryot: çekirdeği yok
 
-![Bakteri hücresi: halkasal DNA, ribozomlar ve hücre duvarı](hucre-bakteri 400)
+![Bakteri hücresi: halkasal DNA, ribozomlar, hücre zarı ve hücre duvarı](hucre-bakteri 400)
 
 Çekirdek ve zarlı organel **yok**, ribozom **var**. DNA halkasaldır.
 

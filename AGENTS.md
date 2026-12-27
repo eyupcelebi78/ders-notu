@@ -8,19 +8,20 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 İlk sürümde yalnızca notlar ve onları gösteren sayfalar var. Üyelik, yorum, soru çözme, arama ve mobil uygulama ekleme. Bunlar notlar trafik getirirse sonra konuşulacak.
 
-## Yayından önce mutlaka
+## Bilinmesi gerekenler
 
-- **Notları öğretmen kontrol etmedi, edecek bir öğretmen de yok.** On altı not da yapay zekâyla hazırlandı. Eyup sitede öğretmen bilgisi istemiyor: öğretmen adı, "öğretmen kontrol etti" ya da "kontrol edildi" yazma. Yayından önce notların bilgileri ve soru cevapları güvenilir kaynakla (MEB programı ve ders kitabı) karşılaştırılmalı, bu henüz yapılmadı. Son eklenen dokuz notun konu sınırı 26 Aralık 2026'da tymm.meb.gov.tr'deki ünite sayfalarından alındı, ders kitabıyla karşılaştırılmadı. Yapay zekâ ibaresi yalnızca notun sonundaki satırda durur.
+- **Notları öğretmen kontrol etmedi, edecek bir öğretmen de yok.** On altı not da yapay zekâyla hazırlandı. Eyup sitede öğretmen bilgisi istemiyor: öğretmen adı, "öğretmen kontrol etti" ya da "kontrol edildi" yazma. Notların bilgileri ve soru cevapları güvenilir kaynakla (MEB programı ve ders kitabı) karşılaştırılmalı, bu henüz tamamlanmadı. Son eklenen dokuz notun konu sınırı 26 Aralık 2026'da tymm.meb.gov.tr'deki ünite sayfalarından alındı, ders kitabıyla karşılaştırılmadı. Yapay zekâ ibaresi yalnızca notun sonundaki satırda durur.
 - **"Yazılı Gecesi" notunun 5. ünite kısmı tahmin.** `7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf` 4. üniteyi (ışığın kırılması) ve 5. ünitenin atom, element, bileşik ve periyodik tablo kısmını kapsıyor. Karışımlar yok. MEB bu yazılının konu ve soru tablosunu 26 Aralık 2026'da henüz yayımlamamıştı. Tablo çıkınca kapsam kontrol edilmeli. O zamana kadar sayfada "yazılının kesin konuları" ya da "MEB tablosuna göre" yazma, konu sınırının okula göre değişebileceğini belirt.
-- **Site adı geçici.** "Keçeli Not" bir yer tutucu. Gerçek ad gelince `site-kaynak/sablon/ortak.js` içindeki `AD` değişir.
-- **Adres geçici.** `https://example.com` yerine gerçek alan adını `KOK` sabitine yaz. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
+- **Site adı ve adresi:** Keçeli Not, `https://kecelinot.com`. `site-kaynak/sablon/ortak.js` içindeki `AD` ve `KOK`. Canonical, Open Graph, JSON-LD, robots.txt ve sitemap.xml buradan beslenir.
 - **Dosya deposu:** PDF ve görseller şimdilik sitenin içinden gelir. Not sayısı 50-100 olunca bir depoya (Supabase Storage düşünülüyor) taşınacak: dosyaları `a/` ve `pdf/` klasörleriyle yükle, `ortak.js` içindeki `DOSYA` sabitine adresini yaz. Not metni her zaman HTML'in içinde kalır, tarayıcıda veritabanından yüklenmez.
-- **Boş alan:** alt menüdeki `[E-POSTA ADRESİ]` (`ortak.js` içindeki `EPOSTA`).
+- **İletişim e-postası** alt menüde durur, `ortak.js` içindeki `EPOSTA`.
 - Yayınlanacak sürümü `npm run yayin` ile üret. `[` ile başlayan yer tutucu ya da `example.com` kalmışsa durur ve yerini söyler.
 
-## Deneme sürümü (Railway)
+## Yayın (Railway)
 
-Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. `site/` klasörünü üretip commit et ve çalışma dalına gönder. 26 Aralık 2026'da push tek başına yükleme başlatmadı: Railway'de `site` servisinin GitHub kaynağını aynı dalla yeniden bağlamak son sürümü yükler. Sonra canlı sayfayı `site/` ile karşılaştır. Adres herkese açıktır ama `Caddyfile` içindeki `X-Robots-Tag: noindex` Google'a kapatır. Bu satırı yalnızca "Yayından önce mutlaka" listesi bitip gerçek yayına geçerken sil.
+Site https://kecelinot.com adresinde yayında. Sonradan eklenen dokuz notun bilgi kontrolü bitene kadar `Caddyfile` içindeki genel `X-Robots-Tag: noindex` satırı Google'a kapatır, kontrol bitince o satır silinir (`@railway` satırı kalır). Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. DNS kayıtları Vercel'de. `www` asıl adrese yönlenir, `*.up.railway.app` adresi `X-Robots-Tag: noindex` ile Google'a kapalı kalır.
+
+`site/` klasörünü `npm run yayin` ile üretip commit et ve çalışma dalına gönder. 26 Aralık 2026'da push tek başına yükleme başlatmadı: Railway'de `site` servisinin GitHub kaynağını aynı dalla yeniden bağlamak son sürümü yükler. Sonra canlı sayfayı `site/` ile karşılaştır.
 
 ## Klasörler
 
@@ -36,6 +37,7 @@ Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-no
 | `site-kaynak/kucult.js` | Büyük görsellerin telefon için 320 ve 720 piksellik kopyalarını üretir. `gorsel.js` sonunda kendisi çalışır. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
+| `site-kaynak/kok/` | Sitenin kökünde duran dosyalar (favicon). |
 | `notlar/pdf/` | On altı bitmiş not. |
 | `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya (ilk yedi not). |
 | `notlar/kaynak/metinden.js` | `icerik/` metninden PDF üretir: bölümleri A4 sayfalara dizer, fosforu ve çerçeveleri çizer. |
@@ -72,7 +74,7 @@ Her konunun kendi adresi olur ama HTML elle yazılmaz. **Metin bir kez yazılır
 2. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/basinc.md` örnektir.
 3. `dersler.json` içinde notun `dosya` alanı bu adla aynı olsun, sonra `npm run site` çalıştır.
 
-Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSON-LD ve site haritası kendiliğinden güncellenir. Yeni derste `yol`, `seviye` ve `uniteler` alanlarını doldurup `_ders.md` ekle. `durum` yazısı yalnızca `_ders.md` olmayan derste görünür.
+Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSON-LD ve site haritası kendiliğinden güncellenir. `menu` alanı olan derste ilk hazır not üst menüye bu adla girer. Yeni derste `yol`, `seviye` ve `uniteler` alanlarını doldurup `_ders.md` ekle. `durum` yazısı yalnızca `_ders.md` olmayan derste görünür.
 
 | Yazım | Sonuç |
 |---|---|

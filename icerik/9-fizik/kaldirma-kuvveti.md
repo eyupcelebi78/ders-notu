@@ -1,4 +1,4 @@
-baslik: 9. Sınıf Fizik Kaldırma Kuvveti ve Bernoulli
+baslik: 9. Sınıf Fizik Kaldırma Kuvveti ve Bernoulli Ders Notu PDF
 aciklama: Cisimler neden yüzer, askıda kalır ya da batar? Formülü, Arşimet ilkesini ve akan suyun basıncını çizimlerle öğren, 5 soruyu çöz, PDF’i indir.
 h1: 9. sınıf fizik kaldırma kuvveti ve Bernoulli ilkesi ders notu
 kisa: Kaldırma kuvveti
@@ -10,7 +10,7 @@ sayfa: Kaldırma kuvveti formülü, batan hacim, sıvı yoğunluğu ve Arşimet 
 sayfa: Yüzen, askıda kalan ve batan cisimler; gemi, denizaltı, balon ve can yeleği
 sayfa: Bernoulli ilkesi: daralan boru, uçan çatı, kâğıt deneyi ve yan yana araçlar
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Kaldırma kuvveti nasıl ölçülür? {#olcum turuncu}
 
@@ -137,7 +137,7 @@ Dibe iner, tabana oturur.
 
 ![Üstüne üflenince yukarı kalkan kâğıt](kal-kagit 130) **Kâğıt deneyi:** Kâğıdın üstüne üfle. Üstte hava hızlanır, basınç düşer. Sarkan kâğıt yukarı kalkar.
 
-![Yan yana giden kamyon ve otomobil, üstten görünüş](kal-araclar 130) **Yan yana araçlar:** Hızlı geçen kamyon ile otomobil arasında hava hızlanır, basınç düşer. Otomobil kamyona doğru çekilir.
+![Yan yana giden kamyon ve otomobil, üstten görünüş](kal-araclar 130) **Yan yana araçlar:** Hızlı geçen kamyon ile otomobil arasında hava hızlanır, basınç düşer. Dıştaki hava otomobili kamyona doğru iter.
 
 **Dikkat:** Uçağın havada kalması yalnızca Bernoulli ilkesiyle açıklanmaz.
 

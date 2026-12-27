@@ -7,7 +7,7 @@ pdf: 7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf
 gorsel: gece7
 sayfa: Işığın kırılması, mercekler, atom, element ve bileşik için kısa tekrar
 sayfa: İlk 18 element, puan kaybettiren dört hata ve 5 soru
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Işığın kırılması {#kirilma turuncu kartlar}
 
@@ -126,9 +126,9 @@ Son katmanda 1, 2, 3 elektron varsa verir ve artı olur. 5, 6, 7 varsa alır ve 
 
 Doğrusu normalden ölçmek.
 
-### “Dik gelen ışın yavaşlamaz” demek
+### “Dik gelen ışının sürati değişmez” demek
 
-Yönü değişmez ama sürati değişir.
+Değişmeyen yönüdür. Suya girince yavaşlar.
 
 ### Her moleküle bileşik demek
 
