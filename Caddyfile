@@ -8,8 +8,6 @@
 	encode zstd gzip
 	@www host www.kecelinot.com
 	redir @www https://kecelinot.com{uri} permanent
-	# Notların son kontrolü bitene kadar site Google'a kapalı. Açılırken bu satır silinir.
-	header X-Robots-Tag "noindex, nofollow"
 	# Asıl adres kecelinot.com, Railway'in kendi adresi Google'da çıkmasın
 	@railway host *.up.railway.app
 	header @railway X-Robots-Tag "noindex, nofollow"

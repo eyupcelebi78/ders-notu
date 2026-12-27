@@ -10,7 +10,7 @@ sayfa: Vücudumuzdaki Sistemler notu, 2. sayfa: Dolaşım sistemi, Damarlar, Kan
 sayfa: Vücudumuzdaki Sistemler notu, 3. sayfa: Kan ve organ bağışı, Solunum sistemi, Akciğerde ne olur?
 sayfa: Vücudumuzdaki Sistemler notu, 4. sayfa: Boşaltım sistemi, Boşaltıma yardım edenler
 sayfa: Vücudumuzdaki Sistemler notu, 5. sayfa: Yazılıda en çok karışanlar, Kendini dene
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Sindirim sistemi {#sindirim turuncu}
 

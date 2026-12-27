@@ -9,7 +9,7 @@ sayfa: Kuvvet ve hareket notu, 1. sayfa: Temel ve türetilmiş nicelikler, Skale
 sayfa: Kuvvet ve hareket notu, 2. sayfa: Vektörleri toplayalım, Bileşenlerine ayırma, Doğadaki dört temel kuvvet
 sayfa: Kuvvet ve hareket notu, 3. sayfa: Yol mu, yer değiştirme mi?, Sürat, hız ve ivme, Hareket türleri
 sayfa: Kuvvet ve hareket notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Temel ve türetilmiş nicelikler {#nicelik sari kartlar}
 
@@ -93,7 +93,7 @@ Vektörlerin toplamına **bileşke** denir, [mor:R] ile gösterilir.
 
 ![Bir kuvvetin x ve y eksenindeki bileşenleri](bilesen 320)
 
-Eğik bir vektörü, eksenler üzerinde **iki dik vektöre** ayırabiliriz. Ucundan eksenlere dik in, bileşenleri kareleri sayarak bul.
+Eğik bir vektörü, eksenler üzerinde **iki dik vektöre** ayırabiliriz. Ucundan eksenlere dik in, bileşenleri kareleri sayarak bul (1 kare = 1 birim).
 
 [kirmizi:Yatay bileşen] 4 birim, [mavi:düşey bileşen] 3 birimdir.
 

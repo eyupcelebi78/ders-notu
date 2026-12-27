@@ -1,7 +1,7 @@
 baslik: 9. Sınıf Fizik Ders Notları PDF (2026-2027)
 aciklama: Dört ünitenin konuları tek sayfada: fizik bilimi, kuvvet ve hareket, akışkanlar, enerji. Hazır notları aç, çizimlerle çalış, PDF’ini ücretsiz indir.
 h1: 9. sınıf fizik ders notları PDF
-giris: 9. sınıf fizik 4 üniteden oluşuyor. Her konunun renkli, çizimli notu bu sayfada toplanıyor. Dört ünitenin de notu hazır.
+giris: 9. sınıf fizik konuları 4 ünitede toplanıyor. Her konunun renkli, çizimli notu bu sayfada. Dört ünitenin de notu hazır.
 kapak: ![Sıvı basıncı ders notu: su kabı, P = h · d · g formülü ve su cenderesi](basinc-2)
 paylasimGorseli: basinc-1
 

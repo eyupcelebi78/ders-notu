@@ -9,7 +9,7 @@ sayfa: Isı, sıcaklık ve hâl değişimi notu, 1. sayfa: Isı, sıcaklık, iç
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 2. sayfa: Öz ısı ve ısı sığası, Isıyı hesaplayalım, Hâl değişimi
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 3. sayfa: Isınma grafiğini okuyalım, Çözümlü örnek, Isıl denge
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
-guncelleme: 2026-12-26
+guncelleme: 2026-12-27
 
 ## Isı, sıcaklık, iç enerji {#kavram turuncu}
 
@@ -142,7 +142,7 @@ Sıcaklıkları farklı maddeler bir araya gelince ısı alışverişi başlar. 
 
 $ [Q]_alınan = [Q]_verilen
 
->mor Denge sıcaklığı her zaman iki ilk sıcaklığın **arasındadır**. Aynı cins ve eşit kütlede sıvılarda tam **ortasındadır**. Isı sığası büyük olan daha az değişir.
+>mor Hâl değişimi yoksa denge sıcaklığı iki ilk sıcaklığın **arasındadır**. Aynı cins ve eşit kütlede sıvılarda tam **ortasındadır**. Isı sığası büyük olan daha az değişir.
 
 ## Yazılıda en çok karışanlar {karisan}
 
@@ -158,9 +158,9 @@ Hâl değiştirirken ısı alır ama sıcaklığı sabit kalır.
 
 Kütle artınca değişen ısı sığasıdır.
 
-### Sıcaklık değişimi ile alınan ısı eşitlenmez
+### Isıl dengede sıcaklık değişimleri eşit olmak zorunda değildir
 
-Isıl dengede eşit olan alınan ve verilen ısıdır, sıcaklık değişimleri farklı olabilir.
+Eşit olan, alınan ve verilen ısıdır.
 
 ## Kendini dene {sorular}
 
