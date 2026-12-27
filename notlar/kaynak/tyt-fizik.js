@@ -1,20 +1,7 @@
 const K = require('./kalem'), path = require('path'); const { PEN, ink, blob, shape, dot, swipe, line, arrow, at, r, seed, fill } = K;
 const { T, yaz } = require('./sayfa');
 seed(71);
-const kare = (w, h) => { const o = [], p = [[-w, -h], [w, -h], [w, h], [-w, h]]; p.forEach((v, i) => { const n = p[(i + 1) % 4]; for (let q = 0; q < 4; q++) o.push([v[0] + (n[0] - v[0]) * q / 4 + r(-.4, .4), v[1] + (n[1] - v[1]) * q / 4 + r(-.4, .4)]); }); return o; };
-// Küçük ünite çizimleri, yaklaşık 46x46
-const D = {
-  atom: c => [0, 60, 120].map(q => at(0, 0, 1, q, ink(blob(0, 0, 23, 9, .02, 12), 2.2, c, true))).join('') + dot(0, 0, 4.6, PEN.ink),
-  kap: c => shape(kare(15, 15), c, 2.4) + line(-22, 18, 22, 18, 2.4),
-  araba: c => shape([[-23, 8], [-22, -2], [-12, -4], [-6, -14], [8, -14], [14, -4], [22, -1], [23, 8], [0, 9]], c, 2.4) + shape(blob(-12, 10, 5.5, 5.5, .04, 8), '#aab2d2', 2.2) + shape(blob(12, 10, 5.5, 5.5, .04, 8), '#aab2d2', 2.2),
-  simsek: c => shape([[4, -23], [-13, 3], [-2, 3], [-6, 23], [13, -5], [2, -5], [9, -23]].flatMap((v, i, a) => { const n = a[(i + 1) % 7]; return [v, [(v[0] * 2 + n[0]) / 3, (v[1] * 2 + n[1]) / 3], [(v[0] + n[0] * 2) / 3, (v[1] + n[1] * 2) / 3]]; }), c, 2.3, { o: .6 }),
-  termo: c => shape([[-5, -22], [0, -25], [5, -22], [5, 0], [5, 7], [10, 14], [6, 22], [0, 24], [-6, 22], [-10, 14], [-5, 7], [-5, 0]], '#dfe6f5', 2.4) + ink([[0, -8], [0, 2], [0, 14]], 3.6, c) + dot(0, 15, 6, c),
-  yuk: c => shape(blob(-12, 0, 11, 11, .04, 9), c, 2.3) + shape(blob(13, 0, 11, 11, .04, 9), PEN.sky, 2.3) + line(-17, 0, -7, 0, 2.4, PEN.ink, 0) + line(-12, -5, -12, 5, 2.4, PEN.ink, 0) + line(8, 0, 18, 0, 2.4, PEN.ink, 0),
-  miknatis: c => ink([[-14, 20], [-15, 0], [-10, -14], [0, -19], [10, -14], [15, 0], [14, 20]], 13, PEN.ink) + ink([[-14, 19], [-15, 0], [-10, -14], [0, -19], [10, -14], [15, 0], [14, 19]], 8.6, c) + line(-14, 13, -14, 19, 8.6, '#fff', 0) + line(14, 13, 14, 19, 8.6, '#fff', 0),
-  yuzen: c => shape(kare(11, 10), PEN.brown, 2.3) + fill([[-24, 2], [0, 1], [24, 2], [24, 12], [24, 22], [0, 22], [-24, 22], [-24, 12]], c, { o: .5, w: 6, shift: 0 }) + ink([[-25, 2], [-15, -1], [-5, 3], [5, -1], [15, 3], [25, 0]], 2.4, '#2b8fd6') + arrow([[0, 21], [.3, 10], [0, -4]], 2.6, PEN.red, 7),
-  dalga: c => ink([[-25, 0], [-19, -13], [-12, 0], [-6, 13], [0, 0], [6, -13], [12, 0], [19, 13], [25, 0]], 4, c),
-  mercek: c => shape([[0, -23], [6, -12], [8, 0], [6, 12], [0, 23], [-6, 12], [-8, 0], [-6, -12]], PEN.sky, 2.4) + ink([[-25, -11], [-12, -11], [0, -11], [12, -4], [25, 4]], 2.4, c) + ink([[-25, 11], [-12, 11], [0, 11], [12, 4], [25, -4]], 2.4, c),
-};
+const { kare, D } = require('./simge'), dagilim = require('./dagilim');
 const sol = [
   ['Fizik bilimine giriş', PEN.purple, 'atom', ['Fizik biliminin önemi', 'Fiziğin uygulama alanları', 'Fiziksel nicelikler', 'Bilim araştırma merkezleri']],
   ['Madde ve özellikleri', PEN.brown, 'kap', ['Kütle, hacim ve özkütle', 'Dayanıklılık', 'Yapışma ve birbirini tutma']],
@@ -48,4 +35,15 @@ console.log(y1, y2);
 a += ink([[397, 168], [395, 400], [399, 700], [396, y1 - 10]], 2, '#aab2d2');
 const n = y2 + 4; t += T(434, n + 12, 300, '<b>Nereden başlasam?</b> Hareket ve kuvvet ile enerji birbirinin devamıdır, arka arkaya çalış. Elektrostatiği bitirince elektriğe geç.');
 a += ink([[424, n], [585, n - 4], [744, n], [752, n + 50], [745, n + 100], [585, n + 103], [424, n + 100], [416, n + 50]], 2.6, PEN.pink, true);
-yaz(path.join(__dirname, '../tyt-fizik.html'), 'TYT Fizik Konuları 2027', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 9 ve 10. sınıf', [[a, t]]);
+yaz(path.join(__dirname, '../tyt-fizik.html'), 'TYT Fizik Konuları 2027', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 9 ve 10. sınıf', [[a, t], dagilim({ sinav: 'TYT Fizik', renk: PEN.purple, soru: 7, U: [
+  ['Fizik bilimine giriş', PEN.purple, [[], [], []]],
+  ['Madde ve özellikleri', PEN.brown, [['Özkütle'], [], ['Özkütle ve kütle']]],
+  ['Hareket ve kuvvet', PEN.red, [['Sürtünme kuvveti'], ['Net kuvvet', 'Ortalama hız'], ['Yer değiştirme']]],
+  ['Enerji', PEN.yellow, [[], [], []]],
+  ['Isı ve sıcaklık', PEN.orange, [['Isıl denge'], ['Öz ısı ve ısı sığası'], ['Isıl denge']]],
+  ['Elektrostatik', PEN.pink, [[], ['Elektriklenme'], ['Elektroskop']]],
+  ['Elektrik ve manyetizma', PEN.red, [['Ampullerin gücü'], [], []]],
+  ['Basınç ve kaldırma', PEN.sky, [['Kaldırma kuvveti'], ['Yüzme ve batma'], ['Yüzme ve batma']]],
+  ['Dalgalar', PEN.teal, [['Yay dalgası'], ['Su dalgası'], ['Su dalgası']]],
+  ['Optik', PEN.green, [['Mercek ve renk'], ['Kırılma'], ['Aynalar']]]],
+  notlar: ['<b>Her yıl birer soru:</b> Isı ve sıcaklık, kaldırma kuvveti, dalgalar ve optik üç yılda da sorulmuş. Yedi sorunun dördü bunlardan geldi.', '<b>Enerjiyi atlama:</b> Üç yıldır soru çıkmamış olması 2027’de de çıkmayacağını göstermez. Bu tablo yalnızca geçmişi anlatır.'] })]);

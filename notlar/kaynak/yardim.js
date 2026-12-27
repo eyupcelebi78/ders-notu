@@ -16,8 +16,8 @@ class Sayfa {
   no(x, y, n, c) { return this.c(ink(blob(x, y, 12, 12, .05, 9), 2.6, c, true)).y(x - 6, y - 10, 20, `<b>${n}</b>`); }
   yildiz(x, y, c) { return this.c(...[0, 60, 120].map(d => { const z = d * Math.PI / 180, X = Math.cos(z) * 9, Y = Math.sin(z) * 9; return line(x - X, y - Y, x + X, y + Y, 3.6, c, .6); })); }
   ok(x1, y1, x2, y2, w, c, h) { return this.c(arrow([[x1, y1], [(x1 + x2) / 2 + .5, (y1 + y2) / 2 + .3], [x2, y2]], w, c, h)); }
-  sorular(y, qs, cevap) { const R = [PEN.red, PEN.orange, PEN.green, PEN.teal, PEN.purple];
-    qs.forEach(([q, n], i) => { this.no(60, y + 11, i + 1, R[i]).y(88, y, 660, q); const e = y + n * 19; this.c(line(90, e + 30, 746, e + 30, 1, '#9aa3c4', .6)); y = e + 47; });
-    this.c(line(46, 942, 748, 942, 1.6, PEN.ink, 2)).y(46, 954, 702, `<b>Cevaplar</b> ${cevap}`, 'ans', 'transform:rotate(180deg)'); this.son = y; return this; }
+  sorular(y, qs, cevap, ilk = 1, alt = 942) { const R = [PEN.red, PEN.orange, PEN.green, PEN.teal, PEN.purple];
+    qs.forEach(([q, n], i) => { this.no(60, y + 11, i + ilk, R[i % 5]).y(88, y, 660, q); const e = y + n * 19; this.c(line(90, e + 30, 746, e + 30, 1, '#9aa3c4', .6)); y = e + 47; });
+    this.c(line(46, alt, 748, alt, 1.6, PEN.ink, 2)).y(46, alt + 12, 702, `<b>Cevaplar</b> ${cevap}`, 'ans', 'transform:rotate(180deg)'); this.son = y; return this; }
 }
 module.exports = { Sayfa, kose, box };

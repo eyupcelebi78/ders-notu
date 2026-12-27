@@ -8,7 +8,7 @@ const KUTU = { turuncu: '#f5862a', mor: '#7446b8', kirmizi: '#d42f2f', yesil: '#
 const YAZI = { turuncu: '#b85607', kirmizi: '#d42f2f', gri: '#5b648f', turkuaz: '#0b7d85', mor: '#7446b8', mavi: '#1d74b8', yesil: '#23803a' };
 // Bir büyüklük her yerde aynı renktedir
 const BUYUKLUK = { P: '#7446b8', F: '#d42f2f', A: '#1d74b8', h: '#0b7d85', d: '#b85607', g: '#23803a', v: '#d42f2f', a: '#b85607', x: '#1d74b8', t: '#0b7d85', V: '#1d74b8', G: '#7446b8', Q: '#d42f2f', m: '#1d74b8', c: '#b85607', T: '#7446b8', L: '#23803a', C: '#0b7d85' };
-const TUR = ['ornekler', 'karisan', 'sorular', 'kartlar', 'adimlar', 'konular'];
+const TUR = ['ornekler', 'karisan', 'sorular', 'kartlar', 'adimlar', 'konular', 'dagilim'];
 
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 

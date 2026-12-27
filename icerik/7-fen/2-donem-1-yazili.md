@@ -1,12 +1,13 @@
 baslik: 7. Sınıf Fen Bilimleri 2. Dönem 1. Yazılı
-aciklama: Yazılıdan önceki akşam için 2 sayfalık tekrar notu: ışığın kırılması, mercekler, atom, element ve bileşik. Kısa özetler ve cevaplı 5 soru.
+aciklama: Yazılıdan önceki akşam için 3 sayfalık tekrar notu: ışığın kırılması, mercekler, atom, element ve bileşik. Kısa özetler ve cevaplı 15 soru.
 h1: 7. sınıf fen bilimleri 2. dönem 1. yazılı notu
 kisa: 7. sınıf fen 2. dönem 1. yazılı
-giris: Yazılı Gecesi: 2 sayfada kısa tekrar, ilk 18 element ve cevaplı 5 soru.
+giris: Yazılı Gecesi: 3 sayfada kısa tekrar, ilk 18 element ve cevaplı 15 soru.
 pdf: 7-sinif-fen-2-donem-1-yazili-gecesi-notu.pdf
 gorsel: gece7
 sayfa: Işığın kırılması, mercekler, atom, element ve bileşik için kısa tekrar
 sayfa: İlk 18 element, puan kaybettiren dört hata ve 5 soru
+sayfa: Işık, mercek, atom, element ve bileşikten 10 soru daha
 guncelleme: 2026-12-27
 
 ## Işığın kırılması {#kirilma turuncu kartlar}
@@ -154,3 +155,33 @@ O₂ moleküldür, bileşik değildir.
 
 ? N₂, NH₃, Cu, NaCl. Bunları element ve bileşik diye ayır. Nasıl karar verdin?
 = Element: N₂, Cu. Bileşik: NH₃, NaCl. Bileşikte farklı cins atomlar bulunur.
+
+? Işık sudan havaya, yüzeye dik olarak çıkıyor. Yönü ve sürati nasıl değişir?
+= Yönü değişmez, sürati artar. Işık havada sudakinden hızlıdır.
+
+? Su dolu bardağa eğik konan kalem neden kırık gibi görünür?
+= Kalemin su içindeki kısmından gelen ışık havaya çıkarken kırılır. Bu kısmı olduğundan farklı yerde görürüz.
+
+? Bir mercekten geçen paralel ışınlar birbirinden uzaklaşıyor. Mercek hangi tür? Hangi göz kusurunda kullanılır?
+= Kalın kenarlı mercektir. Miyopta kullanılır.
+
+? Normalle 40° açı yapan ışın havadan suya geçiyor. Kırılma açısı 28°, 40° ve 55° değerlerinden hangisi olabilir?
+= 28°. Işık suya girerken normale yaklaşır, açı 40°’den küçük olur.
+
+? Bir atomda 11 proton ve 10 elektron var. Bu atomun yükü artı mı, eksi mi? Kaç?
+= Artı 1. Protonlar elektronlardan bir fazladır, atom bir elektron vermiştir.
+
+? Bir nötr atomun elektronları katmanlara 2, 8, 7 diye dağılıyor. Periyodu, grubu ve adı nedir?
+= 3. periyot, 7A grubu, klor. Üç katmanı, son katmanında 7 elektronu vardır.
+
+? Lityum ile sodyum neden aynı gruptadır?
+= İkisinin de son katmanında 1 elektron vardır, bu yüzden 1A grubundadırlar.
+
+? “Elektronlar çekirdeğin çevresinde belirli katmanlarda dolanır.” Bu model hangi bilim insanınındır?
+= Bohr.
+
+? Bir CO₂ molekülünde kaç atom, kaç cins atom vardır? CO₂ element mi, bileşik mi?
+= 3 atom ve 2 cins atom vardır: 1 karbon, 2 oksijen. Farklı cins atomlar olduğu için bileşiktir.
+
+? Element ile bileşiğin bir ortak, bir farklı özelliğini yaz.
+= İkisi de saf maddedir. Element tek cins atomdan, bileşik farklı cins atomlardan oluşur.

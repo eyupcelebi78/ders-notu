@@ -15,7 +15,8 @@
     ]
   },
   { "id": "9-biyoloji", "yol": "/9-sinif/biyoloji/", "ad": "9. sınıf biyoloji", "seviye": "9. sınıf", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır", "notlar": [{ "ad": "Hücre ve organeller", "dosya": "hucre-ve-organeller" }] },
-  { "id": "tyt", "yol": "/tyt/", "ad": "TYT ve AYT fizik", "menu": "TYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "TYT konu haritası hazır", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
+  { "id": "tyt", "yol": "/tyt/", "ad": "TYT fizik", "menu": "TYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "10 ünite, 42 konu ve soru dağılımı", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari" }] },
+  { "id": "ayt", "yol": "/ayt/", "ad": "AYT fizik", "seviye": "AYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "8 ünite, 36 konu ve soru dağılımı", "notlar": [{ "ad": "AYT fizik konuları", "dosya": "fizik-konulari" }] },
   {
     "id": "7-fen",
     "yol": "/7-sinif/fen-bilimleri/",

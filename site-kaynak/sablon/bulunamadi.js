@@ -1,7 +1,7 @@
 // Bulunamayan adreslerde görünen sayfa (404.html)
 const { C, ust, alt } = require('./ortak');
 module.exports = site => ({
-  yol: '/404.html', tur: 'website', baslik: 'Bu sayfa defterde yok', og: 'hucre-2', sema: [],
+  yol: '/404.html', tur: 'website', baslik: 'Bu sayfa defterde yok', og: '/paylasim.png', sema: [],
   aciklama: 'Aradığın sayfa taşınmış ya da hiç yazılmamış olabilir. Hazır fizik, fen ve biyoloji notlarının hepsine ana sayfadan ulaşabilirsin.',
   html: `
 ${ust(site, C.ink, C.sari)}
