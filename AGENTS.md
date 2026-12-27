@@ -38,7 +38,7 @@ Site https://kecelinot.com adresinde yayında. 27 Aralık 2026'da Google'a açı
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
 | `site-kaynak/kok/` | Sitenin kökünde duran dosyalar (logo, favicon, paylaşım görseli). Logonun aslı ve diğer boyları projenin logo setinde. |
-| `notlar/pdf/` | On yedi bitmiş not. |
+| `notlar/pdf/` | On sekiz bitmiş not. |
 | `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya (ilk yedi not). |
 | `notlar/kaynak/metinden.js` | `icerik/` metninden PDF üretir: bölümleri A4 sayfalara dizer, fosforu ve çerçeveleri çizer. |
 | `notlar/kaynak/cizim/` | Bu notların çizimleri. `ortak.js` tekrar kullanılan parçalar. |
@@ -89,7 +89,9 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `{kartlar}` | `### ad` ile başlayan yan yana kartlar (not ve `_ders.md`). `---` sonrası altta durur |
 | `{adimlar}` | Sarı adım listesi (`_ders.md` ve poster) |
 | `{dagilim}` | Yalnızca posterde: soru dağılımı tablosu (`| Ünite | 2024 | ... | Toplam |`, hücre `2 (konu, konu)`), altında sayım kaynağı ve kutular |
-| `### Enerji {tyt-simsek sari}` | Yalnızca `{konular}` bölümünde: ünite adı, çizimi, rengi. Altına `- konu` satırları gelir |
+| `{tablo}` | Yalnızca posterde: hücresinde her yazı olabilen düz tablo. `Toplam` ile başlayan son satır kalın olur |
+| `{tarihler}` | Yalnızca posterde: `- Sınav: 20 Mart 2027` satırları kutu olur |
+| `### Enerji {tyt-simsek sari}` | Yalnızca `{konular}` bölümünde: ünite adı, çizimi, rengi. Çizimsiz de olur: `### Kimya {turuncu}`. Altına `- konu` satırları gelir |
 
 Tek sayfalık konu haritası için dosyanın başına `tur: poster` ve `kaynak:` yaz, `icerik/tyt/fizik-konulari.md` örnektir. Posterde soru bölümü gerekmez. Toplama sayfası olmayan derste notlar `dersler.json` içinde `uniteler` yerine doğrudan `notlar` listesine yazılır, ana sayfadaki kalem ilk hazır nota gider.
 
@@ -105,6 +107,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
 | `/ayt/fizik-konulari/` | Hazır, poster ve soru dağılımı | ayt fizik konuları (ayda 12.100) |
+| `/msu/konulari/` | Hazır, poster. Sayılar 2026-MSÜ kılavuzundan, 2027 kılavuzu çıkınca (13 Ocak 2027 civarı) karşılaştır | msü konuları, msü soru dağılımı |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | Hazır. Biyolojinin toplama sayfası yok | hücre ve organeller ders notu |
 | `/7-sinif/fen-bilimleri/` | Hazır, toplama sayfası. 7 ünitenin adı ve sırası Maarif sitesindeki sayfa başlıklarından | 7. sınıf fen bilimleri konuları (ayda 1.900), 7. sınıf fen bilimleri konu anlatımı (ayda 590) |
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
@@ -144,7 +147,7 @@ Görünüşün kaynağı notların kendisi. Site, keçeli kalemle çalışılmı
 
 ## Soru dağılımı
 
-Sayılar ÖSYM'nin 2024, 2025 ve 2026 kitapçıklarından sayıldı, ünitelere ayırma bizim. Tablonun altındaki sayım satırını silme, ÖSYM'nin soru metnini siteye koyma.
+Sayılar ÖSYM'nin 2024, 2025 ve 2026 kitapçıklarından sayıldı, ünitelere ayırma bizim. Tablonun altındaki sayım satırını silme, ÖSYM'nin soru metnini siteye koyma. MSÜ'de konu bazında soru sayısı yazma: ÖSYM soruların yalnızca %10'unu açıyor, sayı doğrulanamaz.
 
 ## SEO kuralları
 

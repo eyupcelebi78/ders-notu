@@ -116,4 +116,4 @@ Sayım: ÖSYM’nin yayımladığı 2024, 2025 ve 2026 temel soru kitapçıklar�
 2. Sonra soru çöz, “soru” kutusunu boya.
 3. Birkaç gün sonra tekrar et, “tekrar” kutusunu boya.
 
-> **Nereden başlasam?** Hareket ve kuvvet ile enerji birbirinin devamıdır, arka arkaya çalış. Elektrostatiği bitirince elektriğe geç. AYT’ye de gireceksen [AYT fizik konularına](ayt/fizik-konulari) bak.
+> **Nereden başlasam?** Hareket ve kuvvet ile enerji birbirinin devamıdır, arka arkaya çalış. Elektrostatiği bitirince elektriğe geç. AYT’ye de gireceksen [AYT fizik konularına](ayt/fizik-konulari), MSÜ’ye de gireceksen [MSÜ konularına](msu/konulari) bak.
