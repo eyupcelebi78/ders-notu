@@ -1,8 +1,8 @@
-baslik: 7. Sınıf Fen Işığın Kırılması ve Mercekler PDF
+baslik: 7. Sınıf Fen Işığın Kırılması ve Mercekler Ders Notu PDF
 aciklama: Kalem suda neden kırık, havuz neden sığ görünür? Işının yolunu, ince ve kalın kenarlı merceği çizimlerle öğren, cevaplı 5 soruyu çöz.
 h1: 7. sınıf fen ışığın kırılması ve mercekler ders notu
 kisa: Işığın kırılması ve mercekler
-giris: 4 sayfa: ışığın kırılması, üç kural, mercekler ve cevaplı 5 soru.
+giris: 4 sayfalık konu anlatımı: ışığın kırılması, üç kural, mercekler ve cevaplı 5 soru.
 pdf: 7-sinif-fen-isigin-kirilmasi-ve-mercekler-ders-notu.pdf
 gorsel: isik
 sayfa: Işığın kırılması: bardaktaki kalem, gelen ışın, kırılan ışın ve normal

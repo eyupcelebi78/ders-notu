@@ -35,7 +35,8 @@ const sayfalar = [
 bitir();
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
 for (const s of sayfalar) {
-  const url = KOK + s.yol, baslik = `${s.baslik} | ${AD}`; s.tamBaslik = baslik;
+  const url = KOK + s.yol, adli = `${s.baslik} | ${AD}`, baslik = adli.length > 60 ? s.baslik : adli; // uzun başlıkta site adı düşer
+   s.tamBaslik = baslik;
   s.belge = `<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${baslik}</title>\n<meta name="description" content="${s.aciklama}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="${s.tur}">\n<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="${baslik}">\n<meta property="og:description" content="${s.aciklama}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${tam(adres(s.og))}">\n<meta name="twitter:card" content="summary_large_image">\n${FONT}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': s.sema })}</script>\n</head>\n<body><div class="s">${s.html}</div></body>\n</html>\n`;
 }
 

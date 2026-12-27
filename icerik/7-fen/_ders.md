@@ -1,6 +1,6 @@
-baslik: 7. Sınıf Fen Bilimleri Konu Anlatımı PDF
+baslik: 7. Sınıf Fen Bilimleri Konuları ve Konu Anlatımı PDF
 aciklama: Yeni programın yedi ünitesi tek sayfada. Hazır olan notu aç, çizimlerle çalış, cevaplı soruları çöz ve renkli A4 sayfaları ücretsiz indir.
-h1: 7. sınıf fen bilimleri konu anlatımı ve ders notları
+h1: 7. sınıf fen bilimleri konuları ve konu anlatımı
 giris: Yeni programda 7 ünite var. Hepsinin renkli, çizimli notu bu sayfada.
 kapak: ![Mercekler ders notu: ince ve kalın kenarlı mercekte ışınların yolu](isik-3)
 paylasimGorseli: isik-1

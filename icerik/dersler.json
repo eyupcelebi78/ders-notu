@@ -8,10 +8,10 @@
     "fosfor": "#cdbbe9",
     "kalem": "kalem-mor",
     "uniteler": [
-      { "ad": "Fizik Bilimi ve Kariyer Keşfi", "renk": "sari", "konu": "Fiziğin alt dalları, alanın önemli bilim insanları ve fizikle ilgili meslekler.", "notlar": [{ "ad": "Fizik bilimi ve kariyer keşfi", "dosya": "fizik-bilimi-ve-kariyer" }] },
-      { "ad": "Kuvvet ve Hareket", "renk": "kirmizi", "konu": "Birimler, vektörler, doğadaki temel kuvvetler; konum, hız ve ivme.", "notlar": [{ "ad": "Kuvvet ve hareket", "dosya": "kuvvet-ve-hareket" }] },
-      { "ad": "Akışkanlar", "renk": "mavi", "konu": "Katı, sıvı ve açık hava basıncı, kaldırma kuvveti ve Bernoulli ilkesi.", "notlar": [{ "ad": "Basınç", "dosya": "basinc" }, { "ad": "Kaldırma kuvveti ve Bernoulli ilkesi", "dosya": "kaldirma-kuvveti" }] },
-      { "ad": "Enerji", "renk": "turuncu", "konu": "İç enerji, ısı ve sıcaklık, öz ısı, hâl değişimi, ısıl denge ve ısı aktarımı.", "notlar": [{ "ad": "Isı, sıcaklık ve hâl değişimi", "dosya": "isi-sicaklik-hal-degisimi" }, { "ad": "Isı aktarım yolları", "dosya": "isi-aktarim-yollari" }] }
+      { "ad": "Fizik Bilimi ve Kariyer Keşfi", "renk": "sari", "konu": "Fiziğin alt dalları, alanın önemli bilim insanları ve fizikle ilgili meslekler.", "notlar": [{ "ad": "Fizik bilimi ve kariyer keşfi", "dosya": "fizik-bilimi-ve-kariyer", "ilgili": ["kuvvet-ve-hareket", "basinc", "isi-sicaklik-hal-degisimi"] }] },
+      { "ad": "Kuvvet ve Hareket", "renk": "kirmizi", "konu": "Birimler, vektörler, doğadaki temel kuvvetler; konum, hız ve ivme.", "notlar": [{ "ad": "Kuvvet ve hareket", "dosya": "kuvvet-ve-hareket", "ilgili": ["basinc", "kaldirma-kuvveti", "fizik-bilimi-ve-kariyer"] }] },
+      { "ad": "Akışkanlar", "renk": "mavi", "konu": "Katı, sıvı ve açık hava basıncı, kaldırma kuvveti ve Bernoulli ilkesi.", "notlar": [{ "ad": "Basınç", "dosya": "basinc", "ilgili": ["kaldirma-kuvveti", "kuvvet-ve-hareket"] }, { "ad": "Kaldırma kuvveti ve Bernoulli ilkesi", "dosya": "kaldirma-kuvveti", "ilgili": ["basinc", "kuvvet-ve-hareket"] }] },
+      { "ad": "Enerji", "renk": "turuncu", "konu": "İç enerji, ısı ve sıcaklık, öz ısı, hâl değişimi, ısıl denge ve ısı aktarımı.", "notlar": [{ "ad": "Isı, sıcaklık ve hâl değişimi", "dosya": "isi-sicaklik-hal-degisimi", "ilgili": ["isi-aktarim-yollari", "fizik-bilimi-ve-kariyer"] }, { "ad": "Isı aktarım yolları", "dosya": "isi-aktarim-yollari", "ilgili": ["isi-sicaklik-hal-degisimi", "kaldirma-kuvveti"] }] }
     ]
   },
   { "id": "9-biyoloji", "yol": "/9-sinif/biyoloji/", "ad": "9. sınıf biyoloji", "seviye": "9. sınıf", "zemin": "#23803a", "fosfor": "#a9dbb1", "kalem": "kalem-yesil", "durum": "Hücre ve organeller notu hazır", "notlar": [{ "ad": "Hücre ve organeller", "dosya": "hucre-ve-organeller" }] },
@@ -25,13 +25,13 @@
     "fosfor": "#fbcb9d",
     "kalem": "kalem-turuncu",
     "uniteler": [
-      {"ad": "Uzay Çağı", "renk": "mor", "konu": "Uzay, uzay teknolojileri, yıldızlar, galaksi ve evren.", "notlar": [{ "ad": "Uzay Çağı", "dosya": "uzay-cagi" }]},
-      {"ad": "Kuvvet ve Enerjiyi Keşfedelim", "renk": "kirmizi", "konu": "Kuvvet, iş ve enerji ilişkisi; kinetik ve potansiyel enerji, enerji dönüşümleri.", "notlar": [{ "ad": "Kuvvet ve Enerjiyi Keşfedelim", "dosya": "kuvvet-ve-enerji" }]},
-      {"ad": "Vücudumuzdaki Sistemler", "renk": "pembe", "konu": "Sindirim, dolaşım, solunum ve boşaltım sistemleri.", "notlar": [{ "ad": "Vücudumuzdaki Sistemler", "dosya": "vucudumuzdaki-sistemler" }]},
-      {"ad": "Işığın Kırılması ve Mercekler", "renk": "turuncu", "konu": "Işığın ortam değiştirirken kırılması, ince ve kalın kenarlı mercekler.", "notlar": [{"ad": "Işığın kırılması ve mercekler", "dosya": "isigin-kirilmasi-ve-mercekler"}]},
-      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk"}, {"ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili"}]},
-      {"ad": "Elektriklenme", "renk": "sari", "konu": "Elektrik yükleri ve elektriklenme.", "notlar": [{ "ad": "Elektriklenme", "dosya": "elektriklenme" }]},
-      {"ad": "Sürdürülebilir Yaşam ve Enerji", "renk": "yesil", "konu": "Besin zinciri ve enerji akışı, sürdürülebilir yaşam.", "notlar": [{ "ad": "Sürdürülebilir Yaşam ve Enerji", "dosya": "surdurulebilir-yasam" }]}
+      {"ad": "Uzay Çağı", "renk": "mor", "konu": "Uzay, uzay teknolojileri, yıldızlar, galaksi ve evren.", "notlar": [{ "ad": "Uzay Çağı", "dosya": "uzay-cagi", "ilgili": ["2-donem-1-yazili", "isigin-kirilmasi-ve-mercekler", "kuvvet-ve-enerji"] }]},
+      {"ad": "Kuvvet ve Enerjiyi Keşfedelim", "renk": "kirmizi", "konu": "Kuvvet, iş ve enerji ilişkisi; kinetik ve potansiyel enerji, enerji dönüşümleri.", "notlar": [{ "ad": "Kuvvet ve Enerjiyi Keşfedelim", "dosya": "kuvvet-ve-enerji", "ilgili": ["2-donem-1-yazili", "elektriklenme", "surdurulebilir-yasam", "uzay-cagi"] }]},
+      {"ad": "Vücudumuzdaki Sistemler", "renk": "pembe", "konu": "Sindirim, dolaşım, solunum ve boşaltım sistemleri.", "notlar": [{ "ad": "Vücudumuzdaki Sistemler", "dosya": "vucudumuzdaki-sistemler", "ilgili": ["2-donem-1-yazili", "surdurulebilir-yasam", "maddenin-dogasina-yolculuk"] }]},
+      {"ad": "Işığın Kırılması ve Mercekler", "renk": "turuncu", "konu": "Işığın ortam değiştirirken kırılması, ince ve kalın kenarlı mercekler.", "notlar": [{"ad": "Işığın kırılması ve mercekler", "dosya": "isigin-kirilmasi-ve-mercekler", "ilgili": ["2-donem-1-yazili", "maddenin-dogasina-yolculuk", "uzay-cagi"]}]},
+      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk", "ilgili": ["2-donem-1-yazili", "isigin-kirilmasi-ve-mercekler", "elektriklenme", "vucudumuzdaki-sistemler"]}, {"ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili", "ilgili": ["isigin-kirilmasi-ve-mercekler", "maddenin-dogasina-yolculuk"]}]},
+      {"ad": "Elektriklenme", "renk": "sari", "konu": "Elektrik yükleri ve elektriklenme.", "notlar": [{ "ad": "Elektriklenme", "dosya": "elektriklenme", "ilgili": ["2-donem-1-yazili", "maddenin-dogasina-yolculuk", "kuvvet-ve-enerji"] }]},
+      {"ad": "Sürdürülebilir Yaşam ve Enerji", "renk": "yesil", "konu": "Besin zinciri ve enerji akışı, sürdürülebilir yaşam.", "notlar": [{ "ad": "Sürdürülebilir Yaşam ve Enerji", "dosya": "surdurulebilir-yasam", "ilgili": ["2-donem-1-yazili", "vucudumuzdaki-sistemler", "kuvvet-ve-enerji"] }]}
     ]
   }
 ]

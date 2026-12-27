@@ -62,7 +62,7 @@ Her konunun kendi adresi olur ama HTML elle yazılmaz. **Metin bir kez yazılır
 
 1. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/isi-aktarim-yollari.md` örnektir. `sayfa:` satırlarını yazma, PDF üretilince eklenir.
 2. `notlar/kaynak/cizim/<ad>.js` dosyasını yaz: not adresi, PDF adı, başlık, renk ve metinde geçen her çizim (`[en, boy, () => çizim]`).
-3. `dersler.json` içine notu `dosya` alanıyla ekle.
+3. `dersler.json` içine notu `dosya` alanıyla ekle. `ilgili` alanına konuca yakın 2-3 notun adını yaz, 7. sınıf fende başa `2-donem-1-yazili` gelir. Sayfanın sonundaki "İlgili notlar" buradan çıkar. Yeni notu eski notların `ilgili` listesine de ekle.
 4. `node notlar/kaynak/pdf.js <ad>`, `npm run gorsel -- <ad>`, `npm run site` çalıştır. Metni sonradan değiştirince de bu üçünü çalıştır.
 5. PDF sayfalarına ve çizimlere gözle bak: yazı çakışması olmasın. Komut her sayfada boş kalan yeri yazar, 400 pikseli geçerse çizim boyunu ya da bölümleri değiştir.
 
@@ -102,7 +102,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | Hazır. Biyolojinin toplama sayfası yok | hücre ve organeller ders notu |
-| `/7-sinif/fen-bilimleri/` | Hazır, toplama sayfası. 7 ünitenin adı ve sırası Maarif sitesindeki sayfa başlıklarından | 7. sınıf fen bilimleri konu anlatımı pdf |
+| `/7-sinif/fen-bilimleri/` | Hazır, toplama sayfası. 7 ünitenin adı ve sırası Maarif sitesindeki sayfa başlıklarından | 7. sınıf fen bilimleri konuları (ayda 1.900), 7. sınıf fen bilimleri konu anlatımı (ayda 590) |
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
 | `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | Hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
 | `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | Hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
@@ -145,6 +145,8 @@ Kurallar [claude-seo](https://github.com/AgriciDaniel/claude-seo) kontrol listes
 - **Notun metni sayfada HTML olarak bulunur.** PDF yalnızca indirme düğmesidir. Metni resim olarak verme.
 - Her sınıf ve ders için bir **toplama sayfası** olur, konu notları ona, o da notlara bağlanır. Öğrenci çoğunlukla tek konuyu değil dersin bütün notlarını arıyor.
 - Her sayfada tek `h1`, sırayı atlamayan `h2` ve `h3`, kendine ait canonical adres.
+- Hacmi bilinmeyen konuya yeni not ekleme, önce Semrush verisini Eyup'tan iste.
+- Site adıyla 60 karakteri geçen başlıkta site adını üretici kendisi düşürür.
 - Başlık 30-60, açıklama 120-160 karakter. Her sayfanınki farklı olsun, açıklama başlığı tekrarlamasın.
 - Adresler küçük harfli, tireli, Türkçe karaktersiz.
 - JSON-LD: ana sayfada `WebSite`, toplama sayfasında `CollectionPage`, notta `Article` + `LearningResource`, alt sayfalarda `BreadcrumbList`. `FAQPage` ve `HowTo` ekleme, Google artık onlarla zengin sonuç göstermiyor.
