@@ -10,7 +10,10 @@ const EPOSTA = 'theeyce@hotmail.com';
 const C = { ink: '#20295c', sari: '#ffd23f' };
 const css = fs.readFileSync(path.join(__dirname, 'stil.css'), 'utf8').trimEnd();
 const LAZY = ' loading="lazy"';
-const adres = n => `${DOSYA}/a/${n}.webp`;
+// Sitede görünen dosya adı: gorsel-adi.json içindeki ad (Google görselleri için), yoksa kendi adı. Küçük kopyanın eki korunur
+const ADLAR = JSON.parse(fs.readFileSync(path.join(__dirname, '../gorsel-adi.json')));
+const acikAd = n => { const m = n.match(/^(.+-\d)(-\d+)$/), [k, ek] = m ? [m[1], m[2]] : [n, '']; return (ADLAR[k] || k) + ek; };
+const adres = n => `${DOSYA}/a/${acikAd(n)}.webp`;
 const pdfAdres = n => DOSYA ? `${DOSYA}/pdf/${n.bilgi.pdf}` : n.yol + n.bilgi.pdf;
 const tam = u => /^https?:/.test(u) ? u : KOK + u;
 // Büyük görsellerin küçük kopyaları vardır, tarayıcı ekrana yeteni seçer. "yer": görselin sayfada kapladığı genişlik (sizes)
@@ -52,4 +55,4 @@ const notSayfasi = (n, { tur, html }) => {
   const { bilgi: b, ders } = n, url = KOK + n.yol, kapak = `${b.gorsel}-1`;
   return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: tam(adres(kapak)), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: tam(pdfAdres(n)) } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
 };
-module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, adres, tam, img, enFazla, notAdi, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };
+module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, acikAd, adres, tam, img, enFazla, notAdi, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };

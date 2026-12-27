@@ -1,6 +1,6 @@
 // icerik/ + sablon/ → site/. "--yayin" ile çalışınca boş alan ya da geçici adres kalırsa durur.
 const fs = require('fs'), path = require('path');
-const { oku } = require('./metin'), { AD, KOK, DOSYA, css, adres, tam } = require('./sablon/ortak');
+const { oku } = require('./metin'), { AD, KOK, DOSYA, css, acikAd, adres, tam } = require('./sablon/ortak');
 const YAYIN = process.argv.includes('--yayin');
 const ICERIK = path.join(__dirname, '../icerik'), PDF = path.join(__dirname, '../notlar/pdf'), CIKTI = path.join(__dirname, '../site');
 const json = d => JSON.parse(fs.readFileSync(path.join(ICERIK, d), 'utf8')), var_ = d => fs.existsSync(path.join(ICERIK, d));
@@ -42,6 +42,8 @@ for (const s of [...sayfalar, yok]) {
 }
 
 // ---------- kontrol et ----------
+const gorseller = fs.readdirSync(path.join(__dirname, 'a')).filter(f => f.endsWith('.webp')).map(f => [f, `/a/${acikAd(f.slice(0, -5))}.webp`]), gorselYolu = new Set(gorseller.map(g => g[1]));
+if (gorselYolu.size !== gorseller.length) hatalar.push('gorsel-adi.json iki görsele aynı adı veriyor');
 const yollar = new Set(sayfalar.map(s => s.yol)), gorulen = new Map();
 for (const s of [...sayfalar, yok]) {
   const h = m => hatalar.push(`${s.yol} ${m}`), arasi = (ad, m, a, b) => { if (m.length < a || m.length > b) h(`${ad} ${m.length} karakter, ${a}-${b} olmalı`); };
@@ -50,7 +52,7 @@ for (const s of [...sayfalar, yok]) {
   if ((s.html.match(/<h1/g) || []).length !== 1) h('tek h1 olmalı');
   const kimlik = [...s.html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(kimlik).size !== kimlik.length) h('aynı #kimlik iki kez kullanılmış');
   for (const [, u] of s.html.matchAll(/href="(\/[^"#]*)/g)) if (!yollar.has(u)) h(`kırık bağlantı: ${u}`);
-  for (const [, u] of s.html.matchAll(/[ "](\/a\/[\w-]+\.webp)/g)) if (!DOSYA && !fs.existsSync(__dirname + u)) h(`görsel dosyası yok: ${u} (node site-kaynak/kucult.js)`);
+  for (const [, u] of s.html.matchAll(/[ "](\/a\/[\w-]+\.webp)/g)) if (!DOSYA && !gorselYolu.has(u)) h(`görsel dosyası yok: ${u} (node site-kaynak/kucult.js)`);
   if (YAYIN) for (const m of new Set(s.belge.match(/\[[A-ZÇĞİÖŞÜ][^\]"{}]{3,}\]|example\.com/g) || [])) h(`yayından önce doldurulmalı: ${m}`);
 }
 bitir();
@@ -59,9 +61,11 @@ bitir();
 fs.rmSync(CIKTI, { recursive: true, force: true });
 for (const s of sayfalar) { fs.mkdirSync(CIKTI + s.yol, { recursive: true }); fs.writeFileSync(CIKTI + s.yol + 'index.html', s.belge); }
 if (!DOSYA) for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
-if (!DOSYA) fs.cpSync(path.join(__dirname, 'a'), CIKTI + '/a', { recursive: true });
+if (!DOSYA) { fs.mkdirSync(CIKTI + '/a'); for (const [f, u] of gorseller) fs.copyFileSync(path.join(__dirname, 'a', f), CIKTI + u); }
 fs.writeFileSync(CIKTI + '/404.html', yok.belge);
 fs.cpSync(path.join(__dirname, 'kok'), CIKTI, { recursive: true }); // favicon gibi kökte duran dosyalar
 fs.writeFileSync(CIKTI + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${KOK}/sitemap.xml\n`);
-fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sayfalar.map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>${s.tarih}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Açıklaması olan (süs olmayan) görseller site haritasında sayfasıyla birlikte durur
+const resimler = s => [...new Set([...s.html.matchAll(/<img src="([^"]*\/a\/[^"]+)"[^>]*? alt="[^"]/g)].map(m => m[1]))].map(u => `<image:image><image:loc>${tam(u)}</image:loc></image:image>`).join('');
+fs.writeFileSync(CIKTI + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sayfalar.map(s => `<url><loc>${KOK + s.yol}</loc><lastmod>${s.tarih}</lastmod>${resimler(s)}</url>`).join('\n')}\n</urlset>\n`);
 console.log(`${sayfalar.length} sayfa yazıldı`);

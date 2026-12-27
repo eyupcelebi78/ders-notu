@@ -37,6 +37,7 @@ Site https://kecelinot.com adresinde yayında. 27 Aralık 2026'da Google'a açı
 | `site-kaynak/kucult.js` | Büyük görsellerin telefon için 320 ve 720 piksellik kopyalarını üretir. `gorsel.js` sonunda kendisi çalışır. |
 | `site-kaynak/gorsel.js` | Çizimleri notlardan zeminsiz keser, kalemleri çizer. |
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
+| `site-kaynak/gorsel-adi.json` | Görselin sitede görünen açıklayıcı dosya adı (Google görselleri için). Yazılmayan görsel kendi adıyla çıkar. |
 | `site-kaynak/kok/` | Sitenin kökünde duran dosyalar (logo, favicon, paylaşım görseli). Logonun aslı ve diğer boyları projenin logo setinde. |
 | `notlar/pdf/` | On sekiz bitmiş not. |
 | `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya (ilk yedi not). |
@@ -90,10 +91,11 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `{adimlar}` | Sarı adım listesi (`_ders.md` ve poster) |
 | `{dagilim}` | Yalnızca posterde: soru dağılımı tablosu (`| Ünite | 2024 | ... | Toplam |`, hücre `2 (konu, konu)`), altında sayım kaynağı ve kutular |
 | `{tablo}` | Yalnızca posterde: hücresinde her yazı olabilen düz tablo. `Toplam` ile başlayan son satır kalın olur |
+| `### ara başlık`, `![açıklama](ayt-fizik-2 520) altyazı` | Posterin tablo ve konu bölümlerinde ara başlık ve altyazılı resim. `{konular}` içinde yalnızca resim, ilk üniteden önce |
 | `{tarihler}` | Yalnızca posterde: `- Sınav: 20 Mart 2027` satırları kutu olur |
 | `### Enerji {tyt-simsek sari}` | Yalnızca `{konular}` bölümünde: ünite adı, çizimi, rengi. Çizimsiz de olur: `### Kimya {turuncu}`. Altına `- konu` satırları gelir |
 
-Tek sayfalık konu haritası için dosyanın başına `tur: poster` ve `kaynak:` yaz, `icerik/tyt/fizik-konulari.md` örnektir. Posterde soru bölümü gerekmez. Toplama sayfası olmayan derste notlar `dersler.json` içinde `uniteler` yerine doğrudan `notlar` listesine yazılır, ana sayfadaki kalem ilk hazır nota gider.
+Tek sayfalık konu haritası için dosyanın başına `tur: poster`, `kaynak:` ve `altyazi:` (kapak resminin altındaki yazı) yaz, `icerik/tyt/fizik-konulari.md` örnektir. Posterde soru bölümü gerekmez. Toplama sayfası olmayan derste notlar `dersler.json` içinde `uniteler` yerine doğrudan `notlar` listesine yazılır, ana sayfadaki kalem ilk hazır nota gider.
 
 Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını üretici sağlar.
 

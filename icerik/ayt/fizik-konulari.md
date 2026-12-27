@@ -8,6 +8,7 @@ kaynak: Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 11 ve 12
 pdf: ayt-fizik-konulari-2027.pdf
 gorsel: ayt-fizik
 sayfa: AYT fizik konu haritası: 11 ve 12. sınıfın 8 ünitesi, her konunun yanında konu, soru ve tekrar kutuları
+altyazi: AYT fizik konu haritası 2027: 8 ünite, 36 konu. PDF’in ilk sayfası.
 guncelleme: 2026-12-27
 
 ## 11. sınıf konuları {#sinif-11 yesil konular}
@@ -76,7 +77,9 @@ guncelleme: 2026-12-27
 
 ## AYT fizik soru dağılımı {#dagilim mavi dagilim}
 
-Son üç yılın sınavlarında 14 fizik sorusunun hangi konulardan geldiğini tek tek saydık.
+### AYT fizikte kaç soru çıkıyor?
+
+AYT’de 14 fizik sorusu var. Son üç yılın sınavlarında bu soruların hangi konulardan geldiğini tek tek saydık.
 
 | Ünite | 2024 | 2025 | 2026 | Toplam |
 |---|---|---|---|---|
@@ -90,6 +93,10 @@ Son üç yılın sınavlarında 14 fizik sorusunun hangi konulardan geldiğini t
 | Teknoloji | 1 (Süper iletkenler) | 1 (Görüntüleme) | 1 (Görüntüleme) | 3 |
 | Toplam | 14 | 14 | 14 | 42 |
 
+### AYT fizikte en çok çıkan konular
+
+Üç yıldaki 42 sorunun 12’si kuvvet ve hareketten, 9’u elektrik ve manyetizmadan, 6’sı çembersel hareketten geldi.
+
 >yesil **9 soru hep aynı yerden:** Son üç yılın üçünde de aynı sayı çıktı: **4** soru kuvvet ve hareket, **3** soru elektrik ve manyetizma, **2** soru çembersel hareket. Kalan 5 soru 12. sınıfın öbür ünitelerinden geldi.
 
 > **Tekrar edenler:** Alternatif akım üç yılda da soruldu. Doppler, fotoelektrik olay, uydu hareketi ve görüntüleme cihazları ikişer kez geldi.
@@ -97,6 +104,8 @@ Son üç yılın sınavlarında 14 fizik sorusunun hangi konulardan geldiğini t
 >mor **Tek başına yetmez:** Tablo yalnızca geçmişi anlatır, 2027 için söz vermez. Dönerek öteleme ve özel görelilik gibi çıkmayan konuları da çalış.
 
 Sayım: ÖSYM’nin yayımladığı 2024, 2025 ve 2026 temel soru kitapçıkları. Soruları ünitelere biz ayırdık; bir soru iki konuya değiyorsa ağır basan konuya yazdık.
+
+![AYT fizik soru dağılımı 2024, 2025 ve 2026: sekiz ünitenin her yıl kaç soru getirdiğini gösteren renkli tablo](ayt-fizik-2 520) AYT fizik soru dağılımı, 2024-2026. PDF’in ikinci sayfası.
 
 ## Haritayı nasıl kullanmalı? {adimlar}
 

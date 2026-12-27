@@ -8,6 +8,7 @@ kaynak: ÖSYM 2027 sınav takvimi, 2026-MSÜ kılavuzu ve MEB’in 2027 YKS kaza
 pdf: msu-konulari-ve-soru-dagilimi-2027.pdf
 gorsel: msu
 sayfa: MSÜ 2027 özeti: sınav tarihleri, 120 sorunun derslere dağılımı ve dört puan türünde testlerin ağırlığı
+altyazi: MSÜ soru dağılımı 2027. PDF’in ilk sayfası.
 guncelleme: 2026-12-27
 
 ## 2027 MSÜ tarihleri {#tarihler sari tarihler}
@@ -54,6 +55,8 @@ Soru sayıları, süre ve ağırlıklar 2026-MSÜ kılavuzundan. 2027 kılavuzu 
 ## MSÜ konuları {#konular turuncu konular}
 
 ÖSYM, MSÜ için ayrı bir konu listesi yayımlamıyor, yalnızca “ortaöğretim düzeyi” diyor. Biz MEB’in 2027 YKS belgesindeki 9 ve 10. sınıf konularını, Türkçede ise 9–12. sınıf dil bilgisi ve anlam konularını aldık. Üst sınıfların tarih ve felsefe konularından da soru gelebilir.
+
+![MSÜ konu haritası 2027: dokuz dersin 84 konusu ve işaretleme kutuları](msu-2 520) MSÜ konuları, işaretlemelik liste. PDF’in ikinci sayfası.
 
 ### Türkçe {kirmizi}
 
