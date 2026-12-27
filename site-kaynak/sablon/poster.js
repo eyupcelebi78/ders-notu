@@ -11,18 +11,20 @@ module.exports = (n, site) => {
     const konular = k.ic.join('\n').split('\n').map(s => { if (!s.startsWith('- ')) throw new Error(`konu "- " ile başlamalı: ${s}`); return ic(s.slice(2)); });
     return `<li style="display:flex;gap:18px;align-items:flex-start">${m[2] ? `<span style="flex:0 0 58px;height:58px;display:grid;place-items:center">${img(m[2], '', 'max-height:58px;width:auto', LAZY)}</span>` : ''}<div style="padding-top:10px"><h3 style="margin-bottom:10px"><span class="fos" style="background:${M.FOS[m[3]]}">${m[2] ? `${++no}. ` : ''}${m[1]}</span></h3><ul class="konular">${konular.map(x => `<li>${x}</li>`).join('')}</ul></div></li>`;
   };
-  // Soru dağılımı: "| Ünite | 2024 | ... | Toplam |". Hücre "2 (konu, konu)" biçimindedir, son satır toplamdır. Telefonda her ünite bir kutu olur
   const satirlar = s => {
     const [bas, , ...sat] = s.split('\n').map(r => r.replace(/^\||\|$/g, '').split('|').map(h => h.trim()));
     if (sat.some(r => r.length !== bas.length)) throw new Error('tablo satırlarının sütun sayısı aynı olmalı');
     return [bas, sat];
   };
   const tabloBasi = bas => `<thead><tr>${bas.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>`;
-  const dagilimTablosu = s => {
-    const [bas, sat] = satirlar(s);
-    const hucre = (h, i) => { const m = h.match(/^(\d+)(?: \((.+)\))?$/); if (!m) throw new Error(`tablo hücresi "2 (konu, konu)" biçiminde olmalı: ${h}`); return `<td data-ad="${bas[i + 1]}"><b>${m[1]}</b>${m[2] ? `<span>${ic(m[2])}</span>` : ''}</td>`; };
-    const satir = r => `<tr><th scope="row">${ic(r[0])}</th>${r.slice(1).map(hucre).join('')}</tr>`;
-    return `<table class="dagilim">${tabloBasi(bas)}<tbody>${sat.slice(0, -1).map(satir).join('')}</tbody><tfoot>${satir(sat.at(-1))}</tfoot></table>`;
+  // Soru dağılımı: "| Ünite | 2018 | ... | Toplam |", hücreler sayı, son satır toplam. Telefonda yana kayar, ünite adı yerinde kalır. Toplamlar tutmazsa durur
+  const dagilimTablosu = (s, ad) => {
+    const [bas, sat] = satirlar(s), son = sat.at(-1), top = l => l.reduce((a, b) => a + b, 0), S = sat.map(r => r.slice(1).map(Number));
+    if (son[0] !== 'Toplam' || S.flat().some(n => !Number.isInteger(n))) throw new Error('dağılım tablosunda hücreler sayı, son satır "Toplam" olmalı');
+    S.forEach((r, i) => { if (top(r.slice(0, -1)) !== r.at(-1)) throw new Error(`dağılım tablosunda satır toplamı yanlış: ${sat[i][0]}`); });
+    bas.slice(1).forEach((y, i) => { if (top(S.slice(0, -1).map(r => r[i])) !== S.at(-1)[i]) throw new Error(`dağılım tablosunda sütun toplamı yanlış: ${y}`); });
+    const satir = (r, i) => `<tr><th scope="row">${ic(r[0])}</th>${S[i].map((n, k) => `<td>${k === S[i].length - 1 || i === S.length - 1 ? n : n ? `<b class="k${Math.min(n, 4)}">${n}</b>` : '<span>0</span>'}</td>`).join('')}</tr>`;
+    return `<div class="kaydir" tabindex="0" role="region" aria-label="${ad}, yana kaydır"><table class="dagilim">${tabloBasi(bas)}<tbody>${sat.slice(0, -1).map(satir).join('')}</tbody><tfoot>${satir(son, sat.length - 1)}</tfoot></table></div>`;
   };
   // Düz tablo: hücrede her yazı olur, telefonda da tablo kalır. "Toplam" ile başlayan son satır ayrılır
   const duzTablo = s => {
@@ -37,7 +39,7 @@ module.exports = (n, site) => {
     if (!g.en || !g.metin) throw new Error(`görsel "![açıklama](ad genişlik) altyazı" biçiminde olmalı: ${s.slice(0, 60)}`);
     return `<figure style="margin:30px 0 0;max-width:${g.en}px"><div class="kagit">${img(g.ad, g.alt, '', LAZY, enFazla(+g.en))}</div><figcaption style="margin-top:12px;font-size:15px">${ic(g.metin)}</figcaption></figure>`;
   };
-  const beyaz = (x, tablo) => `<section class="b" aria-labelledby="${x.id}" style="background:#fff;padding-block:clamp(36px,5vw,64px)"><h2 id="${x.id}"><span class="fos" style="background:${x.renk}">${x.ad}</span></h2>${x.parcalar.map(s => `<div style="margin-top:20px${s[0] === '|' ? '' : ';max-width:680px'}">${s[0] === '|' ? tablo(s) : yazi(s)}</div>`).join('')}</section>`;
+  const beyaz = (x, tablo) => `<section class="b" aria-labelledby="${x.id}" style="background:#fff;padding-block:clamp(36px,5vw,64px)"><h2 id="${x.id}"><span class="fos" style="background:${x.renk}">${x.ad}</span></h2>${x.parcalar.map(s => `<div style="margin-top:20px${s[0] === '|' ? '' : ';max-width:680px'}">${s[0] === '|' ? tablo(s, x.ad) : yazi(s)}</div>`).join('')}</section>`;
   const bolum = {
     // Üç sütun; son satırda tek ünite kalacaksa iki sütun
     konular: x => { const i = x.parcalar.findIndex(p => p.startsWith('### ')), U = M.kartlar(x.parcalar.slice(i)); return `<section aria-labelledby="${x.id}" style="padding-block:clamp(26px,4vw,48px)"><h2 id="${x.id}"><span class="fos" style="background:${x.renk}">${x.ad}</span></h2>${x.parcalar.slice(0, i).map(s => `<div style="margin-top:20px;max-width:680px">${yazi(s)}</div>`).join('')}<ul style="list-style:none;margin:30px 0 0;padding:0;display:grid;gap:36px clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fill,minmax(min(100%,${U.length % 3 === 1 ? 460 : 300}px),1fr))">${U.map(unite).join('')}</ul></section>`; },

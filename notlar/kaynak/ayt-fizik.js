@@ -29,22 +29,13 @@ const kol = (x, y, sinif, U, bos, hc) => {
 };
 const y1 = kol(46, 150, '11. sınıf', sol, 20, PEN.lime), y2 = kol(416, 150, '12. sınıf', sag, 16, PEN.yellow);
 a += ink([[397, 168], [395, 400], [399, 700], [396, 1050]], 2, '#aab2d2');
-// 14 sorunun üç yılda da aynı kalan kısmı
+// 14 sorunun üniteleri, son üç yılın dağılımı
 let y = y1 + 12;
-a += swipe(42, y + 4, 280, 24, PEN.lime, .5); t += T(46, y - 2, 330, '<h2>9 soru hep aynı yerden</h2>', '', '');
-const say = [[4, PEN.red], [3, PEN.sky], [2, PEN.orange], [5, '#dfe4f2']]; let q = 0;
+a += swipe(42, y + 4, 280, 24, PEN.lime, .5); t += T(46, y - 2, 330, '<h2>14 soru nereden geliyor?</h2>', '', '');
+const say = [[4, PEN.red], [3, PEN.sky], [2, PEN.orange], [1, PEN.green], [4, '#dfe4f2']]; let q = 0;
 say.forEach(([n, c]) => { for (let i = 0; i < n; i++, q++) a += at(60 + (q % 7) * 46, y + 64 + Math.floor(q / 7) * 44, 1, 0, shape(kare(16, 16), c, 2.4)); });
-t += T(46, y + 138, 335, 'Son üç yılın üçünde de aynı sayı çıktı: <b>4</b> soru kuvvet ve hareket, <b>3</b> soru elektrik ve manyetizma, <b>2</b> soru çembersel hareket. Kalan 5 soru 12. sınıfın öbür ünitelerinden geldi.');
+t += T(46, y + 138, 335, 'Son üç yılda hep aynı: <b>4</b> soru kuvvet ve hareket, <b>3</b> elektrik ve manyetizma, <b>2</b> çembersel hareket, <b>1</b> basit harmonik hareket. Kalan 4 soru son dört üniteden. 2018’den beri tüm yıllar 2. ve 3. sayfada.');
 y += 246; t += T(64, y + 13, 300, '<b>Nereden başlasam?</b> Vektörlerle başla. Torku dengeden, çembersel hareketi basit harmonik hareketten önce bitir.');
 a += ink([[50, y], [210, y - 4], [376, y], [382, y + 41], [377, y + 82], [210, y + 85], [50, y + 82], [44, y + 41]], 2.6, PEN.pink, true);
 console.log(y1, y2, y + 86);
-yaz(path.join(__dirname, '../ayt-fizik.html'), 'AYT Fizik Konuları 2027 ve Soru Dağılımı', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 11 ve 12. sınıf', [[a, t], dagilim({ sinav: 'AYT Fizik', renk: PEN.red, soru: 14, U: [
-  ['Kuvvet ve hareket', PEN.red, [['Bağıl hareket', 'Serbest düşme', 'Atışta momentum', 'Eğik düzlem'], ['Atış hareketi', 'Ortalama hız', 'Yayda enerji', 'Hareket yasaları'], ['Kuvvet dengesi', 'Bağıl hareket, atış', 'İş ve enerji', 'Tork']]],
-  ['Elektrik ve manyetizma', PEN.sky, [['Potansiyel oranı', 'Alanda parçacık', 'Alternatif akım'], ['Potansiyel ve iş', 'Alanda parçacık', 'Alternatif akım'], ['Düzgün elektrik alan', 'Manyetik akı', 'Alternatif akım']]],
-  ['Çembersel hareket', PEN.orange, [['Açısal hız', 'Uydu hareketi'], ['Uydu hareketi', 'Kepler kanunları'], ['Merkezcil kuvvet', 'Açısal momentum']]],
-  ['Basit harmonik hareket', PEN.green, [['Sarkaç periyodu'], ['Kuvvet, hız, ivme'], ['Sarkaçta sürat']]],
-  ['Dalga mekaniği', PEN.teal, [['Doppler olayı'], ['Tek yarıkta kırınım', 'Gama ışınları'], ['Doppler olayı']]],
-  ['Atom ve radyoaktivite', PEN.brown, [['Fisyon'], ['Dört temel kuvvet'], ['Atom modelleri']]],
-  ['Modern fizik', PEN.purple, [['Fotoelektrik olay'], [], ['Fotoelektrik olay']]],
-  ['Teknoloji', PEN.pink, [['Süper iletkenler'], ['Görüntüleme'], ['Görüntüleme']]]],
-  notlar: ['<b>Tekrar edenler:</b> Alternatif akım üç yılda da soruldu. Doppler, fotoelektrik olay, uydu hareketi ve görüntüleme cihazları ikişer kez geldi.', '<b>Tek başına yetmez:</b> Tablo yalnızca geçmişi anlatır, 2027 için söz vermez. Dönerek öteleme ve özel görelilik gibi çıkmayan konuları da çalış.'] })]);
+yaz(path.join(__dirname, '../ayt-fizik.html'), 'AYT Fizik Konuları 2027 ve Soru Dağılımı', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 11 ve 12. sınıf', [[a, t], ...dagilim.sayfalar(require('./dagilim-veri').AYT)]);

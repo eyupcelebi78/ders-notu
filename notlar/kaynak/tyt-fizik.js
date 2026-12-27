@@ -35,15 +35,4 @@ console.log(y1, y2);
 a += ink([[397, 168], [395, 400], [399, 700], [396, y1 - 10]], 2, '#aab2d2');
 const n = y2 + 4; t += T(434, n + 12, 300, '<b>Nereden başlasam?</b> Hareket ve kuvvet ile enerji birbirinin devamıdır, arka arkaya çalış. Elektrostatiği bitirince elektriğe geç.');
 a += ink([[424, n], [585, n - 4], [744, n], [752, n + 50], [745, n + 100], [585, n + 103], [424, n + 100], [416, n + 50]], 2.6, PEN.pink, true);
-yaz(path.join(__dirname, '../tyt-fizik.html'), 'TYT Fizik Konuları 2027', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 9 ve 10. sınıf', [[a, t], dagilim({ sinav: 'TYT Fizik', renk: PEN.purple, soru: 7, U: [
-  ['Fizik bilimine giriş', PEN.purple, [[], [], []]],
-  ['Madde ve özellikleri', PEN.brown, [['Özkütle'], [], ['Özkütle ve kütle']]],
-  ['Hareket ve kuvvet', PEN.red, [['Sürtünme kuvveti'], ['Net kuvvet', 'Ortalama hız'], ['Yer değiştirme']]],
-  ['Enerji', PEN.yellow, [[], [], []]],
-  ['Isı ve sıcaklık', PEN.orange, [['Isıl denge'], ['Öz ısı ve ısı sığası'], ['Isıl denge']]],
-  ['Elektrostatik', PEN.pink, [[], ['Elektriklenme'], ['Elektroskop']]],
-  ['Elektrik ve manyetizma', PEN.red, [['Ampullerin gücü'], [], []]],
-  ['Basınç ve kaldırma', PEN.sky, [['Kaldırma kuvveti'], ['Yüzme ve batma'], ['Yüzme ve batma']]],
-  ['Dalgalar', PEN.teal, [['Yay dalgası'], ['Su dalgası'], ['Su dalgası']]],
-  ['Optik', PEN.green, [['Mercek ve renk'], ['Kırılma'], ['Aynalar']]]],
-  notlar: ['<b>Her yıl birer soru:</b> Isı ve sıcaklık, kaldırma kuvveti, dalgalar ve optik üç yılda da sorulmuş. Yedi sorunun dördü bunlardan geldi.', '<b>Enerjiyi atlama:</b> Üç yıldır soru çıkmamış olması 2027’de de çıkmayacağını göstermez. Bu tablo yalnızca geçmişi anlatır.'] })]);
+yaz(path.join(__dirname, '../tyt-fizik.html'), 'TYT Fizik Konuları 2027', 'Konu listesi: MEB, 2027 YKS kazanım belgesi (17 Aralık 2026), 9 ve 10. sınıf', [[a, t], ...dagilim.sayfalar(require('./dagilim-veri').TYT)]);

@@ -19,9 +19,10 @@
   { "id": "tyt", "yol": "/tyt/", "ad": "TYT fizik", "menu": "TYT fizik", "seviye": "TYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "10 ünite, 42 konu ve soru dağılımı", "notlar": [{ "ad": "TYT fizik konuları", "dosya": "fizik-konulari", "ilgili": ["ayt/fizik-konulari", "msu/konulari", "9-fizik"] }] },
   { "id": "ayt", "yol": "/ayt/", "ad": "AYT fizik", "seviye": "AYT", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "8 ünite, 36 konu ve soru dağılımı", "notlar": [{ "ad": "AYT fizik konuları", "dosya": "fizik-konulari", "ilgili": ["tyt/fizik-konulari", "msu/konulari", "9-fizik"] }] },
   { "id": "msu", "yol": "/msu/", "ad": "MSÜ", "seviye": "MSÜ", "zemin": "#c92a2a", "fosfor": "#f7b4b4", "kalem": "kalem-kirmizi", "durum": "Soru dağılımı, 9 ders ve 84 konu", "notlar": [{ "ad": "MSÜ konuları", "dosya": "konulari", "ilgili": ["tyt/fizik-konulari", "ayt/fizik-konulari", "9-biyoloji/hucre-ve-organeller"] }] },
+  { "id": "8-fen", "yol": "/8-sinif/fen-bilimleri/", "ad": "8. sınıf fen", "seviye": "8. sınıf", "zemin": "#b85607", "fosfor": "#fbcb9d", "kalem": "kalem-turuncu", "durum": "2. dönem 1. yazılı notu ve cevaplı 15 soru hazır", "notlar": [{ "ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili", "ilgili": ["7-fen/surdurulebilir-yasam", "7-fen/kuvvet-ve-enerji", "9-fizik/isi-sicaklik-hal-degisimi", "7-fen/2-donem-1-yazili", "7-fen"] }] },
   {
     "id": "7-fen",
-    "ilgili": ["7-fen/2-donem-1-yazili", "9-fizik", "9-biyoloji/hucre-ve-organeller"],
+    "ilgili": ["7-fen/2-donem-1-yazili", "8-fen/2-donem-1-yazili", "9-fizik", "9-biyoloji/hucre-ve-organeller"],
     "yol": "/7-sinif/fen-bilimleri/",
     "ad": "7. sınıf fen",
     "seviye": "7. sınıf",
@@ -30,12 +31,12 @@
     "kalem": "kalem-turuncu",
     "uniteler": [
       {"ad": "Uzay Çağı", "renk": "mor", "konu": "Uzay, uzay teknolojileri, yıldızlar, galaksi ve evren.", "notlar": [{ "ad": "Uzay Çağı", "dosya": "uzay-cagi", "ilgili": ["2-donem-1-yazili", "isigin-kirilmasi-ve-mercekler", "kuvvet-ve-enerji"] }]},
-      {"ad": "Kuvvet ve Enerjiyi Keşfedelim", "renk": "kirmizi", "konu": "Kuvvet, iş ve enerji ilişkisi; kinetik ve potansiyel enerji, enerji dönüşümleri.", "notlar": [{ "ad": "Kuvvet ve Enerjiyi Keşfedelim", "dosya": "kuvvet-ve-enerji", "ilgili": ["2-donem-1-yazili", "elektriklenme", "surdurulebilir-yasam", "uzay-cagi"] }]},
+      {"ad": "Kuvvet ve Enerjiyi Keşfedelim", "renk": "kirmizi", "konu": "Kuvvet, iş ve enerji ilişkisi; kinetik ve potansiyel enerji, enerji dönüşümleri.", "notlar": [{ "ad": "Kuvvet ve Enerjiyi Keşfedelim", "dosya": "kuvvet-ve-enerji", "ilgili": ["2-donem-1-yazili", "elektriklenme", "surdurulebilir-yasam", "uzay-cagi", "8-fen/2-donem-1-yazili"] }]},
       {"ad": "Vücudumuzdaki Sistemler", "renk": "pembe", "konu": "Sindirim, dolaşım, solunum ve boşaltım sistemleri.", "notlar": [{ "ad": "Vücudumuzdaki Sistemler", "dosya": "vucudumuzdaki-sistemler", "ilgili": ["2-donem-1-yazili", "surdurulebilir-yasam", "maddenin-dogasina-yolculuk", "9-biyoloji/hucre-ve-organeller"] }]},
       {"ad": "Işığın Kırılması ve Mercekler", "renk": "turuncu", "konu": "Işığın ortam değiştirirken kırılması, ince ve kalın kenarlı mercekler.", "notlar": [{"ad": "Işığın kırılması ve mercekler", "dosya": "isigin-kirilmasi-ve-mercekler", "ilgili": ["2-donem-1-yazili", "maddenin-dogasina-yolculuk", "uzay-cagi"]}]},
-      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk", "ilgili": ["2-donem-1-yazili", "isigin-kirilmasi-ve-mercekler", "elektriklenme", "vucudumuzdaki-sistemler"]}, {"ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili", "ilgili": ["isigin-kirilmasi-ve-mercekler", "maddenin-dogasina-yolculuk"]}]},
+      {"ad": "Maddenin Doğasına Yolculuk", "renk": "turkuaz", "konu": "Atom, element, bileşik, periyodik tablo ve karışımlar.", "notlar": [{"ad": "Maddenin doğasına yolculuk", "dosya": "maddenin-dogasina-yolculuk", "ilgili": ["2-donem-1-yazili", "isigin-kirilmasi-ve-mercekler", "elektriklenme", "vucudumuzdaki-sistemler"]}, {"ad": "2. dönem 1. yazılı: Yazılı Gecesi", "dosya": "2-donem-1-yazili", "ilgili": ["isigin-kirilmasi-ve-mercekler", "maddenin-dogasina-yolculuk", "8-fen/2-donem-1-yazili"]}]},
       {"ad": "Elektriklenme", "renk": "sari", "konu": "Elektrik yükleri ve elektriklenme.", "notlar": [{ "ad": "Elektriklenme", "dosya": "elektriklenme", "ilgili": ["2-donem-1-yazili", "maddenin-dogasina-yolculuk", "kuvvet-ve-enerji"] }]},
-      {"ad": "Sürdürülebilir Yaşam ve Enerji", "renk": "yesil", "konu": "Besin zinciri ve enerji akışı, sürdürülebilir yaşam.", "notlar": [{ "ad": "Sürdürülebilir Yaşam ve Enerji", "dosya": "surdurulebilir-yasam", "ilgili": ["2-donem-1-yazili", "vucudumuzdaki-sistemler", "kuvvet-ve-enerji", "uzay-cagi"] }]}
+      {"ad": "Sürdürülebilir Yaşam ve Enerji", "renk": "yesil", "konu": "Besin zinciri ve enerji akışı, sürdürülebilir yaşam.", "notlar": [{ "ad": "Sürdürülebilir Yaşam ve Enerji", "dosya": "surdurulebilir-yasam", "ilgili": ["2-donem-1-yazili", "vucudumuzdaki-sistemler", "kuvvet-ve-enerji", "uzay-cagi", "8-fen/2-donem-1-yazili"] }]}
     ]
   }
 ]

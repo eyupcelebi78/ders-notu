@@ -39,7 +39,7 @@ Site https://kecelinot.com adresinde yayında. 27 Aralık 2026'da Google'a açı
 | `site-kaynak/a/` | Üretilen görseller (webp). `boyut.json` ölçülerini tutar. |
 | `site-kaynak/gorsel-adi.json` | Görselin sitede görünen açıklayıcı dosya adı (Google görselleri için). Yazılmayan görsel kendi adıyla çıkar. |
 | `site-kaynak/kok/` | Sitenin kökünde duran dosyalar (logo, favicon, paylaşım görseli). Logonun aslı ve diğer boyları projenin logo setinde. |
-| `notlar/pdf/` | On sekiz bitmiş not. |
+| `notlar/pdf/` | On dokuz bitmiş not. |
 | `notlar/kaynak/` | Notların kodu. `kalem.js` çizim kiti, `sayfa.js` ve `yardim.js` ortak düzen, `optik.js` ışın ve mercek, `kimya.js` atom ve molekül çizimleri, her not için bir dosya (ilk yedi not). |
 | `notlar/kaynak/metinden.js` | `icerik/` metninden PDF üretir: bölümleri A4 sayfalara dizer, fosforu ve çerçeveleri çizer. |
 | `notlar/kaynak/cizim/` | Bu notların çizimleri. `ortak.js` tekrar kullanılan parçalar. |
@@ -89,7 +89,7 @@ Toplama sayfası, ana sayfadaki "yolda" sayıları, menüler, PDF düğmesi, JSO
 | `{ornekler}`, `{karisan}`, `{sorular}` | Küçük çizimli örnekler (çizimsiz satır altta durur), "en çok karışanlar", `? soru` ve `= cevap` |
 | `{kartlar}` | `### ad` ile başlayan yan yana kartlar (not ve `_ders.md`). `---` sonrası altta durur |
 | `{adimlar}` | Sarı adım listesi (`_ders.md` ve poster) |
-| `{dagilim}` | Yalnızca posterde: soru dağılımı tablosu (`| Ünite | 2024 | ... | Toplam |`, hücre `2 (konu, konu)`), altında sayım kaynağı ve kutular |
+| `{dagilim}` | Yalnızca posterde: soru dağılımı tablosu (`| Ünite | 2018 | ... | Toplam |`, hücreler sayı, toplamlar üretimde kontrol edilir), altında sayım kaynağı ve kutular |
 | `{tablo}` | Yalnızca posterde: hücresinde her yazı olabilen düz tablo. `Toplam` ile başlayan son satır kalın olur |
 | `### ara başlık`, `![açıklama](ayt-fizik-2 520) altyazı` | Posterin tablo ve konu bölümlerinde ara başlık ve altyazılı resim. `{konular}` içinde yalnızca resim, ilk üniteden önce |
 | `{tarihler}` | Yalnızca posterde: `- Sınav: 20 Mart 2027` satırları kutu olur |
@@ -115,6 +115,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/7-sinif/fen-bilimleri/isigin-kirilmasi-ve-mercekler/` | Hazır | 7. sınıf fen ışığın kırılması ve mercekler ders notu |
 | `/7-sinif/fen-bilimleri/maddenin-dogasina-yolculuk/` | Hazır | 7. sınıf fen maddenin doğasına yolculuk ders notu |
 | `/7-sinif/fen-bilimleri/2-donem-1-yazili/` | Hazır, kapsamı kesin değil | 7 sınıf fen bilimleri 2 dönem 1 yazılı (ayda 4.400) |
+| `/8-sinif/fen-bilimleri/2-donem-1-yazili/` | Hazır. MEB'in son iki yılki tablolarına göre; bu yılın tablosu çıkınca kontrol et. 8. sınıfın toplama sayfası yok | 8. sınıf fen bilimleri 2. dönem 1. yazılı |
 | `/7-sinif/fen-bilimleri/uzay-cagi/` | Hazır | 7. sınıf fen uzay çağı ders notu |
 | `/7-sinif/fen-bilimleri/kuvvet-ve-enerji/` | Hazır | 7. sınıf fen kuvvet ve enerji ders notu |
 | `/7-sinif/fen-bilimleri/vucudumuzdaki-sistemler/` | Hazır | 7. sınıf vücudumuzdaki sistemler ders notu |
@@ -149,7 +150,7 @@ Görünüşün kaynağı notların kendisi. Site, keçeli kalemle çalışılmı
 
 ## Soru dağılımı
 
-Sayılar ÖSYM'nin 2024, 2025 ve 2026 kitapçıklarından sayıldı, ünitelere ayırma bizim. Tablonun altındaki sayım satırını silme, ÖSYM'nin soru metnini siteye koyma. MSÜ'de konu bazında soru sayısı yazma: ÖSYM soruların yalnızca %10'unu açıyor, sayı doğrulanamaz.
+Sayılar ÖSYM'nin 2018-2026 kitapçıklarından sayıldı, ünitelere ayırma bizim. Hepsi `notlar/kaynak/dagilim-veri.js` içinde, sayfadaki tablo ve yıl listeleri onunla aynı olmalı. Tablonun altındaki sayım satırını silme, ÖSYM'nin soru metnini siteye koyma. MSÜ'de konu bazında soru sayısı yazma: ÖSYM soruların yalnızca %10'unu açıyor, sayı doğrulanamaz.
 
 ## SEO kuralları
 
