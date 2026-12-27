@@ -41,6 +41,14 @@ const tarih = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${
 const pdfDugme = n => `<a class="dug" style="background:#ffd23f;color:#20295c" href="${DOSYA ? pdfAdres(n) : n.bilgi.pdf}" download>PDF’i indir (${n.mb} MB)</a>`;
 const kunye = (n, ara = '30px') => `<p style="margin-top:${ara};font-size:15px">Hazırlayan: ${AD}, yapay zekâ desteğiyle. Son güncelleme: ${tarih(n.bilgi.guncelleme)}.</p>`;
 const adimlar = (x, site) => `<section class="b" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2>${x.ad}</h2><ol style="margin:18px 0 0;padding-left:1.3em;max-width:62ch;display:grid;gap:10px">${M.maddeler(x.parcalar[0], site.adres)}</ol>${x.parcalar.slice(1).map(s => `<div style="margin-top:24px;max-width:680px">${M.parca(s, site.adres)}</div>`).join('')}</section>`;
+// "ilgili" listesi: aynı dersten "basinc", başka dersten "tyt/fizik-konulari", dersin toplama sayfası "9-fizik". [adres, yazı] döner
+const ilgililer = (liste, ders, site) => liste.map(a => {
+  const d = site.dersler.find(x => x.id === a), n = site.notlar[a.includes('/') ? a : `${ders.id}/${a}`];
+  if (d && d.sayfa) return [d.yol, d.ad + ' ders notları'];
+  if (!n) throw new Error(`"ilgili" içinde olmayan not: ${a}`);
+  return [n.yol, notAdi(n)];
+});
+const ilgiliMenu = (liste, baslik = 'İlgili notlar', h = 'h3') => liste.length ? `<nav aria-labelledby="ilgili" style="margin-top:34px"><${h} id="ilgili">${baslik}</${h}><ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px">${liste.map(([u, y]) => `<li><a href="${u}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${y}</a></li>`).join('')}</ul></nav>` : '';
 // Yan yana kartlar: "### başlık", altında çizim, formül ve yazı. İlk başlıktan öncesi üstte, "---" sonrası altta durur
 const kartlar = (x, site, bas = x.ad) => {
   const c = x.parcalar.indexOf('---'), son = c < 0 ? [] : x.parcalar.slice(c + 1), hepsi = c < 0 ? x.parcalar : x.parcalar.slice(0, c), i = hepsi.findIndex(p => p.startsWith('### '));
@@ -55,4 +63,4 @@ const notSayfasi = (n, { tur, html }) => {
   const { bilgi: b, ders } = n, url = KOK + n.yol, kapak = `${b.gorsel}-1`;
   return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: tam(adres(kapak)), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: tam(pdfAdres(n)) } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
 };
-module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, acikAd, adres, tam, img, enFazla, notAdi, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };
+module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, acikAd, adres, tam, img, enFazla, notAdi, ilgililer, ilgiliMenu, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };

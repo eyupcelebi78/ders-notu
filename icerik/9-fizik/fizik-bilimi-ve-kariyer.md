@@ -19,7 +19,7 @@ guncelleme: 2026-12-26
 
 Evrende olan biteni **gözlem, deney ve matematikle** açıklamaya çalışır. En küçük parçacıktan galaksilere kadar her şey konusudur.
 
-> Fizik “nasıl oluyor?” sorusunu sorar: Gökyüzü neden mavi? Uçak nasıl havada kalıyor? Buz neden suda yüzüyor?
+> Fizik “nasıl oluyor?” sorusunu sorar: Gökyüzü neden mavi? Uçak nasıl havada kalıyor? [Buz neden suda yüzüyor?](9-fizik/kaldirma-kuvveti)
 
 ## Fizik ve diğer alanlar {#alanlar yesil kartlar}
 
@@ -33,7 +33,7 @@ Atomların bağ kurması ve tepkimelerdeki enerji, iki bilimin ortak konusudur.
 
 ### Biyoloji ve tıp
 
-Kan basıncı, gözün görmesi, röntgen ve MR fizik bilgisiyle açıklanır.
+Kan [basıncı](9-fizik/basinc), gözün görmesi, röntgen ve MR fizik bilgisiyle açıklanır.
 
 ### Astronomi
 

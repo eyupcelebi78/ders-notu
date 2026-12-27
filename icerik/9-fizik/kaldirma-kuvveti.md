@@ -30,7 +30,7 @@ Suda okunan değere **görünür ağırlık** da denir.
 
 ![Suyun içindeki cisme alttan büyük, üstten küçük kuvvet etki ediyor](kal-kaynak 400)
 
-1. Sıvı basıncı derine indikçe artar.
+1. [Sıvı basıncı](9-fizik/basinc) derine indikçe artar.
 2. Cismin altı üstünden daha derindedir. Bu yüzden alttan yukarı iten kuvvet daha büyüktür.
 3. Yanlardan gelen kuvvetler eşit ve zıttır, birbirini dengeler.
 

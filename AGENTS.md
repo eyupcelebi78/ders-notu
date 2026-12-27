@@ -65,7 +65,7 @@ Her konunun kendi adresi olur ama HTML elle yazılmaz. **Metin bir kez yazılır
 
 1. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/isi-aktarim-yollari.md` örnektir. `sayfa:` satırlarını yazma, PDF üretilince eklenir.
 2. `notlar/kaynak/cizim/<ad>.js` dosyasını yaz: not adresi, PDF adı, başlık, renk ve metinde geçen her çizim (`[en, boy, () => çizim]`).
-3. `dersler.json` içine notu `dosya` alanıyla ekle. `ilgili` alanına konuca yakın 2-3 notun adını yaz, 7. sınıf fende başa `2-donem-1-yazili` gelir. Sayfanın sonundaki "İlgili notlar" buradan çıkar. Yeni notu eski notların `ilgili` listesine de ekle.
+3. `dersler.json` içine notu `dosya` alanıyla ekle. `ilgili` alanına konuca yakın 2-3 notun adını yaz, 7. sınıf fende başa `2-donem-1-yazili` gelir. Sayfanın sonundaki "İlgili notlar" buradan çıkar. Yeni notu eski notların `ilgili` listesine de ekle. Başka dersin notu `tyt/fizik-konulari`, toplama sayfası `9-fizik` diye yazılır. Metinde konusu geçen kelimeyi de o nota bağla. Üç sayfadan az bağlantı alan sayfada üretim durur.
 4. `node notlar/kaynak/pdf.js <ad>`, `npm run gorsel -- <ad>`, `npm run site` çalıştır. Metni sonradan değiştirince de bu üçünü çalıştır.
 5. PDF sayfalarına ve çizimlere gözle bak: yazı çakışması olmasın. Komut her sayfada boş kalan yeri yazar, 400 pikseli geçerse çizim boyunu ya da bölümleri değiştir.
 

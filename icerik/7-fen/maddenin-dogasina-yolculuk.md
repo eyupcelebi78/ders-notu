@@ -142,7 +142,7 @@ Eksi yüklü olur.
 **Son katmanda 5, 6, 7 elektron:** almaya yatkın, eksi yüklü olur.
 **Son katman dolu (8A):** almaz, vermez, kararlıdır.
 
-> **İyon**, elektron almış ya da vermiş yüklü atomdur.
+> **İyon**, elektron almış ya da vermiş [yüklü](7-fen/elektriklenme) atomdur.
 
 ## Karışımlar {#karisim turuncu kartlar}
 

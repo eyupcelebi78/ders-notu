@@ -1,13 +1,14 @@
 // Konu notu sayfası
-const { C, LAZY, img, enFazla, notAdi, kartlar, ust, alt, yol, pdfDugme, kunye, notSayfasi } = require('./ortak');
+const { C, LAZY, img, enFazla, ilgililer, ilgiliMenu, kartlar, ust, alt, yol, pdfDugme, kunye, notSayfasi } = require('./ortak');
 const M = require('../metin');
 
 module.exports = (n, site) => {
   const { bilgi: b, ders } = n, P = s => M.parca(s, site.adres), ic = s => M.satirIci(s, site.adres);
   const pdf = pdfDugme(n);
   const bas = x => `<span class="fos" style="background:${x.renk || M.FOS.sari}">${x.ad}</span>`;
-  // dersler.json içindeki "ilgili" notlar, yazılmamışsa aynı ünitenin öteki notları
-  const kayit = ders.notlar.find(x => x.sayfa === n), komsu = kayit.ilgili ? kayit.ilgili.map(a => { const k = ders.notlar.find(x => x.dosya === a && x !== kayit); if (!k || !k.sayfa) throw new Error(`"ilgili" içinde olmayan not: ${a}`); return k.sayfa; }) : (ders.uniteler || []).filter(u => u.notlar.some(x => x.sayfa === n)).flatMap(u => u.notlar).map(x => x.sayfa).filter(x => x && x !== n);
+  // dersler.json içindeki "ilgili" notlar, yazılmamışsa aynı ünitenin öteki notları. Ünite sırasındaki sonraki not ayrıca "Sıradaki not" olur
+  const kayit = ders.notlar.find(x => x.sayfa === n), yer = ders.notlar.indexOf(kayit), sonraki = ders.sayfa && ders.notlar.slice(yer + 1).find(x => x.sayfa);
+  const komsu = ilgililer(kayit.ilgili || (ders.uniteler || []).filter(u => u.notlar.includes(kayit)).flatMap(u => u.notlar).filter(x => x.sayfa && x !== kayit).map(x => x.dosya), ders, site).filter(([u]) => !sonraki || u !== sonraki.sayfa.yol);
   let sira = 0;
   const bolum = {
     // Yazı ve çizim yan yana, sırayla sağa ve sola geçer
@@ -36,6 +37,6 @@ ${govde.map(x => bolum[x.tur](x)).join('\n')}
 ${bul('karisan').map(bolum.karisan).join('')}
 <section class="b kareli" aria-labelledby="dene" style="padding-block:clamp(40px,6vw,72px)"><h2 id="dene">${n.sorular.ad}</h2><ol style="list-style:none;margin:14px 0 34px;padding:0;max-width:820px">
 ${M.sorular(n.sorular).map(([s, c], i) => `<li><details><summary>${i + 1}. ${ic(s)}</summary><p style="padding:0 0 14px">${ic(c)}</p></details></li>`).join('\n')}
-</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">${pdf}${ders.sayfa ? `<a href="${ders.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${ders.ad} ders notlarının hepsi</a>` : ''}</div>${komsu.length ? `<nav aria-labelledby="ilgili" style="margin-top:34px"><h3 id="ilgili">İlgili notlar</h3><ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 28px">${komsu.map(k => `<li><a href="${k.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${notAdi(k)}</a></li>`).join('')}</ul></nav>` : ''}${kunye(n)}</section>
+</ol><div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">${pdf}${ders.sayfa ? `<a href="${ders.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${ders.ad} ders notlarının hepsi</a>` : ''}</div>${sonraki ? `<p style="margin-top:26px">Sıradaki not: <a href="${sonraki.sayfa.yol}" style="font-weight:600;min-height:44px;display:inline-flex;align-items:center">${sonraki.ad}</a></p>` : ''}${ilgiliMenu(komsu)}${kunye(n)}</section>
 </main>${alt(site)}` });
 };

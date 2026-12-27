@@ -15,7 +15,7 @@ guncelleme: 2026-12-27
 
 ### Kuvvet ve hareket {ayt-atis kirmizi}
 
-- Vektörler
+- [Vektörler](9-fizik/kuvvet-ve-hareket)
 - Bağıl hareket
 - Newton’ın hareket yasaları
 - Sabit ivmeli hareket

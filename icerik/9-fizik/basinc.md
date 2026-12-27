@@ -20,7 +20,7 @@ guncelleme: 2026-12-26
 $ [P] = {[F]|[A]}
 
 [P] basınç, pascal (Pa)
-[F] yüzeye dik kuvvet, newton (N)
+[F] yüzeye dik [kuvvet](9-fizik/kuvvet-ve-hareket), newton (N)
 [A] kuvvetin etki ettiği alan, metrekare (m²)
 
 ## Aynı tuğla, iki farklı basınç {#tugla turuncu}

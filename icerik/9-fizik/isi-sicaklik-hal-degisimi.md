@@ -25,7 +25,7 @@ guncelleme: 2026-12-27
 
 ### Isı akışı
 
-Isı kendiliğinden **sıcaktan soğuğa** geçer. Sıcaklıklar eşitlenince aktarım durur.
+[Isı kendiliğinden **sıcaktan soğuğa** geçer](9-fizik/isi-aktarim-yollari). Sıcaklıklar eşitlenince aktarım durur.
 
 ### İç enerji nasıl artar?
 
@@ -91,7 +91,7 @@ $ [Q] = [m] · [c] · Δ[T]
 
 Saf bir madde hâl değiştirirken **sıcaklığı sabit kalır**. Verilen enerji taneciklerin kinetik enerjisini değil, aralarındaki bağlara ait potansiyel enerjiyi değiştirir.
 
-Hâl değişim sıcaklığını **basınç** ve **saflık** etkiler. Tuz, buzun erime noktasını düşürür. Kışın yolların tuzlanması bundandır.
+Hâl değişim sıcaklığını [**basınç**](9-fizik/basinc) ve **saflık** etkiler. Tuz, buzun erime noktasını düşürür. Kışın yolların tuzlanması bundandır.
 
 Katının doğrudan gaza geçmesine **süblimleşme**, gazın doğrudan katıya geçmesine **kırağılaşma** denir.
 

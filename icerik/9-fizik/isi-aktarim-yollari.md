@@ -15,7 +15,7 @@ guncelleme: 2026-12-26
 
 ![Ocaktaki tencerede iletim, taşınım ve ışıma bir arada](uc-yol 440)
 
-Isı, sıcaklığı yüksek yerden düşük yere **üç yolla** aktarılır.
+[Isı, sıcaklığı](9-fizik/isi-sicaklik-hal-degisimi) yüksek yerden düşük yere **üç yolla** aktarılır.
 
 **İletim:** Tencerenin sapı ısınır.
 **Taşınım:** Suyun içindeki sıcak kısım yükselir.
@@ -37,7 +37,7 @@ En çok **katılarda** görülür. Metaller çok iyi iletir, çünkü serbest el
 
 ![Petekle ısınan hava yükseliyor, soğuk hava alçalıyor](tasinim 440)
 
-Isınan akışkan genleşir, yoğunluğu azalır ve **yükselir**. Yerine soğuk olan gelir. Isıyı **hareket eden madde** taşır.
+Isınan akışkan genleşir, [yoğunluğu azalır ve **yükselir**](9-fizik/kaldirma-kuvveti). Yerine soğuk olan gelir. Isıyı **hareket eden madde** taşır.
 
 **Sıvı ve gazlarda** olur. Katılarda olmaz, çünkü tanecikleri yer değiştiremez.
 

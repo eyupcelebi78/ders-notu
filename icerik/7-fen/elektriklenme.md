@@ -14,7 +14,7 @@ guncelleme: 2026-12-27
 
 ![Atomda çekirdekte proton ve nötron, çevresinde elektron](yuk-atom 390)
 
-Bütün maddeler atomlardan oluşur. Atomda üç çeşit parçacık vardır:
+Bütün maddeler [atomlardan](7-fen/maddenin-dogasina-yolculuk) oluşur. Atomda üç çeşit parçacık vardır:
 
 [kirmizi:Proton] **pozitif (+)** yüklüdür.
 [mavi:Elektron] **negatif (−)** yüklüdür.

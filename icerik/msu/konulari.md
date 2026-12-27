@@ -95,14 +95,14 @@ Soru sayıları, süre ve ağırlıklar 2026-MSÜ kılavuzundan. 2027 kılavuzu 
 
 ### Fizik {mor}
 
-- Fizik bilimine giriş
+- [Fizik bilimine giriş](9-fizik/fizik-bilimi-ve-kariyer)
 - Madde ve özellikleri
-- Hareket ve kuvvet
+- [Hareket ve kuvvet](9-fizik/kuvvet-ve-hareket)
 - Enerji
-- Isı ve sıcaklık
+- [Isı ve sıcaklık](9-fizik/isi-sicaklik-hal-degisimi)
 - Elektrostatik
 - Elektrik ve manyetizma
-- Basınç ve kaldırma kuvveti
+- [Basınç ve kaldırma kuvveti](9-fizik/basinc)
 - Dalgalar
 - Optik
 
@@ -121,7 +121,7 @@ Soru sayıları, süre ve ağırlıklar 2026-MSÜ kılavuzundan. 2027 kılavuzu 
 ### Biyoloji {yesil}
 
 - Yaşam bilimi biyoloji
-- Hücre
+- [Hücre](9-biyoloji/hucre-ve-organeller)
 - Canlılar dünyası
 - Hücre bölünmeleri
 - Kalıtımın genel ilkeleri

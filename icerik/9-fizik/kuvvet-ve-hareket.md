@@ -20,7 +20,7 @@ guncelleme: 2026-12-27
 - uzunluk: metre (m)
 - kütle: kilogram (kg)
 - zaman: saniye (s)
-- sıcaklık: kelvin (K)
+- [sıcaklık](9-fizik/isi-sicaklik-hal-degisimi): kelvin (K)
 - elektrik akımı: amper (A)
 - madde miktarı: mol (mol)
 - ışık şiddeti: kandela (cd)
@@ -33,7 +33,7 @@ Temel niceliklerden **çarpma ve bölmeyle** elde edilir.
 - hacim: m³
 - sürat: m/s
 - kuvvet: newton (N) = kg·m/s²
-- basınç: pascal (Pa) = N/m²
+- [basınç](9-fizik/basinc): pascal (Pa) = N/m²
 
 ---
 

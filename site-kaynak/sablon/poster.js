@@ -1,5 +1,5 @@
 // Konu haritası: üstte büyük poster, altında bölümler dosyadaki sırayla metin olarak
-const { C, LAZY, img, enFazla, ust, alt, yol, pdfDugme, kunye, adimlar, notSayfasi } = require('./ortak');
+const { C, LAZY, img, enFazla, ilgililer, ilgiliMenu, ust, alt, yol, pdfDugme, kunye, adimlar, notSayfasi } = require('./ortak');
 const M = require('../metin');
 
 module.exports = (n, site) => {
@@ -54,6 +54,6 @@ ${ust(site, '#fff', ders.zemin)}
 <main>
 <section class="b" style="background:${ders.zemin};color:#fff;padding-block:6px clamp(36px,5vw,64px)">${yol(b.kisa)}<div class="poster"><div><h1>${b.h1}</h1><p style="font-size:20px;margin:18px 0 26px">${b.giris}</p>${pdf}</div><figure style="margin:0"><div class="kagit">${img(`${b.gorsel}-1`, b.sayfa[0], '', '', '(max-width:860px) 94vw, 640px')}</div><figcaption style="margin-top:12px;font-size:15px">${b.altyazi}</figcaption></figure></div></section>
 ${govde}
-<section class="b kareli" aria-label="Notun bilgileri" style="padding-block:clamp(32px,4vw,52px)">${pdf}<p style="margin-top:26px;font-size:15px">${b.kaynak}</p>${kunye(n, '8px')}</section>
+<section class="b kareli" aria-label="Notun bilgileri" style="padding-block:clamp(32px,4vw,52px)">${pdf}${ilgiliMenu(ilgililer(ders.notlar.find(x => x.sayfa === n).ilgili || [], ders, site), 'Bunlara da bak', 'h2')}<p style="margin-top:26px;font-size:15px">${b.kaynak}</p>${kunye(n, '8px')}</section>
 </main>${alt(site)}` });
 };

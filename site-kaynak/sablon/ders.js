@@ -1,5 +1,5 @@
 // Toplama sayfası: bir dersin üniteleri ve notları
-const { KOK, C, LAZY, img, enFazla, ust, alt, yol, org, kirinti, adimlar, kartlar } = require('./ortak');
+const { KOK, C, LAZY, img, enFazla, ilgililer, ilgiliMenu, ust, alt, yol, org, kirinti, adimlar, kartlar } = require('./ortak');
 const M = require('../metin');
 
 module.exports = (d, site) => {
@@ -20,6 +20,6 @@ ${ust(site, '#fff', d.zemin)}
 ${d.uniteler.map(unite).join('\n')}
 </div>
 ${bolumler.map(x => { if (!bolum[x.tur]) throw new Error(`toplama sayfasında kullanılamayan bölüm: ${x.ad}`); return bolum[x.tur](x); }).join('\n')}
-</main>${alt(site)}`;
+${d.ilgili ? `<section class="b kareli" style="padding-block:6px 40px">${ilgiliMenu(ilgililer(d.ilgili, d, site), 'Bunlara da bak', 'h2')}</section>\n` : ''}</main>${alt(site)}`;
   return { yol: d.yol, tur: 'website', baslik: b.baslik, aciklama: b.aciklama, og: b.paylasimGorseli || k.ad, tarih: hazir.map(n => n.bilgi.guncelleme).sort().at(-1), html, sema: [{ '@type': 'CollectionPage', name: d.ad + ' ders notları', url: KOK + d.yol, inLanguage: 'tr', hasPart: hazir.map(n => ({ '@type': 'LearningResource', name: n.bilgi.kisa + ' ders notu', url: KOK + n.yol })) }, kirinti([['Ana sayfa', '/'], [d.ad, d.yol]])] };
 };

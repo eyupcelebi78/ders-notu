@@ -53,6 +53,8 @@ for (const s of [...sayfalar, yok]) {
   const kimlik = [...s.html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(kimlik).size !== kimlik.length) h('aynı #kimlik iki kez kullanılmış');
   for (const [, u] of s.html.matchAll(/href="(\/[^"#]*)/g)) if (!yollar.has(u)) h(`kırık bağlantı: ${u}`);
   for (const [, u] of s.html.matchAll(/[ "](\/a\/[\w-]+\.webp)/g)) if (!DOSYA && !gorselYolu.has(u)) h(`görsel dosyası yok: ${u} (node site-kaynak/kucult.js)`);
+  // Üst ve alt menü ile sayfa yolu dışında, sayfaya en az 3 başka sayfadan bağlantı gelmeli
+  if (s !== yok && s.yol !== '/') { const gelen = sayfalar.filter(x => x !== s && x.html.slice(x.html.indexOf('<main>'), x.html.indexOf('</main>')).replace(/<nav aria-label="Sayfa yolu".*?<\/nav>/s, '').includes(`href="${s.yol}"`)).length; if (gelen < 3) h(`yalnızca ${gelen} sayfadan bağlantı alıyor, en az 3 olmalı (dersler.json "ilgili" ya da metin içi bağlantı)`); }
   if (YAYIN) for (const m of new Set(s.belge.match(/\[[A-ZÇĞİÖŞÜ][^\]"{}]{3,}\]|example\.com/g) || [])) h(`yayından önce doldurulmalı: ${m}`);
 }
 bitir();

@@ -18,7 +18,7 @@ guncelleme: 2026-12-27
 - Fizik biliminin önemi
 - Fiziğin uygulama alanları
 - Fiziksel nicelikler
-- Bilim araştırma merkezleri
+- [Bilim araştırma merkezleri](9-fizik/fizik-bilimi-ve-kariyer)
 
 ### Madde ve özellikleri {tyt-kap kahve}
 
@@ -28,7 +28,7 @@ guncelleme: 2026-12-27
 
 ### Hareket ve kuvvet {tyt-araba kirmizi}
 
-- Hareket
+- [Hareket](9-fizik/kuvvet-ve-hareket)
 - Kuvvet
 - Newton’ın hareket yasaları
 - Sürtünme kuvveti
@@ -43,10 +43,10 @@ guncelleme: 2026-12-27
 
 ### Isı ve sıcaklık {tyt-termometre turuncu}
 
-- Isı ve sıcaklık
+- [Isı ve sıcaklık](9-fizik/isi-sicaklik-hal-degisimi)
 - Hâl değişimi
 - Isıl denge
-- Enerji iletim yolları
+- [Enerji iletim yolları](9-fizik/isi-aktarim-yollari)
 - Genleşme
 
 ### Elektrostatik {tyt-yuk pembe}
