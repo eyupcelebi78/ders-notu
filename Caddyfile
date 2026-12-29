@@ -11,6 +11,9 @@
 	# Asıl adres kecelinot.com, Railway'in kendi adresi Google'da çıkmasın
 	@railway host *.up.railway.app
 	header @railway X-Robots-Tag "noindex, nofollow"
+	# Google PDF'i değil notun sayfasını göstersin: PDF'in asıl adresi bulunduğu klasördeki sayfadır
+	@pdf path_regexp pdf ^(/.+/)[^/]+\.pdf$
+	header @pdf Link "<https://kecelinot.com{re.pdf.1}>; rel=\"canonical\""
 	@dosya path /a/* /pdf/*
 	header @dosya Cache-Control "public, max-age=3600"
 	file_server
