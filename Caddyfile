@@ -1,0 +1,27 @@
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	@www host www.kecelinot.com
+	redir @www https://kecelinot.com{uri} permanent
+	# Asıl adres kecelinot.com, Railway'in kendi adresi Google'da çıkmasın
+	@railway host *.up.railway.app
+	header @railway X-Robots-Tag "noindex, nofollow"
+	# Google PDF'i değil notun sayfasını göstersin: PDF'in asıl adresi bulunduğu klasördeki sayfadır
+	@pdf path_regexp pdf ^(/.+/)[^/]+\.pdf$
+	header @pdf Link "<https://kecelinot.com{re.pdf.1}>; rel=\"canonical\""
+	# Yazı tipi değişirse dosya adındaki sayı da değişir
+	@yazi path *.woff2
+	header @yazi Cache-Control "public, max-age=31536000, immutable"
+	@dosya path /a/* /pdf/*
+	header @dosya Cache-Control "public, max-age=3600"
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

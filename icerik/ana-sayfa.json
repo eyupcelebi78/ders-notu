@@ -1,0 +1,19 @@
+{
+  "baslik": "Ücretsiz Ders Notları PDF: Renkli ve Çizimli",
+  "aciklama": "Fizik, biyoloji ve fen konuları kareli deftere keçeli kalemle çizilmiş gibi. Her notu sayfada oku ya da üye olmadan A4 PDF olarak indir.",
+  "paylasimGorseli": "/paylasim.png",
+  "giris": {
+    "not": "9-fizik/basinc",
+    "on": ["basinc-1", "Basınç ders notunun ilk sayfası: raptiye çizimi ve P = F / A formülü"],
+    "arka": ["hucre-2", "Keçeli kalemle çizilmiş hayvan hücresi ve organelleri notu"]
+  },
+  "vitrin": [
+    { "id": "hazir", "ders": "9-fizik", "not": "9-fizik/basinc", "ad": "Basınç", "metin": "9. sınıf fizik, 4 sayfa. Katı, sıvı ve açık hava basıncı, su cenderesi, Torricelli deneyi. Son sayfada cevaplı 5 soru var.", "gorsel": ["basinc-3", "Açık hava basıncı sayfası: Torricelli deneyi, dağ ve pipet çizimleri"] },
+    { "id": "hucre", "ders": "9-biyoloji", "not": "9-biyoloji/hucre-ve-organeller", "ad": "Hücre ve organeller", "metin": "9. sınıf biyoloji, 4 sayfa. Hayvan ve bitki hücresi, bütün organeller, prokaryot ile ökaryot farkı ve cevaplı 5 soru.", "gorsel": ["hucre-3", "Organeller sayfası: ribozom, golgi, lizozom, mitokondri ve kloroplast çizimleri"] },
+    { "id": "tyt", "ders": "tyt", "not": "tyt/fizik-konulari", "ad": "TYT fizik konuları", "dugme": "Konu haritasını aç", "metin": "9 ve 10. sınıftan gelen 10 ünite, 42 konu tek sayfada. Çalıştıkça kutuları boya. Arkasında 2018-2026 soru dağılımı var.", "gorsel": ["tyt-fizik-1", "TYT fizik konu haritası: on ünite ve boyanacak kutular"] },
+    { "id": "isik", "ders": "7-fen", "not": "7-fen/isigin-kirilmasi-ve-mercekler", "ad": "Işığın kırılması ve mercekler", "dugme": "Işık notunu aç", "metin": "7. sınıf fen, 4 sayfa. Suda kırık görünen kalem, ışının yolu, ince ve kalın kenarlı mercekler. Son sayfada cevaplı 5 soru var.", "gorsel": ["isik-3", "Mercekler sayfası: ince ve kalın kenarlı mercekte ışınların yolu"] },
+    { "id": "ayt", "ders": "ayt", "not": "ayt/fizik-konulari", "ad": "AYT fizik konuları", "dugme": "Konu haritasını aç", "metin": "11 ve 12. sınıftan gelen 8 ünite, 36 konu tek sayfada. Arkasında dokuz yılda 126 sorunun hangi konudan çıktığı var.", "gorsel": ["ayt-fizik-1", "AYT fizik konu haritası: sekiz ünite ve boyanacak kutular"] },
+    { "id": "msu", "ders": "msu", "not": "msu/konulari", "ad": "MSÜ konuları", "dugme": "MSÜ sayfasını aç", "metin": "120 soru hangi derslerden geliyor, hangi test kaç puan ediyor? Arkasında 9 dersin 84 konusu işaretlemelik listede.", "gorsel": ["msu-2", "MSÜ konu haritası: dokuz dersin konuları ve işaretleme kutuları"] },
+    { "id": "yazili-8", "ders": "8-fen", "not": "8-fen/2-donem-1-yazili", "ad": "8. sınıf fen yazılısı", "dugme": "Yazılı notunu aç", "metin": "2. dönem 1. yazılı için Yazılı Gecesi notu. Isı, basit makineler, besin zinciri ve fotosentez 3 sayfada. Arkasında cevaplı 15 soru var.", "gorsel": ["gece8-2", "Basit makineler sayfası: makaralar, palanga, eğik düzlem, çıkrık ve kaldıraçlar"] }
+  ]
+}

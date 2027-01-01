@@ -6,6 +6,7 @@
     "notlar": "node notlar/kaynak/pdf.js",
     "gorsel": "node site-kaynak/gorsel.js",
     "site": "node site-kaynak/uret.js",
+    "yayin": "node site-kaynak/uret.js --yayin",
     "hepsi": "npm run notlar && npm run gorsel && npm run site",
     "onizle": "npx --yes serve site"
   },

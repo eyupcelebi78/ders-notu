@@ -9,7 +9,7 @@ p = new Sayfa(13); p.kapak('7. sınıf fen bilimleri · 4. ünite', 'Işığın 
 p.y(46, 190, 460, 'Su dolu bardağa bir kalem koy. Kalem suyun yüzeyinde kırılmış gibi görünür. Kırılan kalem değil, <b>ışıktır</b>. Işık bir ortamdan başka bir ortama geçerken yön değiştirir. Buna <b>kırılma</b> denir.', 'big').c(swipe(214, 274, 74, 22, PEN.yellow, .5));
 // bardak
 p.c(fill(kose([[573, 236], [582, 332], [680, 332], [689, 236]], true), PEN.sky, { o: .32, w: 10, a: -10, shift: 0 }), ink(kose([[566, 172], [582, 334], [680, 334], [696, 172]]), 4), ink([[573, 236], [602, 232], [631, 239], [660, 233], [689, 236]], 2.6, '#2b8fd6'));
-p.c(at(0, 0, 1, 0, shape(kose([[704, 138], [716, 146], [650, 236], [638, 236]], true), PEN.yellow, 2.6, { o: .6 }) + shape(kose([[630, 237], [643, 237], [610, 312], [601, 326], [599, 308]], true), PEN.yellow, 2.4, { o: .5 })));
+p.c(at(0, 0, 1, 0, shape(kose([[704, 138], [716, 146], [650, 236], [638, 236]], true), PEN.yellow, 2.6, { o: .6 }) + shape(kose([[628, 237], [646, 237], [604, 282], [589, 292], [594, 274]], true), PEN.yellow, 2.4, { o: .5 })));
 p.H(46, 356, 'Resmi tanıyalım', PEN.teal);
 p.c(ortam(226, 562, 166, 152, HAVA, SU), kir(226, 562, 146, 50, 35, 5), yay(226, 562, 52, -50, 0, A1, 3.4), yay(226, 562, 58, 180, 145, A2, 3.4));
 p.y(330, 420, 60, 'hava', 'lab').y(338, 686, 60, 'su', 'lab').y(232, 416, 60, 'normal', 'lab', `color:${NO}`);
@@ -18,7 +18,7 @@ p.H(46, 740, 'Işık neden kırılır?', PEN.orange);
 p.y(46, 788, 330, 'Işık her ortamda aynı süratle ilerlemez. Yoğun ortamda yavaşlar. Sürati değişince yönü de değişir.');
 p.y(46, 862, 330, 'Çimden kuma giren oyuncak arabayı düşün: kuma önce giren tekerlek yavaşlar, araba o yöne döner.');
 [['hava', 'en hızlı', 230, PEN.yellow], ['su', 'daha yavaş', 172, PEN.sky], ['cam', 'en yavaş', 152, PEN.teal]].forEach(([n, d, l, c], i) => { const y = 792 + i * 42; p.y(412, y + 4, 50, `<b>${n}</b>`).c(shape(box(462, y, l, 26), c, 2.4, { o: .5 })).y(462 + l + 10, y + 4, 110, d, 'lab'); });
-p.not(46, 976, 706, 42, `<b>Akılda kalsın:</b> Işığın yön değiştirmesi için ortam değişmeli ve ışık yüzeye eğik gelmeli.`, PEN.red);
+p.not(46, 976, 706, 42, `<b>Akılda kalsın:</b> Işığın kırılması için ortam değişmeli ve ışık yüzeye eğik gelmeli.`, PEN.red);
 bitir();
 
 // ---------- 2 ----------
@@ -80,7 +80,7 @@ p = new Sayfa(57); p.baslik('Toparla ve dene', PEN.green, 420);
 [['Yoğuna girerken', 'Normale yaklaşır.', PEN.sky], ['Yoğundan çıkarken', 'Normalden uzaklaşır.', PEN.orange], ['Dik gelirken', 'Yön değiştirmez.', PEN.lime]].forEach(([n, d, c], i) => { const x = 46 + i * 240; p.c(swipe(x - 3, 137, n.length * 8.6 + 10, 20, c, .45)).y(x, 136, 220, `<b>${n}</b>`).y(x, 164, 216, d, '', 'font-size:16.4px'); if (i) p.c(line(x - 16, 138, x - 16, 226, 1.8, PEN.ink, 2)); });
 p.y(46, 196, 216, 'havadan suya', 'lab').y(286, 196, 216, 'sudan havaya', 'lab').y(526, 196, 216, 'gelme açısı 0 derece', 'lab');
 p.H(46, 256, 'Yazılıda en çok karışanlar', PEN.red, .3);
-['<b>Açılar yüzeyden değil normalden ölçülür.</b> Dik gelen ışının gelme açısı 0’dır.', '<b>Kırılma ile yansıma farklıdır.</b> Yansımada ışık geri döner, kırılmada öbür ortama geçer.', '<b>Merceğin adı kenarından gelir.</b> İnce kenarlı merceğin ortası kalındır.', '<b>Dik gelen ışın da yavaşlar.</b> Yönü değişmez ama sürati değişir.'].forEach((q, i) => p.yildiz(61, 317 + i * 33, [PEN.green, PEN.orange, PEN.purple, PEN.teal][i]).y(88, 307 + i * 33, 664, q));
+['<b>Açılar yüzeyden değil normalden ölçülür.</b> Dik gelen ışının gelme açısı 0’dır.', '<b>Kırılma ile yansıma farklıdır.</b> Yansımada ışık geri döner, kırılmada öbür ortama geçer.', '<b>Merceğin adı kenarından gelir.</b> İnce kenarlı merceğin ortası kalındır.', '<b>Dik gelen ışının da sürati değişir.</b> Yönü değişmez ama suya girince yavaşlar.'].forEach((q, i) => p.yildiz(61, 317 + i * 33, [PEN.green, PEN.orange, PEN.purple, PEN.teal][i]).y(88, 307 + i * 33, 664, q));
 p.H(46, 460, 'Kendini dene', PEN.purple, .36);
 p.sorular(510, [['Havadan suya eğik gelen bir ışın normale yaklaşır mı, uzaklaşır mı? Neden?', 1], ['Bir ışın suyun yüzeyine dik geliyor. Suya girince yönü ve sürati nasıl değişir?', 1], ['Elif suyun içindeki taşı almak istiyor ama taş göründüğünden daha derinde çıkıyor. Bunun sebebini ışığın kırılmasıyla açıkla.', 2], ['Bir mercek, paralel gelen Güneş ışınlarını tek noktada topluyor. Bu hangi mercektir? Işınların toplandığı noktaya ne denir?', 2], ['Kerem tahtadaki yazıları net göremiyor, kitabı rahat okuyor. Hangi göz kusuru olabilir? Gözlüğünde hangi mercek kullanılır?', 2]],
   '1. Yaklaşır, çünkü su havadan daha yoğundur ve ışık suda yavaşlar. 2. Yönü değişmez, sürati azalır. 3. Taştan gelen ışık sudan havaya çıkarken normalden uzaklaşır. Göz ışığın düz geldiğini sandığı için taşı yukarıda görür. 4. İnce kenarlı mercek, odak noktası. 5. Miyop olabilir. Kalın kenarlı mercek kullanılır.');
