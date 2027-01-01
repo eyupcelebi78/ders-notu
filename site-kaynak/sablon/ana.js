@@ -1,5 +1,6 @@
 // Ana sayfa
 const { AD, KOK, C, LAZY, img, enFazla, ust, alt, org } = require('./ortak');
+const { serit } = require('./sayac');
 const { fr, BUYUKLUK } = require('../metin');
 const R = k => `<b style="color:${BUYUKLUK[k]}">${k}</b>`;
 
@@ -24,6 +25,7 @@ ${ust(site, C.ink, C.sari)}
 <div style="padding-bottom:clamp(4px,4vw,64px)"><h1>Keçeli kalemle çizilmiş ders notları</h1><p style="font-size:20px;margin:20px 0 26px">Bir konu, birkaç renkli sayfa. Sitede oku ya da PDF’i indirip çıktısını al. Ücretsiz, üyelik yok.</p><a class="dug" href="${ilk.yol}">${ilk.bilgi.kisa} notunu aç</a></div>
 <div style="position:relative;height:clamp(360px,44vw,540px)"><div class="kagit" style="position:absolute;width:62%;max-width:400px;right:0;top:44px;transform:rotate(6deg)">${img(...g.arka, '', '', '(max-width:760px) 60vw, 400px')}</div><div class="kagit" style="position:absolute;width:64%;max-width:410px;left:0;top:10px;transform:rotate(-4deg)">${img(...g.on, '', '', '(max-width:760px) 60vw, 410px')}</div></div>
 </div></section>
+${serit(site.yks)}
 <section id="dersler" class="b kareli" style="padding-block:clamp(48px,7vw,88px);overflow:hidden"><h2>Hangi dersin kalemi?</h2><ul style="list-style:none;margin:22px 0 0;padding:0">
 ${site.dersler.map(kalemli).join('\n')}
 </ul></section>

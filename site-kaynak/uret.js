@@ -8,6 +8,7 @@ const hatalar = [];
 const dene = (ad, f) => { try { return f(); } catch (e) { hatalar.push(`${ad}: ${e.message}`); } };
 
 // ---------- içeriği oku ----------
+const sayac = require('./sablon/sayac'), yks = json('yks-tarihleri.json'); dene('yks-tarihleri.json', () => sayac.kontrol(yks));
 const ana = json('ana-sayfa.json'), dersler = json('dersler.json'), notlar = {};
 for (const d of dersler) {
   if (var_(`${d.id}/_ders.md`)) d.sayfa = oku(path.join(ICERIK, d.id, '_ders.md'));
@@ -23,13 +24,14 @@ for (const d of dersler) {
   // Listeye yazılmamış not dosyası sitede kaybolmasın
   if (fs.existsSync(path.join(ICERIK, d.id))) for (const f of fs.readdirSync(path.join(ICERIK, d.id))) if (f.endsWith('.md') && f !== '_ders.md' && !d.notlar.some(n => n.dosya + '.md' === f)) hatalar.push(`${d.id}/${f}: dersler.json içinde yok`);
 }
-const site = { dersler, notlar, menu: dersler.filter(d => d.menu).map(d => d.notlar.find(n => n.sayfa).sayfa), vitrin: ana.vitrin.map(v => notlar[v.not]), adres: a => { const n = notlar[a]; if (!n) throw new Error(`böyle bir not yok: ${a}`); return n.yol; } };
+const site = { yks, dersler, notlar, menu: dersler.filter(d => d.menu).map(d => d.notlar.find(n => n.sayfa).sayfa), vitrin: ana.vitrin.map(v => notlar[v.not]), adres: a => { if (a === 'yks-sayac') return sayac.YOL; const n = notlar[a]; if (!n) throw new Error(`böyle bir not yok: ${a}`); return n.yol; } };
 const bitir = () => { if (hatalar.length) { console.error(`\n${hatalar.length} hata, site yazılmadı:\n- ` + hatalar.join('\n- ')); process.exit(1); } };
 bitir();
 
 // ---------- sayfaları kur ----------
 const sayfalar = [
   dene('ana sayfa', () => require('./sablon/ana')(ana, site)),
+  dene('yks-tarihleri.json', () => sayac.sayfa(yks, site)),
   ...dersler.filter(d => d.sayfa).map(d => dene(`${d.id}/_ders.md`, () => require('./sablon/ders')(d, site))),
   ...Object.entries(notlar).map(([k, n]) => dene(k + '.md', () => require(n.bilgi.tur === 'poster' ? './sablon/poster' : './sablon/not')(n, site))),
 ];

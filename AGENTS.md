@@ -6,7 +6,7 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 
 ## Kapsam
 
-İlk sürümde yalnızca notlar ve onları gösteren sayfalar var. Üyelik, yorum, soru çözme, arama ve mobil uygulama ekleme. Bunlar notlar trafik getirirse sonra konuşulacak.
+İlk sürümde yalnızca notlar ve onları gösteren sayfalar var. Üyelik, yorum, soru çözme, arama ve mobil uygulama ekleme. Bunlar notlar trafik getirirse sonra konuşulacak. Tek istisna YKS sayacı, Eyup 1 Ocak 2027'de istedi.
 
 ## Bilinmesi gerekenler
 
@@ -22,6 +22,15 @@ Proje sahibi: Eyup. Onunla Türkçe konuş. Sitedeki bütün metin Türkçe.
 Site https://kecelinot.com adresinde yayında. 27 Aralık 2026'da Google'a açıldı. Kökteki `Dockerfile` ve `Caddyfile`, `site/` klasörünü Railway'deki `ders-notu-deneme` projesinde sunar. DNS kayıtları Vercel'de. `www` asıl adrese yönlenir, `*.up.railway.app` adresi `X-Robots-Tag: noindex` ile Google'a kapalı kalır.
 
 `site/` klasörünü `npm run yayin` ile üretip commit et ve çalışma dalına gönder. 26 Aralık 2026'da push tek başına yükleme başlatmadı: Railway'de `site` servisinin GitHub kaynağını aynı dalla yeniden bağlamak son sürümü yükler. Sonra canlı sayfayı `site/` ile karşılaştır.
+
+## YKS sayacı
+
+`/yks-sayac/` ve ana sayfadaki kalan gün şeridi. **Bütün tarihler tek dosyada: `icerik/yks-tarihleri.json`.** Tarih değişince ya da ÖSYM yeni yılı açıklayınca yalnızca onu değiştir, `guncelleme` gününü yaz, `npm run yayin` çalıştır ve yayınla. Başlık, tablo, takvim ve sayaç oradan gelir.
+
+- Yalnızca ÖSYM'nin açıkladığı tarihi yaz. Açıklanmamış yıl için tahmin yazma.
+- `saatlerKesin: false` iken sayfa saatlerin önceki yılın kılavuzundan olduğunu söyler. 2027 kılavuzu çıkınca (başvuru 4 Şubat 2027) saat ve süreleri karşılaştırıp `true` yap.
+- Sınav geçince sayaç kendiliğinden sıradaki oturuma geçer, hepsi bitince "2027 YKS bitti" der. Sonra üretimde uyarı çıkar.
+- HTML'e kalan gün sayısı yazma, eskir. Sayıyı tarayıcı hesaplar (Türkiye saatiyle).
 
 ## Klasörler
 
@@ -109,6 +118,7 @@ Sayı ile birimin arasını düz boşlukla yaz, satır sonunda ayrılmamasını 
 | `/9-sinif/fizik/basinc/` | Hazır | 9. sınıf fizik basınç ders notu |
 | `/9-sinif/fizik/kaldirma-kuvveti/` | Hazır (Bernoulli ilkesi dahil) | 9. sınıf fizik kaldırma kuvveti ve bernoulli ilkesi ders notu |
 | `/tyt/fizik-konulari/` | Hazır, poster. Konu listesi 26 Aralık 2026'da [MEB belgesiyle](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) karşılaştırıldı | tyt fizik konuları (ayda 14.800) |
+| `/yks-sayac/` | Hazır. Tarihler `icerik/yks-tarihleri.json` içinde | yks kaç gün kaldı (110.000), yks sayaç (60.500), tyt sayaç (2.900) |
 | `/ayt/fizik-konulari/` | Hazır, poster ve soru dağılımı | ayt fizik konuları (ayda 12.100) |
 | `/msu/konulari/` | Hazır, poster. Sayılar 2026-MSÜ kılavuzundan, 2027 kılavuzu çıkınca (13 Ocak 2027 civarı) karşılaştır | msü konuları, msü soru dağılımı |
 | `/9-sinif/biyoloji/hucre-ve-organeller/` | Hazır. Biyolojinin toplama sayfası yok | hücre ve organeller ders notu |
@@ -171,7 +181,7 @@ Kurallar [claude-seo](https://github.com/AgriciDaniel/claude-seo) kontrol listes
 - Yeni sayfayı `sitemap.xml` dosyasına ekle (`uret.js` kendisi yapar).
 - Çok sayıda ince, kontrolsüz yapay zekâ sayfası açma. Google bunu spam sayabilir.
 - Başkasının sorusunu, ÖSYM'nin çıkmış sorularını ve yayınevi içeriğini kopyalama.
-- Sayaç, yorum, puan ya da "binlerce öğrenci" gibi gerçek olmayan bilgi yazma.
+- Uydurma ziyaretçi sayacı, yorum, puan ya da "binlerce öğrenci" gibi gerçek olmayan bilgi yazma.
 
 Bilinen uyarı: ana sayfanın metni kısa (yaklaşık 150 kelime). Doldurma cümle ekleme, yeni notlar geldikçe uzasın.
 
