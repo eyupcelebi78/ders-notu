@@ -1,6 +1,7 @@
 // YKS sayacı (/yks-sayac/) ve ana sayfadaki kalan gün şeridi. Bütün tarihler icerik/yks-tarihleri.json içinden gelir.
 // Kalan süre ziyaretçinin tarayıcısında hesaplanır. Sayfanın HTML'inde sayı yok, eskimesin diye tarih yazar.
-const { AD, KOK, C, tarih, ust, alt, yol, org, kirinti } = require('./ortak');
+const fs = require('fs'), path = require('path');
+const { AD, KOK, C, LAZY, img, enFazla, tarih, ust, alt, yol, org, kirinti } = require('./ortak');
 const YOL = '/yks-sayac/', KIRMIZI = '#c92a2a';
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 const gunAdi = t => GUN[new Date(t + 'T12:00:00Z').getUTCDay()];
@@ -9,7 +10,9 @@ const aralik = ([a, b]) => { const [x, y] = [tarih(a), tarih(b)], [g, ay] = x.sp
 const an = o => Date.parse(`${o.tarih}T${o.saat}:00+03:00`);
 const veri = y => JSON.stringify({ y: y.yil, o: y.oturumlar.map(o => [o.ad, an(o), an(o) + o.dakika * 6e4]) });
 
+const pdfYolu = y => path.join(__dirname, '../../notlar/pdf', y.takvimPdf);
 const kontrol = y => {
+  if (y.takvimPdf && (!y.takvimPdf.includes(y.yil) || !fs.existsSync(pdfYolu(y)))) throw new Error(`"takvimPdf" ${y.yil} yılına ait değil ya da notlar/pdf içinde yok. Yeni yılın takvimi hazır değilse satırı sil.`);
   const gunler = [...y.oturumlar.map(o => o.tarih), ...y.basvuru, ...y.gecBasvuru, y.sonuc];
   if (gunler.some(t => !/^\d{4}-\d\d-\d\d$/.test(t) || !t.startsWith(y.yil + '-'))) throw new Error(`bütün tarihler "${y.yil}-AA-GG" biçiminde olmalı`);
   if (y.oturumlar.some((o, i) => !an(o) || !(o.dakika > 0) || (i && an(o) <= an(y.oturumlar[i - 1])))) throw new Error('oturumların tarihi, saati ya da sırası yanlış');
@@ -29,6 +32,9 @@ const takvim = y => {
   }
   return `<ul class="aylar">${aylar.join('')}</ul>`;
 };
+
+// Yazdırılan takvim (notlar/kaynak/sayac.js). "takvimPdf" satırı yoksa bölüm çıkmaz
+const yazdir = y => y.takvimPdf ? `<section class="b" aria-labelledby="takvim-pdf" style="background:${C.ink};color:#fff;padding-block:clamp(44px,6vw,80px);overflow:hidden"><div class="iki"><div class="kagit" style="max-width:420px;transform:rotate(-2deg)">${img('sayac-1', `Ocak-Haziran ${y.yil} arası her güne bir kutu düşen renkli YKS geri sayım takvimi`, '', LAZY, enFazla(420))}</div><div><h2 id="takvim-pdf">Duvarına as: YKS geri sayım takvimi PDF</h2><p style="font-size:19px;margin:16px 0 0">1 Ocak’tan sınava kadar her gün için bir kutu var. Her akşam o günün kutusunu boya. Küçük sayı TYT’ye kalan gündür.</p><p style="margin:12px 0 26px">A4 kâğıda yazdır, hedefindeki bölümü ve üniversiteyi alttaki kutuya yaz. Yukarıdaki sayaç saatleri de saydığı için gün içinde takvimden bir gün az gösterebilir.</p><a class="dug" style="background:${C.sari};color:${C.ink}" href="${y.takvimPdf}" download>Takvimi indir (PDF, ${(fs.statSync(pdfYolu(y)).size / 1e6).toFixed(1).replace('.', ',')} MB)</a></div></div></section>` : '';
 
 // Tarayıcıda çalışan kısım
 const betik = function (v, KONU) {
@@ -71,6 +77,7 @@ const sayfa = (y, site) => {
 <ul class="oturum kagit">${y.oturumlar.map(o => `<li><h2>${o.ad}’ye kaç gün kaldı?</h2><p class="el" id="kalan-${o.ad}">${tarih(o.tarih)}</p><p>${tarih(o.tarih)} ${gunAdi(o.tarih)}, ${o.saat.replace(':', '.')}</p></li>`).join('')}</ul></div></div></div>
 <main>
 <section class="b kareli" aria-labelledby="takvim" style="padding-block:clamp(44px,6vw,80px)"><h2 id="takvim"><span class="fos" style="background:#ffc9c9">Geçen günlerin üstünü çizdik</span></h2><p style="margin-top:16px">Sarı kutu bugün, kırmızı kutular sınav günleri. Takvim her gün kendiliğinden ilerler.</p>${takvim(y)}</section>
+${yazdir(y)}
 <section class="b" aria-labelledby="calis" style="background:${C.sari};padding-block:clamp(40px,6vw,72px)"><h2 id="calis">Kalan günleri konuya çevir</h2><p id="plan" style="margin-top:16px;font-size:19px" hidden>TYT’ye <b id="hafta"></b> tam hafta var. TYT fizikte ${konu} konu var: bugün başlayıp günde bir konu bitirirsen sınava <b id="artan"></b> gün kala hepsi biter.</p><p style="margin-top:16px">Konu haritasını yazdır, çalıştığın konunun kutusunu boya. Arkasında hangi üniteden kaç soru çıktığı var.</p><div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:24px"><a class="dug" href="${site.adres('tyt/fizik-konulari')}">TYT fizik konuları</a><a class="dug" href="${site.adres('ayt/fizik-konulari')}">AYT fizik konuları</a></div><p style="margin-top:22px">Askerî okul da düşünüyorsan <a href="${site.adres('msu/konulari')}" style="color:${C.ink};font-weight:600">MSÜ konuları</a> ayrı sayfada.</p></section>
 <section class="b" aria-labelledby="ne-zaman" style="background:#fff;padding-block:clamp(40px,6vw,72px)"><h2 id="ne-zaman"><span class="fos" style="background:#ffe48a">${y.yil} YKS ne zaman?</span></h2><p style="margin-top:16px">${y.yil} YKS, ${tarih(y.oturumlar[0].tarih)} ${gunAdi(y.oturumlar[0].tarih)} ve ${tarih(y.oturumlar.at(-1).tarih)} ${gunAdi(y.oturumlar.at(-1).tarih)} günü üç oturumda yapılacak.</p>
 <table class="duz" style="margin-top:20px"><thead><tr><th scope="col">Oturum</th><th scope="col">Gün</th><th scope="col">Saat</th><th scope="col">Süre</th></tr></thead><tbody>${y.oturumlar.map(o => `<tr><th scope="row">${o.ad}<span style="display:block;font-weight:400;font-size:15px">${o.uzun}</span></th><td>${tarih(o.tarih)} ${gunAdi(o.tarih)}</td><td>${o.saat.replace(':', '.')}</td><td>${o.dakika} dakika</td></tr>`).join('')}</tbody></table>
@@ -82,4 +89,4 @@ ${y.saatlerKesin ? '' : `<p style="margin-top:16px">Günleri ÖSYM açıkladı. 
   const baslik = `YKS Kaç Gün Kaldı? ${y.yil} YKS, TYT ve AYT Sayaç`;
   return { yol: YOL, tur: 'website', baslik, aciklama: `${y.yil} TYT, AYT ve YDT’ye kalan gün, saat ve dakika. ${tarih(t.tarih)} için canlı sayaç, günleri çizen takvim ve ÖSYM başvuru tarihleri tek sayfada.`, og: '/paylasim.png', tarih: y.guncelleme, html, sema: [{ '@type': 'WebPage', name: baslik, url, inLanguage: 'tr', dateModified: y.guncelleme, isPartOf: { '@type': 'WebSite', name: AD, url: KOK + '/' }, publisher: org }, kirinti([['Ana sayfa', '/'], ['YKS sayaç', YOL]])] };
 };
-module.exports = { YOL, kontrol, serit, sayfa };
+module.exports = { YOL, pdfYolu, kontrol, serit, sayfa };

@@ -66,6 +66,7 @@ bitir();
 fs.rmSync(CIKTI, { recursive: true, force: true });
 for (const s of sayfalar) { fs.mkdirSync(CIKTI + s.yol, { recursive: true }); fs.writeFileSync(CIKTI + s.yol + 'index.html', s.belge); }
 if (!DOSYA) for (const n of Object.values(notlar)) fs.copyFileSync(path.join(PDF, n.bilgi.pdf), CIKTI + n.yol + n.bilgi.pdf);
+if (yks.takvimPdf) fs.copyFileSync(sayac.pdfYolu(yks), CIKTI + sayac.YOL + yks.takvimPdf);
 if (!DOSYA) { fs.mkdirSync(CIKTI + '/a'); for (const [f, u] of gorseller) fs.copyFileSync(path.join(__dirname, 'a', f), CIKTI + u); }
 fs.writeFileSync(CIKTI + '/404.html', yok.belge);
 fs.cpSync(path.join(__dirname, 'kok'), CIKTI, { recursive: true }); // favicon gibi kökte duran dosyalar

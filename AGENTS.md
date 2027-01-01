@@ -30,6 +30,7 @@ Site https://kecelinot.com adresinde yayında. 27 Aralık 2026'da Google'a açı
 - Yalnızca ÖSYM'nin açıkladığı tarihi yaz. Açıklanmamış yıl için tahmin yazma.
 - `saatlerKesin: false` iken sayfa saatlerin önceki yılın kılavuzundan olduğunu söyler. 2027 kılavuzu çıkınca (başvuru 4 Şubat 2027) saat ve süreleri karşılaştırıp `true` yap.
 - Sınav geçince sayaç kendiliğinden sıradaki oturuma geçer, hepsi bitince "2027 YKS bitti" der. Sonra üretimde uyarı çıkar.
+- Duvara asmalık takvim PDF'i `notlar/kaynak/sayac.js` ile üretilir (`pdf.js sayac`, sonra `gorsel -- sayac`), tarihleri kendi içindedir. Tarih değişirse onu da yenile. Yeni yılın PDF'i hazır değilse JSON'daki `takvimPdf` satırını sil, bölüm sayfadan kalkar.
 - HTML'e kalan gün sayısı yazma, eskir. Sayıyı tarayıcı hesaplar (Türkiye saatiyle).
 
 ## Klasörler
