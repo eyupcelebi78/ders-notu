@@ -9,6 +9,7 @@ sayfa: Sürdürülebilir Yaşam ve Enerji notu, 1. sayfa: Canlılar nasıl besle
 sayfa: Sürdürülebilir Yaşam ve Enerji notu, 2. sayfa: Besin ağı, Ekoloji piramidi, Biyolojik birikim
 sayfa: Sürdürülebilir Yaşam ve Enerji notu, 3. sayfa: Su kaynaklarımız, Üç önemli kavram, Geçmişten bir örnek, Sürdürülebilir yaşam
 sayfa: Sürdürülebilir Yaşam ve Enerji notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-26
 
 ## Canlılar nasıl beslenir? {#canlilar yesil ornekler}

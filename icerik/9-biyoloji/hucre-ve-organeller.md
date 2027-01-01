@@ -9,6 +9,7 @@ sayfa: Hücrenin ortak yapıları, prokaryot ve ökaryot hücre
 sayfa: Hayvan hücresi, organelleri ve proteinin yolculuğu
 sayfa: Zar sayısına göre organeller ve görevleri
 sayfa: Bitki ve hayvan hücresi karşılaştırması ve 5 soru
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Hücre nedir? {#hucre sari}

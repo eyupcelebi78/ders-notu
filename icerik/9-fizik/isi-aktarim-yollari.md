@@ -9,6 +9,7 @@ sayfa: Isı aktarım yolları notu, 1. sayfa: Isı nasıl aktarılır?, İletim,
 sayfa: Isı aktarım yolları notu, 2. sayfa: Işıma, Üçünü karşılaştıralım, Isı iletim hızı neye bağlı?
 sayfa: Isı aktarım yolları notu, 3. sayfa: Isı yalıtımı, Termos nasıl çalışır?, Sera etkisi
 sayfa: Isı aktarım yolları notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-26
 
 ## Isı nasıl aktarılır? {#yollar sari}

@@ -8,6 +8,7 @@ gorsel: elektriklenme
 sayfa: Elektriklenme notu, 1. sayfa: Yükler nereden gelir?, Cisimlerin yük durumu, Yükler birbirini nasıl etkiler?
 sayfa: Elektriklenme notu, 2. sayfa: Elektriklenme çeşitleri, Balon duvara neden yapışır?, Şimşek ve yıldırım
 sayfa: Elektriklenme notu, 3. sayfa: Nerede karşımıza çıkar?, Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Yükler nereden gelir? {#yuk sari}

@@ -99,13 +99,19 @@ adim.forEach(([n, s], i) => { const y = 228 + i * 48; a += ink(blob(410, y + 11,
 t += T(404, 380, 350, '<b>Neden durur?</b> Kaptaki cıvaya bastıran hava, borudaki cıva sütununu dengeler. Yani açık hava basıncı, 76 cm yükseklikteki cıvanın yaptığı basınca eşittir.');
 note(398, 484, 356, 81, '<b>1 atm</b> = 76 cm cıva basıncı<br>1 atm = 101 325 Pa<br>Kısaca yaklaşık 100 000 Pa', C.P);
 // dağ
-H(46, 614, 'Yükseğe çıkınca azalır', PEN.lime, .5);
-a += shape(kose([[106, 838], [150, 786], [186, 730], [214, 692], [240, 734], [274, 780], [318, 838]], true), PEN.green, 3.2, { o: .4, w: 12 }) + shape([[184, 720], [214, 692], [240, 722], [226, 728], [212, 718], [198, 730]], '#dfe8f5', 2.4, { o: .5 });
-a += line(46, 840, 400, 840, 3.6, PEN.ink, 1);
-for (let i = 0; i < 190; i++) { const u = K.rnd(), y = 830 - 166 * u ** 1.9, x = r(48, 398); if (Math.abs(x - 213) > (y - 686) * .74 + 9) a += dot(x, y, 2.5, '#2b8fd6'); }
-t += T(430, 662, 320, 'Yükseklere çıktıkça üstümüzde daha az hava kalır, hava da seyrelir. Bu yüzden açık hava basıncı düşer.');
-t += T(430, 732, 320, '<b>Deniz kıyısı:</b> cıva 76 cm<br><b>Dağın tepesi:</b> cıva 76 cm’den kısa'); a += swipe(427, 733, 100, 19, PEN.sky, .4) + swipe(427, 752, 110, 19, PEN.lime, .45);
-t += T(430, 788, 320, 'Dağ yolunda kapalı cips paketi bu yüzden şişer: pakete dışarıdan yapılan basınç azalır.');
+H(46, 612, 'Yükseğe çıkınca azalır', PEN.lime, .5);
+a += shape(kose([[104, 776], [140, 736], [170, 694], [194, 664], [216, 696], [244, 731], [282, 776]], true), PEN.green, 3.2, { o: .4, w: 12 }) + shape([[170, 687], [194, 664], [215, 688], [204, 693], [193, 685], [181, 695]], '#dfe8f5', 2.4, { o: .5 });
+a += line(50, 778, 370, 778, 3.6, PEN.ink, 1);
+for (let i = 0; i < 150; i++) { const u = K.rnd(), y = 770 - 120 * u ** 1.9, x = r(54, 368); if (Math.abs(x - 193) > (y - 660) * .78 + 9) a += dot(x, y, 2.3, '#2b8fd6'); }
+t += T(46, 788, 340, 'Yükseldikçe üstümüzde daha az hava kalır, basınç düşer. Dağın tepesinde cıva <b>76 cm’den kısadır</b>. Dağ yolunda kapalı cips paketi de bu yüzden şişer.');
+// rüzgâr
+H(414, 612, 'Rüzgâr nasıl oluşur?', PEN.sky, .5);
+a += shape(blob(478, 716, 56, 46, .03, 14), PEN.sky, 2.8, { o: .22 }) + shape(blob(688, 716, 56, 46, .03, 14), PEN.sky, 2.8, { o: .08 });
+const hava = (x, y, n, m) => { const k = []; for (let d = 0; k.length < n && d < 4000; d++) { const X = r(-46, 46), Y = r(-36, 36); if ((X / 46) ** 2 + (Y / 36) ** 2 < 1 && k.every(q => Math.hypot(q[0] - X, q[1] - Y) > m)) k.push([X, Y]); } k.forEach(q => a += dot(x + q[0], y + q[1], 2.5, '#2b8fd6')); };
+hava(478, 716, 54, 7); hava(688, 716, 12, 15);
+[698, 716, 734].forEach((y, i) => a += arrow([[544 - i % 2 * 4, y], [582, y - 3], [624 - i % 2 * 4, y]], 4, C.g, 12));
+t += T(418, 650, 120, '<b>yüksek basınç</b>', 'lab c') + T(628, 650, 120, '<b>alçak basınç</b>', 'lab c') + T(540, 668, 88, `<b style="color:${C.g}">rüzgâr</b>`, 'lab c');
+t += T(414, 772, 340, 'Açık hava basıncı her yerde aynı değildir. Sıcaklık değişince havanın yoğunluğu da değişir. Hava, <u>yüksek basınçtan alçak basınca</u> akar. Rüzgâr böyle oluşur.');
 // günlük
 H(46, 874, 'Günlük hayatta', PEN.pink, .36);
 a += shape(kose([[70, 944], [80, 1055], [128, 1055], [138, 944]], true), PEN.sky, 2.8, { o: .16 }) + fill(kose([[73, 974], [80, 1054], [128, 1054], [135, 974]], true), PEN.orange, { o: .5, w: 8, shift: 0 }) + line(73, 973, 135, 973, 2.2, PEN.ink, 1);

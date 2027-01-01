@@ -66,6 +66,7 @@ Her konunun kendi adresi olur ama HTML elle yazılmaz. **Metin bir kez yazılır
 1. `icerik/<ders>/<adres>.md` dosyasını yaz. `icerik/9-fizik/isi-aktarim-yollari.md` örnektir. `sayfa:` satırlarını yazma, PDF üretilince eklenir.
 2. `notlar/kaynak/cizim/<ad>.js` dosyasını yaz: not adresi, PDF adı, başlık, renk ve metinde geçen her çizim (`[en, boy, () => çizim]`).
 3. `dersler.json` içine notu `dosya` alanıyla ekle. `ilgili` alanına konuca yakın 2-3 notun adını yaz, 7. sınıf fende başa `2-donem-1-yazili` gelir. Sayfanın sonundaki "İlgili notlar" buradan çıkar. Yeni notu eski notların `ilgili` listesine de ekle. Başka dersin notu `tyt/fizik-konulari`, toplama sayfası `9-fizik` diye yazılır. Metinde konusu geçen kelimeyi de o nota bağla. Üç sayfadan az bağlantı alan sayfada üretim durur.
+   Başına `yayin:` (siteye konduğu gün, sonra değişmez) ve `guncelleme:` (içeriğin son değiştiği gün) yaz.
 4. `node notlar/kaynak/pdf.js <ad>`, `npm run gorsel -- <ad>`, `npm run site` çalıştır. Metni sonradan değiştirince de bu üçünü çalıştır.
 5. PDF sayfalarına ve çizimlere gözle bak: yazı çakışması olmasın. Komut her sayfada boş kalan yeri yazar, 400 pikseli geçerse çizim boyunu ya da bölümleri değiştir.
 
@@ -141,7 +142,7 @@ Görünüşün kaynağı notların kendisi. Site, keçeli kalemle çalışılmı
 
 - **Her dersin bir kalemi var.** Fizik mor `#7446b8`, biyoloji yeşil `#23803a`, TYT ve AYT kırmızı `#c92a2a`, 7. sınıf fen turuncu (`#f5862a`; üstüne beyaz yazı gelecekse koyusu `#b85607`). Dersin sayfaları o rengin düz zeminiyle açılır. Ana sayfa ve vurgu bölümleri sarı `#ffd23f`, yazı ve alt menü mürekkep laciverti `#20295c`.
 - **Formüllerde renk anlam taşır.** Bir büyüklük bir sayfanın her yerinde aynı renktedir: basınç mor, kuvvet kırmızı, alan mavi, derinlik turkuaz, yoğunluk turuncu, yer çekimi yeşil. Süs için kullanma.
-- **Yazı:** başlık ve formüllerde Shantell Sans, gövdede Figtree. İkisi de Türkçe harfleri destekler.
+- **Yazı:** başlık ve formüllerde Shantell Sans, gövdede Figtree. İkisi de Türkçe harfleri destekler. Dosyalar `site-kaynak/kok/yazi/` içinde, google/fonts'taki asıllarından küçültüldü (Shantell: BNCE 9, INFM 45, kalınlık 600-800). Yalnızca Latin, Türkçe ve sık kullanılan işaretler var; değiştirirsen dosya adındaki sayıyı artır.
 - **Zemin:** okuma bölümleri beyaz kareli kâğıt, bölüm geçişleri düz renk. Renk geçişi (gradient) kullanma.
 - **Alt başlıklar** fosforlu kalemle çizilmiş gibi `.fos` sınıfını alır.
 - **Çizimler** notlardan gelir. Hazır ikon seti, emoji ve stok fotoğraf ekleme.
@@ -162,6 +163,8 @@ Kurallar [claude-seo](https://github.com/AgriciDaniel/claude-seo) kontrol listes
 - Hacmi bilinmeyen konuya yeni not ekleme, önce Semrush verisini Eyup'tan iste.
 - Site adıyla 60 karakteri geçen başlıkta site adını üretici kendisi düşürür.
 - Başlık 30-60, açıklama 120-160 karakter. Her sayfanınki farklı olsun, açıklama başlığı tekrarlamasın.
+- İki sayfa aynı aramayı hedeflemesin: `/tyt/fizik-konulari/` "konuları ve soru dağılımı", TYT konu anlatımı notu kendi adresinde "konu anlatımı PDF" olur, iki yönlü bağlanırlar.
+- Bir sınıfın bir dersinde ikinci not gelince `_ders.md` ile toplama sayfası açılır (5., 6. ve 8. sınıf fen sırada).
 - Adresler küçük harfli, tireli, Türkçe karaktersiz.
 - JSON-LD: ana sayfada `WebSite`, toplama sayfasında `CollectionPage`, notta `Article` + `LearningResource`, alt sayfalarda `BreadcrumbList`. `FAQPage` ve `HowTo` ekleme, Google artık onlarla zengin sonuç göstermiyor.
 - Görsellerde açıklayıcı `alt`, `width` ve `height` bulunur. İlk ekran dışındakiler `loading="lazy"` alır.

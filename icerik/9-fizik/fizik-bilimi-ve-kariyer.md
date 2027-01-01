@@ -9,6 +9,7 @@ sayfa: Fizik Bilimi ve Kariyer Keşfi notu, 1. sayfa: Fizik nedir?, Fizik ve di�
 sayfa: Fizik Bilimi ve Kariyer Keşfi notu, 2. sayfa: Fiziğin alt dalları, Fiziğe yön verenler
 sayfa: Fizik Bilimi ve Kariyer Keşfi notu, 3. sayfa: Ortak yanları, Bilim ve teknoloji kurumları, Fizikle hangi meslekler?
 sayfa: Fizik Bilimi ve Kariyer Keşfi notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-26
 
 ## Fizik nedir? {#nedir mor}

@@ -61,6 +61,6 @@ const kartlar = (x, site, bas = x.ad) => {
 };
 const notSayfasi = (n, { tur, html }) => {
   const { bilgi: b, ders } = n, url = KOK + n.yol, kapak = `${b.gorsel}-1`;
-  return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, dateModified: b.guncelleme, image: tam(adres(kapak)), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: tam(pdfAdres(n)) } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
+  return { yol: n.yol, tur: 'article', baslik: b.baslik, aciklama: b.aciklama, og: kapak, tarih: b.guncelleme, html, sema: [{ '@type': ['Article', 'LearningResource'], headline: b.h1, url, inLanguage: 'tr', learningResourceType: tur, educationalLevel: ders.seviye, isAccessibleForFree: true, datePublished: b.yayin, dateModified: b.guncelleme, image: tam(adres(kapak)), author: org, publisher: org, encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: tam(pdfAdres(n)) } }, kirinti([['Ana sayfa', '/'], ...(ders.sayfa ? [[ders.ad, ders.yol]] : []), [b.kisa, n.yol]])] };
 };
 module.exports = { AD, KOK, DOSYA, kucukler, C, css, LAZY, acikAd, adres, tam, img, enFazla, notAdi, ilgililer, ilgiliMenu, kartlar, ust, alt, yol, org, kirinti, pdfDugme, kunye, adimlar, notSayfasi };

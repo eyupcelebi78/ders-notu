@@ -9,6 +9,7 @@ sayfa: Isı, sıcaklık ve hâl değişimi notu, 1. sayfa: Isı, sıcaklık, iç
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 2. sayfa: Öz ısı ve ısı sığası, Isıyı hesaplayalım, Hâl değişimi
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 3. sayfa: Isınma grafiğini okuyalım, Çözümlü örnek, Isıl denge
 sayfa: Isı, sıcaklık ve hâl değişimi notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Isı, sıcaklık, iç enerji {#kavram turuncu}

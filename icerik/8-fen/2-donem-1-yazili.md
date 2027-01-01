@@ -10,6 +10,7 @@ sayfa: Basit makineler: makaralar, palanga, eğik düzlem, çıkrık ve üç çe
 sayfa: Besin zinciri, fotosentez ve solunum, madde döngüleri
 sayfa: Puan kaybettiren dört hata ve ilk 5 soru
 sayfa: 10 soru daha ve cevapları
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Madde ve ısı {#isi turuncu kartlar}

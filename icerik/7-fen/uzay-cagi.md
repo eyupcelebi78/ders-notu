@@ -9,6 +9,7 @@ sayfa: Uzay Çağı notu, 1. sayfa: Uzay nedir?, Uzay teknolojileri
 sayfa: Uzay Çağı notu, 2. sayfa: İki çeşit teleskop, Türkiye ve uzay, Uzay kirliliği
 sayfa: Uzay Çağı notu, 3. sayfa: Bir yıldızın yaşamı, Yıldızları tanıyalım, Yıldız, galaksi, evren
 sayfa: Uzay Çağı notu, 4. sayfa: Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-26
 
 ## Uzay nedir? {#uzay sari}

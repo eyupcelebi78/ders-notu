@@ -14,7 +14,8 @@ for (const d of dersler) {
   d.notlar = d.notlar || (d.uniteler || []).flatMap(u => u.notlar);
   for (const n of d.notlar) if (n.dosya && var_(`${d.id}/${n.dosya}.md`)) dene(`${d.id}/${n.dosya}.md`, () => {
     const s = oku(path.join(ICERIK, d.id, n.dosya + '.md')), b = s.bilgi;
-    for (const k of ['baslik', 'aciklama', 'h1', 'kisa', 'giris', 'pdf', 'gorsel', 'guncelleme', ...(b.tur === 'poster' ? ['kaynak'] : [])]) if (!b[k]) throw new Error(`"${k}" eksik`);
+    for (const k of ['baslik', 'aciklama', 'h1', 'kisa', 'giris', 'pdf', 'gorsel', 'yayin', 'guncelleme', ...(b.tur === 'poster' ? ['kaynak'] : [])]) if (!b[k]) throw new Error(`"${k}" eksik`);
+    if (b.guncelleme < b.yayin) b.guncelleme = b.yayin; // siteye konan not, konduğu gün güncel sayılır
     s.sorular = s.bolumler.find(x => x.tur === 'sorular'); if (!s.sorular && b.tur !== 'poster') throw new Error('{sorular} bölümü yok');
     s.mb = (fs.statSync(path.join(PDF, b.pdf)).size / 1e6).toFixed(1).replace('.', ',');
     n.sayfa = notlar[`${d.id}/${n.dosya}`] = Object.assign(s, { ders: d, yol: `${d.yol}${n.dosya}/` });
@@ -34,7 +35,7 @@ const sayfalar = [
 ];
 const yok = dene('404', () => require('./sablon/bulunamadi')(site));
 bitir();
-const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,0..40,0..100&amp;display=swap">';
+const FONT = ['figtree-1', 'shantell-sans-1'].map(f => `<link rel="preload" href="/yazi/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
 for (const s of [...sayfalar, yok]) {
   const url = KOK + s.yol, adli = `${s.baslik} | ${AD}`, baslik = adli.length > 60 ? s.baslik : adli; // uzun başlıkta site adı düşer
    s.tamBaslik = baslik;

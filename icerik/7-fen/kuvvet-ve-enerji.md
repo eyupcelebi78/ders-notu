@@ -8,6 +8,7 @@ gorsel: kuvvet-ve-enerji
 sayfa: Kuvvet ve Enerjiyi Keşfedelim notu, 1. sayfa: İş nedir?, İş yapıldı mı?
 sayfa: Kuvvet ve Enerjiyi Keşfedelim notu, 2. sayfa: Enerji çeşitleri, Enerji nasıl dönüşür?, Üç örnek daha
 sayfa: Kuvvet ve Enerjiyi Keşfedelim notu, 3. sayfa: Sürtünme ne yapar?, Yazılıda en çok karışanlar, Kendini dene
+yayin: 2026-12-27
 guncelleme: 2026-12-26
 
 ## İş nedir? {#is turuncu}

@@ -9,6 +9,7 @@ pdf: ayt-fizik-konulari-2027.pdf
 gorsel: ayt-fizik
 sayfa: AYT fizik konu haritası: 11 ve 12. sınıfın 8 ünitesi, her konunun yanında konu, soru ve tekrar kutuları
 altyazi: AYT fizik konu haritası 2027: 8 ünite, 36 konu. PDF’in ilk sayfası.
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## 11. sınıf konuları {#sinif-11 yesil konular}

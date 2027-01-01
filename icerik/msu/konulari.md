@@ -9,6 +9,7 @@ pdf: msu-konulari-ve-soru-dagilimi-2027.pdf
 gorsel: msu
 sayfa: MSÜ 2027 özeti: sınav tarihleri, 120 sorunun derslere dağılımı ve dört puan türünde testlerin ağırlığı
 altyazi: MSÜ soru dağılımı 2027. PDF’in ilk sayfası.
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## 2027 MSÜ tarihleri {#tarihler sari tarihler}

@@ -8,6 +8,7 @@ gorsel: gece7
 sayfa: Işığın kırılması, mercekler, atom, element ve bileşik için kısa tekrar
 sayfa: İlk 18 element, puan kaybettiren dört hata ve 5 soru
 sayfa: Işık, mercek, atom, element ve bileşikten 10 soru daha
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Işığın kırılması {#kirilma turuncu kartlar}

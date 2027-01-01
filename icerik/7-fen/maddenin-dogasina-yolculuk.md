@@ -10,6 +10,7 @@ sayfa: Molekül, element ve bileşik, formül okuma ve 10 bileşik
 sayfa: İlk 18 element, periyot, grup ve iyon oluşumu
 sayfa: Homojen ve heterojen karışımlar, çözünme hızı, ayırma yöntemleri
 sayfa: Özet şema, yazılıda en çok karışanlar ve 5 soru
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Atomun içinde ne var? {#atom mavi}

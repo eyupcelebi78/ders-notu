@@ -7,9 +7,10 @@ pdf: 9-sinif-fizik-basinc-ders-notu.pdf
 gorsel: basinc
 sayfa: Basınç: raptiye çizimi, P = F / A formülü ve tuğla örneği
 sayfa: Sıvı basıncı: su kabı, P = h · d · g ve su cenderesi
-sayfa: Açık hava basıncı: Torricelli deneyi, dağ, pipet ve vantuz
+sayfa: Açık hava basıncı: Torricelli deneyi, dağ, rüzgâr, pipet ve vantuz
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
-guncelleme: 2026-12-26
+yayin: 2026-12-27
+guncelleme: 2027-01-01
 
 ## Basınç nedir? {#nedir sari}
 
@@ -66,6 +67,8 @@ $ {[F]_1|[A]_1} = {[F]_2|[A]_2}
 
 > **Örnek:** Küçük piston 10 cm², büyük piston 200 cm². Küçük pistona 50 N uygulanıyor. Alan 20 kat büyük, kuvvet de 20 kat büyür: 50 · 20 = **1000 N**
 
+Araba kaldıran lift ve hidrolik fren aynı fikirle çalışır: küçük kuvvetle büyük kuvvet elde edilir.
+
 ## Açık hava basıncı ve Torricelli deneyi {#hava mavi}
 
 ![Torricelli deneyi: cam boruda 76 cm yükseklikte duran cıva](torricelli 340)
@@ -83,6 +86,12 @@ Kaptaki cıvaya bastıran hava, borudaki cıva sütununu dengeler. Açık hava b
 ![Dağın eteğinde sık, tepesinde seyrek hava tanecikleri](dag 470)
 
 Yükseldikçe üstümüzde daha az hava kalır, hava da seyrelir. Dağın tepesinde cıva 76 cm’den kısa kalır. Dağ yolunda kapalı cips paketi de bu yüzden şişer.
+
+## Rüzgâr nasıl oluşur? {#ruzgar mavi}
+
+![Yüksek basınç bölgesinden alçak basınç bölgesine akan hava](ruzgar 430)
+
+Açık hava basıncı her yerde aynı değildir. Sıcaklık değişince havanın yoğunluğu da değişir. Hava, yüksek basınçtan alçak basınca akar. **Rüzgâr böyle oluşur.**
 
 ## Günlük hayatta basınç {#gunluk pembe ornekler}
 

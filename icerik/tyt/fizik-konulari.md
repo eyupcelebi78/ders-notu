@@ -9,6 +9,7 @@ pdf: tyt-fizik-konulari-2027.pdf
 gorsel: tyt-fizik
 sayfa: TYT fizik konu haritası: 9 ve 10. sınıfın 10 ünitesi, her konunun yanında konu, soru ve tekrar kutuları
 altyazi: TYT fizik konu haritası 2027: 10 ünite, 42 konu. PDF’in ilk sayfası.
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## 9. sınıf konuları {#sinif-9 yesil konular}

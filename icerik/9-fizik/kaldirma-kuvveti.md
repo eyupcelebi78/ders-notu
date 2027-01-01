@@ -10,6 +10,7 @@ sayfa: Kaldırma kuvveti formülü, batan hacim, sıvı yoğunluğu ve Arşimet 
 sayfa: Yüzen, askıda kalan ve batan cisimler; gemi, denizaltı, balon ve can yeleği
 sayfa: Bernoulli ilkesi: daralan boru, uçan çatı, kâğıt deneyi ve yan yana araçlar
 sayfa: Özet, yazılıda en çok karışanlar ve 5 soru
+yayin: 2026-12-27
 guncelleme: 2026-12-27
 
 ## Kaldırma kuvveti nasıl ölçülür? {#olcum turuncu}
