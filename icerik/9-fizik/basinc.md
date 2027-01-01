@@ -18,11 +18,21 @@ guncelleme: 2027-01-01
 
 **Basınç, birim yüzeye dik etki eden kuvvettir.** Raptiyeye bastığında kuvvet iki uçta da aynıdır. Sivri uçta alan çok küçük olduğu için basınç çok büyür ve raptiye duvara girer.
 
+## Basınç formülü ve birimi {#formul mavi}
+
+![Kuvvet artınca basıncın doğru orantıyla arttığını gösteren grafik](oranti 400)
+
+Basınç, yüzeye dik kuvvetin alana bölünmesiyle bulunur.
+
 $ [P] = {[F]|[A]}
 
 [P] basınç, pascal (Pa)
 [F] yüzeye dik [kuvvet](9-fizik/kuvvet-ve-hareket), newton (N)
 [A] kuvvetin etki ettiği alan, metrekare (m²)
+
+**Basıncın birimi pascaldır (Pa).** 1 metrekareye 1 newton kuvvet düşerse basınç 1 pascal olur: 1 Pa = 1 N/m².
+
+Kuvvet artarsa basınç artar, alan artarsa basınç azalır.
 
 ## Aynı tuğla, iki farklı basınç {#tugla turuncu}
 
